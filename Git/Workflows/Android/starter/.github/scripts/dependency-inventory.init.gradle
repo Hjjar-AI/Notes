@@ -1,0 +1,45 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+
+gradle.projectsEvaluated {
+    def root = gradle.rootProject
+    root.tasks.register('androidCiInventory') {
+        doLast {
+            def selection = new JsonSlurper().parseText(System.getenv('ANDROID_CI_DEPENDENCY_SCOPES'))
+            def scopes = [:]
+            selection.each { projectPath, configurations ->
+                configurations.each { name ->
+                    def selected = root.project(projectPath).configurations.findByName(name)
+                    if (selected == null || !selected.canBeResolved) {
+                        throw new GradleException("Missing resolvable scope: " + projectPath + " " + name)
+                    }
+                    scopes[projectPath + " " + name] = selected
+                }
+            }
+            root.allprojects.each { project ->
+                def classpath = project.buildscript.configurations.findByName('classpath')
+                if (classpath != null && classpath.canBeResolved) {
+                    scopes[project.path + ' buildscript classpath'] = classpath
+                }
+            }
+            def packages = [:]
+            def totals = [:]
+            scopes.each { name, configuration ->
+                def graph = configuration.incoming.resolutionResult
+                if (graph.allDependencies.any { it instanceof UnresolvedDependencyResult }) {
+                    throw new GradleException("Incomplete resolution: " + name)
+                }
+                def coordinates = graph.allComponents*.id.findAll { it instanceof ModuleComponentIdentifier }
+                totals[name] = coordinates.size()
+                coordinates.each { coordinate ->
+                    def key = [coordinate.group, coordinate.module, coordinate.version].join(':')
+                    packages[key] = [name: coordinate.group + ':' + coordinate.module, version: coordinate.version]
+                }
+            }
+            def file = new File(System.getenv('ANDROID_CI_DEPENDENCY_FILE'))
+            file.text = JsonOutput.prettyPrint(JsonOutput.toJson([scopes: totals, packages: packages.values()]))
+        }
+    }
+}

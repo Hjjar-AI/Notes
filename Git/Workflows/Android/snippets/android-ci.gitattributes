@@ -1,0 +1,7 @@
+# Review existing attributes before adding these rules. Avoid broad renormalization.
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+.github/** text eol=lf
+*.jar binary
+*.apk binary
+*.aab binary

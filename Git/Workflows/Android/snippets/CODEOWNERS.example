@@ -1,0 +1,5 @@
+# Replace @YOUR_ORG/android-maintainers with existing maintainers who have write access.
+/.github/ @YOUR_ORG/android-maintainers
+/gradlew @YOUR_ORG/android-maintainers
+/gradlew.bat @YOUR_ORG/android-maintainers
+/gradle/wrapper/ @YOUR_ORG/android-maintainers

@@ -1,0 +1,26 @@
+# Copy to /etc/systemd/system/myapp.service, replace every "myapp" and path,
+# then: sudo systemctl daemon-reload && sudo systemctl enable --now myapp
+[Unit]
+Description=My web application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=myapp
+Group=myapp
+WorkingDirectory=/opt/myapp
+EnvironmentFile=/etc/myapp/env
+ExecStart=/opt/myapp/.venv/bin/gunicorn --bind 127.0.0.1:8000 project.wsgi:application
+Restart=on-failure
+RestartSec=3
+
+# Hardening: test after enabling each option.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/myapp /var/log/myapp
+
+[Install]
+WantedBy=multi-user.target

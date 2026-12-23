@@ -1,0 +1,23 @@
+# Android CI evidence receipt
+
+- Repository and exact source SHA
+- Dispatch time (UTC), workflow/ref, exact submitted inputs, confirmed run ID and attempt; unresolved dispatch ambiguity if any
+- Approved operation, modules, variants, cases and device APIs
+- Gate order, authorization scope and any later stop or changed selection
+- Runner, Gradle, AGP, Java and SDK versions observed
+- Gradle status, reports present and exact pass/fail/skip counts
+- APK/AAB identity, version, SHA-256, certificate SHA-256 and mapping association
+- Version authority/allocator, sequence identity and selection mode (automatic/manual); previous reservation, chosen display version/code and consumed reservation where applicable
+- Superseded/replacement candidate and reason
+- For an explicitly authorized initial reset: scope/preconditions, before/after counter/ref identities, recovery receipt and read-only next-code verification
+- Shipping dependency inventory and complete notice comparison, when part of the project's release contract
+- Emulator AVD/serial/API, install identity, assertions and cleanup
+- For an injected fault: observed precondition, interrupted boundary, and post-fault state
+- For an in-place update: baseline and candidate receipts, installation identity, and before/after persisted state
+- Evidence links, visibility and expiration
+- Retained passes by case/source/variant/API, original failures, affected or unexecuted checks and retry rationale
+- Retention destination, verified public evidence hashes and cleanup outcome; exclude protected credentials/private raw reports
+- For compression: original and archive paths/hashes, decoded hash verification and original-path lookup. For approved retirement: original path, public hash, run or revision, reason and removal result; matching later pass if applicable
+- Pending checks, interruption boundary and safe next attempt
+- Current handoff revision/edits, completed gates and remaining gates; refresh mutable public record hashes after final edits
+- Human acceptance, distribution or rollout decision and approver

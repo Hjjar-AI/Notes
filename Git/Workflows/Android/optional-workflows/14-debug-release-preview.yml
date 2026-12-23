@@ -1,0 +1,50 @@
+name: 14 - Debug Release retention preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Set true to list marker-owned debug Releases without deleting them. Default: false.'
+        type: boolean
+        default: false
+      older_than_days:
+        description: 'Require both publication and update to be more than 1 to 365 days old. Default: 30.'
+        type: number
+        default: 30
+      keep_newest:
+        description: 'Retain at least this many newest owned published debug releases, from 1 to 100. Default: 5.'
+        type: number
+        default: 5
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-14
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: ${{ inputs.confirm && vars.ANDROID_CI_ENABLED == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the selected source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: List only matching automation-owned release candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          CI_DAYS: ${{ inputs.older_than_days }}
+          CI_KEEP: ${{ inputs.keep_newest }}
+        run: python3 -B .github/scripts/maintenance_ci.py releases "$CI_DAYS" "$CI_KEEP"
+      - name: Retain debug-release-preview
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: debug-release-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-evidence/release-preview.json
+          retention-days: 1
+          if-no-files-found: warn

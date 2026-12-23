@@ -1,0 +1,13 @@
+// AGP Android application and library modules. Confirm the API when upgrading AGP.
+gradle.beforeProject { project ->
+    ['com.android.application', 'com.android.library'].each { pluginId ->
+        project.pluginManager.withPlugin(pluginId) {
+            project.extensions.getByName('androidComponents').finalizeDsl { androidDsl ->
+                androidDsl.lint.checkTestSources = false
+                androidDsl.lint.ignoreTestSources = true
+                androidDsl.lint.htmlReport = true
+                androidDsl.lint.xmlReport = true
+            }
+        }
+    }
+}

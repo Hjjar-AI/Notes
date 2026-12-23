@@ -1,0 +1,51 @@
+{
+  "configured": false,
+  "gradle_root": ".",
+  "java": "17",
+  "compile_sdk": 35,
+  "build_tools": "35.0.0",
+  "max_workers": 2,
+  "gradle_args": [],
+  "tasks": {
+    "compile-debug": [":app:compileDebugSources"],
+    "compile-release": [":app:compileReleaseSources"],
+    "jvm": [":app:testDebugUnitTest"],
+    "lint": [":app:lintDebug"],
+    "codeql": [":app:compileDebugSources"]
+  },
+  "reports": {
+    "jvm": {"app": "app/build/test-results/testDebugUnitTest/TEST-*.xml"},
+    "lint": {"app": "app/build/reports/lint-results-debug.xml"}
+  },
+  "apps": {
+    "primary": {
+      "debug": {
+        "task": ":app:assembleDebug",
+        "apk": "app/build/outputs/apk/debug/*.apk",
+        "package_id": "org.example.app",
+        "min_sdk": 23,
+        "target_sdk": 35
+      },
+      "release": {
+        "task": ":app:assembleRelease",
+        "apk": "app/build/outputs/apk/release/*-unsigned.apk",
+        "package_id": "org.example.app",
+        "min_sdk": 23,
+        "target_sdk": 35,
+        "mapping": null
+      }
+    }
+  },
+  "emulator": {
+    "application": "primary",
+    "apis": [29, 35],
+    "activity": "org.example.app/.MainActivity",
+    "ui_marker": "REPLACE_WITH_PUBLIC_STARTUP_LABEL",
+    "screenshot": false
+  },
+  "dependency_scopes": {
+    ":app": ["debugRuntimeClasspath", "releaseRuntimeClasspath"]
+  },
+  "version_files": ["app/build.gradle.kts"],
+  "retry_dependency_429": false
+}

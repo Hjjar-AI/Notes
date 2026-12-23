@@ -1,0 +1,9 @@
+# Android workflow kit maintenance
+
+- Start at [README](README.md), then read the guide owning the affected contract. Keep the starter, optional templates, configuration sample and documentation aligned. The adopting Git checkout's instructions and the operator's current authorization govern execution.
+- Keep names, paths, modules, Kotlin/AGP/JDK versions, SDKs, release tags, owners and plugin scope portable. Use illustrative values only when labeled. Validate project inputs and exact task/output selection. Preserve existing adopter configuration when installing or updating.
+- Keep manual confirmation, trusted refs, bounded jobs, full action SHAs, checksum-pinned tools, least-privilege tokens and artifact retention defaults. Keep raw diagnostics, media and external coordinate disclosure opt-in. Reflect platform limits and changes with current official documentation.
+- Keep signing separate from build and cache execution. Bind a signed artifact to expected APK identity, certificate and exact build provenance. Publish, delete, change versions or dispatch only within explicit task authorization. Keep maintenance previews read-only in the shared kit.
+- Before altering a workflow, inspect its YAML, local action graph, helpers, reports and all artifact producers/consumers. Update relevant operating guidance and the workflow catalog. Review mixed failures and uncertain outcomes without automatic destructive replay.
+- Use lightweight source checks first. Keep source validation, synthetic behavior checks, hosted execution, Android builds and runtime acceptance distinct. Do not run another repository’s Gradle, tests or device tools to validate a generic template without authorization. Keep historical reference-project results linked and dated.
+- Store no production credentials, private reports, signing media or patient/account data here. Any new sample must be synthetic. Keep unrelated general guides and checked-out projects intact.

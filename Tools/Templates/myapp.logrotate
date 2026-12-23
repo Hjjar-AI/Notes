@@ -1,0 +1,10 @@
+# Save as /etc/logrotate.d/myapp
+/var/log/myapp/*.log {
+    weekly
+    rotate 8
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 myapp myapp
+}

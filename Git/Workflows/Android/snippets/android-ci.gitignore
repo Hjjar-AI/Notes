@@ -1,0 +1,15 @@
+# Merge the relevant entries into the checkout's existing .gitignore.
+/ci-evidence/
+/.signing/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.idsig
+*.apk
+*.aab
+local.properties
+keystore.properties
+.env
+.env.*
+!.env.example

@@ -1,0 +1,48 @@
+name: 09 - Workflow run retention preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Set true to list eligible completed runs without deleting them. Default: false.'
+        type: boolean
+        default: false
+      older_than_days:
+        description: 'Select completed runs last updated over 1 to 365 days ago. Default: 7.'
+        type: number
+        default: 7
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-09
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: ${{ inputs.confirm && vars.ANDROID_CI_ENABLED == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Check out the selected source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: List candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          CI_DAYS: ${{ inputs.older_than_days }}
+        run: python3 -B .github/scripts/maintenance_ci.py runs "$CI_DAYS"
+      - name: Retain completed-run-preview
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: completed-run-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-evidence/run-preview.json
+          retention-days: 1
+          if-no-files-found: warn

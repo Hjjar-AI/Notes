@@ -1,0 +1,96 @@
+name: 11 - Signed production APK artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Set true to build the selected APK and sign it in the protected environment. Default: false.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-gradle
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ inputs.confirm && vars.ANDROID_CI_ENABLED == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && vars.ANDROID_CI_RELEASE_SIGNING_READY == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Check out the selected source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up the configured Android toolchain
+        uses: ./.github/actions/android-ci-setup
+      - name: Build reviewed signing input
+        env:
+          CI_APPLICATION: primary
+        run: python3 -B .github/scripts/android_ci.py build release "$CI_APPLICATION"
+      - name: Retain this attempt's signing input
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: signing-input-release-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: ci-evidence/release-primary/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Retain release-signing-build-summary
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-signing-build-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-evidence/summary.md
+          retention-days: 1
+          if-no-files-found: warn
+      - name: Retain release-signing-build-summary-raw
+        if: ${{ !cancelled() && vars.ANDROID_CI_UPLOAD_RAW_REPORTS == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-signing-build-summary-raw-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/android-ci-raw/
+          retention-days: 1
+          if-no-files-found: warn
+  sign:
+    if: ${{ inputs.confirm && vars.ANDROID_CI_ENABLED == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && vars.ANDROID_CI_RELEASE_SIGNING_READY == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    needs: build
+    environment: android-release-signing
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Check out the selected source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up the configured Android toolchain
+        uses: ./.github/actions/android-ci-setup
+        with:
+          gradle: 'false'
+      - name: Fetch only this run attempt and source commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --name "signing-input-release-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GITHUB_SHA" --dir ci-evidence/signing-input
+      - name: Sign and verify the expected certificate
+        env:
+          CI_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          CI_APPLICATION: primary
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+        run: python3 -B .github/scripts/android_ci.py sign release "$CI_APPLICATION"
+      - name: Retain signed-release-primary-apk
+        if: ${{ success() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: signed-release-primary-apk-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-evidence/signed/
+          retention-days: 1
+          if-no-files-found: error

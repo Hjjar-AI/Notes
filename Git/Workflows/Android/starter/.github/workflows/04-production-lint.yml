@@ -1,0 +1,47 @@
+name: 04 - Production Android lint
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Set true to run configured production Android lint and download dependencies. Default: false.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-gradle
+  cancel-in-progress: false
+
+jobs:
+  lint:
+    if: ${{ inputs.confirm && vars.ANDROID_CI_ENABLED == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the selected source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up the configured Android toolchain
+        uses: ./.github/actions/android-ci-setup
+      - name: Run production lint and summarize reports
+        run: python3 -B .github/scripts/android_ci.py lint
+      - name: Retain production-lint-summary
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: production-lint-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-evidence/summary.md
+          retention-days: 1
+          if-no-files-found: warn
+      - name: Retain production-lint-summary-raw
+        if: ${{ !cancelled() && vars.ANDROID_CI_UPLOAD_RAW_REPORTS == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: production-lint-summary-raw-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/android-ci-raw/
+          retention-days: 1
+          if-no-files-found: warn

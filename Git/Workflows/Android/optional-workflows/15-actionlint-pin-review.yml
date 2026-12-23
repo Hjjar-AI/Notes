@@ -1,0 +1,31 @@
+name: 15 - Review actionlint updates
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Set true to query upstream stable release metadata. Default: false.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-15
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: ${{ inputs.confirm && vars.ANDROID_CI_ENABLED == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the selected source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compare stable metadata with the reviewed pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/scripts/maintenance_ci.py updates
