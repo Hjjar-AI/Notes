@@ -48,7 +48,7 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 
 | Folder | Files |
 | --- | --- |
-| [`agent-workflows/`](agent-workflows/README.md) | 44 |
+| [`agent-workflows/`](agent-workflows/README.md) | 69 |
 | [`ai/`](ai/README.md) | 10 |
 | [`android/`](android/README.md) | 26 |
 | [`backend/`](backend/README.md) | 31 |
