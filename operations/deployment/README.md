@@ -22,3 +22,4 @@ Saved platform-specific and legacy recipes. Start with the [current hosting guid
 - [Host and update a Python web app](host-and-update-python-web-app.md)
 - [Verify the actual release bundle](verify-release-bundles.md)
 - [Package a Python client for Windows](windows-packaging.md)
+- [Home server with a static IP and self-signed HTTPS](home-server-with-static-ip-https.md)

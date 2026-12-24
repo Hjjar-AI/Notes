@@ -59,7 +59,7 @@ Restored content and pending operations may conflict with newer live data. Pause
 
 A restore that includes deleted user data can undo a valid privacy decision. If the system tracks durable deletion intents independently, preserve that journal across backups and restore using the current journal against validated object identity. Keep its contents minimal. Define the policy for a missing, corrupt, or newer journal, and verify that replay cannot resurrect a deleted item or affect a reused ID. Stop or isolate writers around activation.
 
-For database-plus-files backups, verify the manifest covers only the referenced attachments and abort publication when a required file is missing. Review credentials, queued messages, session state and provider identities separately from user content. Retain the prior runtime until a staged restore and its representative checks complete. Lects documents six isolated integration tests including a disposable SQLite backup/restore drill. Its record scopes the result to the disposable environment. [Lects backup and restore](../../IT%20Projects/Lects/docs/backup-restore.md)
+For database-plus-files backups, verify the manifest covers only the referenced attachments and abort publication when a required file is missing. Review credentials, queued messages, session state and provider identities separately from user content. Retain the prior runtime until a staged restore and its representative checks complete. Lects documents six isolated integration tests including a disposable SQLite backup/restore drill. Its record scopes the result to the disposable environment. (Used in Lects.)
 
 ## Rotate credentials with resumable checkpoints
 
@@ -131,7 +131,7 @@ Point-in-time restore does not merge post-backup signups, edits, role changes or
 
 ### Do not resurrect deleted data
 
-Lects uses a separate persistent deletion journal: minimal object identity/creation/request metadata, outside restored snapshots and without names, contact details or credentials. Backup records the journal identity; recovery requires the **current** matching journal, including later deletion intents.
+One pattern (used in Lects) is a separate persistent deletion journal: minimal object identity/creation/request metadata, outside restored snapshots and without names, contact details or credentials. Backup records the journal identity; recovery requires the **current** matching journal, including later deletion intents.
 
 Replay those intents before exposing recovered data. Never replace the current journal with an older backup's copy or erase it to bypass a validation failure. A conservative intent may survive a rolled-back deletion; that source policy favors honoring the request. This is a documented design tradeoff, not a universally required journal format or a legal-erasure guarantee.
 
@@ -152,3 +152,29 @@ Restore drills need synthetic isolated data and their own authorization. Validat
 title: Backups - Consistent Snapshots and Safe Restore
 ---
 -->
+
+## Public test vectors
+
+Commit synthetic vectors holding the password, salt, key, nonce, associated data, plaintext, ciphertext and tag. Then, in each implementation:
+
+- Derive the key and encrypt to the **exact** expected bytes, then decrypt.
+- Require authentication failure for each other domain prefix, empty associated data, a flipped first ciphertext byte, a flipped tag byte and a wrong key.
+- Verify with a second implementation (for example Python and Java) reading the same file.
+
+The verifier is a test of the specification. It should not double as a reader for real files.
+
+*From Aqaqeer verification scripts supplied on 23 December 2026; not re-run here.*
+
+## What a restore must not bring back
+
+- Do not restore administrator authorization, the installation identity or platform-keystore wrappers.
+- Keep restored shared state paused until the user confirms the destination and reconciles with the live copy. Restoring never publishes by itself.
+- Check the current remote verifier: an old backup must not revive an old PIN.
+- Count a backup as successful only after it is fully written and the destination closed. Remind after a period without one, and keep reminder timestamps out of the backup.
+- Cap the size of backups separately from ordinary files, and never omit data silently to fit.
+
+*From Aqaqeer documents supplied on 23 December 2026; not re-tested here.*
+
+## Example parameters
+
+PBKDF2-HMAC-SHA256 with AES-256-GCM, at 200,000 rounds with 10 MiB (connection file) and 64 MiB (backup) limits (used in Aqaqeer), or 210,000 rounds with separate extensions for join files and backups (ShiftReport). These record what was used; choose the work factor from current guidance.

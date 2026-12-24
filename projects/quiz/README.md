@@ -6,11 +6,10 @@ title: Quiz Project - Index
 
 [Library index](../../README.md)
 
-Project plans, feature decisions, participant communication, and distinct question-extraction contracts. The migration reference is retained untouched.
+Project plans, feature decisions, participant communication, and distinct question-extraction contracts.
 
 - [Quiz - Feature Catalog and Decisions](feature-catalog-overview-and-decisions.md)
 - [Quiz - Plan](quiz-backlog-and-plan.md)
-- [Quiz Application — MariaDB + Memcached Migration G](mariadb-and-memcached-migration.md)
 
 ## استخراج الأسئلة
 
@@ -44,7 +43,4 @@ Project plans, feature decisions, participant communication, and distinct questi
 - 📁 [Outreach](outreach/README.md) (1 file)
 - 📁 [Question extraction](question-extraction/README.md) (2 files)
 - [Quiz - Feature Catalog and Decisions](feature-catalog-overview-and-decisions.md)
-- [Quiz Application — MariaDB + Memcached Migration Guide](mariadb-and-memcached-migration.md)
 - [Quiz - Plan](quiz-backlog-and-plan.md)
-- [Quiz (Mukhtabir) project rules and priorities](project-rules-and-priorities.md)
-- [Predictable Data Flow - Saved Review Findings](frontend-data-flow-review-findings.md)

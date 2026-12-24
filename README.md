@@ -41,8 +41,8 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 ## Project and source records
 
 - [Working preferences](agent-workflows/working-preferences.md) and the project requirement notes hold the content carried over from the earlier memory exports.
-- [Project references](projects/README.md) holds the retained Quiz, Clinic, Lects, ShiftReport and Android tooling records.
-- The [source and verification record](library/guide-sources-and-checks.md#archive-integration) covers the technology export and links to the dated Aqaqeer extraction.
+- [Project references](projects/README.md) holds product material for individual projects; reusable rules are in the topic guides.
+- The [source and verification record](library/guide-sources-and-checks.md#archive-integration) covers the technology export and describes the dated Aqaqeer extraction.
 
 ## Library map
 

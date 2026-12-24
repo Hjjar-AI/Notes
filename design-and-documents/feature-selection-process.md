@@ -28,7 +28,7 @@ An optional self-contained HTML checklist can generate a printable A5 card summa
 
 Include a short introduction and a concise checklist. Provide room for alternatives and dependencies. Present item labels and expected behavior in the audience's language. For Arabic deliverables, validate real RTL layout and confirm the document can be printed. Keep the accepted choice and its rationale with the adopting project.
 
-Sources include the [bilingual introduction template](feature-checklist-introduction-template.md), [Clinic UI ownership notes](../../IT%20Projects/Clinic/frontend/docs/ui.md), and the [working preferences](../agent-workflows/working-preferences.md).
+Sources include the [bilingual introduction template](feature-checklist-introduction-template.md), Clinic UI ownership notes, and the [working preferences](../agent-workflows/working-preferences.md).
 
 <a id="source-shared-project-planning"></a>
 

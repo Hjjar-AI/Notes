@@ -24,4 +24,4 @@ Update scripts, working directories, docs links, CI paths and release boundaries
 
 Review graph reachability, tree differences, renamed-path history limitations and remotes before retiring any source repository. Keep destructive cleanup and remote publication as separate deliberate actions. [Recovery](daily-work-and-recovery.md) · [history rewrites](history-rewrites-and-secret-cleanup.md).
 
-Sources include the Lects [repository guide](../../IT%20Projects/Lects/docs/git.md) and [work log](../../IT%20Projects/Lects/docs/work-log.md). See the [Git bundle documentation](https://git-scm.com/docs/git-bundle), [merge strategies](https://git-scm.com/docs/merge-strategies).
+Sources include the Lects repository guide and work log. See the [Git bundle documentation](https://git-scm.com/docs/git-bundle), [merge strategies](https://git-scm.com/docs/merge-strategies).

@@ -15,7 +15,7 @@ Describe the exact screen states before extracting a component. Include empty, b
 
 For release smoke tests, install the intended signed or test-signed artifact on an owned target, exercise a representative task, and record the package, API, and result. The [Android compatibility rollout guide](../compatibility/verification-and-rollout.md) covers version-floor verification. The [kit’s emulator guide](../../git/github-actions/android-kit/guides/04-emulators-and-evidence.md) covers hosted evidence and owned emulator cleanup.
 
-Sources include the [Mukhtabir native UI guide](../../../IT%20Projects/Mukhtabir/Android/docs/guides/native-ui.md), [ShiftReport device and manual checks](../../../IT%20Projects/ShiftReport/docs/guides/android/device-checks.md), [Lects design refresh](../../../IT%20Projects/Lects/docs/android-design.md), [Musajjil proposed Android screen flow](../../../IT%20Projects/Musajjil/docs/ANDROID_SCREEN_FLOW.md), and Android UI review notes (below). Source reports describe their own devices and versions.
+Sources include the Mukhtabir native UI guide, ShiftReport device and manual checks, Lects design refresh, Musajjil proposed Android screen flow, and Android UI review notes (below). Source reports describe their own devices and versions.
 
 <a id="source-native-ui-and-offline-recovery"></a>
 
@@ -119,3 +119,19 @@ Carried over from notes exported on 30 November 2026.
 - wants suggestions of which reusable UI components/composables to create, and follow-up rounds of "more items" and "more ideas" after the first review
 - in design critiques wants concrete enhancements, not just observations
 - in a follow-up "more items" round asked for items on ease of transition (moving between screens/flows) in a UI review
+
+## Patterns from recent Compose reviews
+
+- Use one component for loading, error with Retry, and content. A failed load must never look like an empty list.
+- Show one notice at a time, keep progress indicators from shifting the layout and keep the main action in reach.
+- Say why an action is unavailable instead of hiding it or ignoring taps.
+- Write Arabic date ranges in words ("من … إلى …"): a dash gets reordered in right-to-left text. Show times in the event's own zone.
+- On old Android versions, check time-zone data. A fixed rule may be needed where the device data is outdated.
+- Give colour-coded people or shifts neighbouring colours that differ in brightness as well as hue.
+- Make map gestures optional: offer pan and zoom buttons, coordinate entry and a list.
+- Mirror directional icons in RTL, and make status bar icon contrast follow the in-app theme.
+- Make a whole row the switch target. Use chips for three or fewer choices.
+- HTML mockups can guide layout and hierarchy without becoming a WebView or a new dependency.
+- Record review decisions as applied or deferred, with the reason, so the next review does not reopen them.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*

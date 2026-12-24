@@ -30,6 +30,22 @@ Use an explicitly owned dummy project or destination. Record what each client ac
 
 Tie cleanup to the identities created during the rehearsal and record each requested action's result. An unpin changes discoverability. Deletion and access revocation need their own confirmation. If a provider refuses an action, retain the refusal alongside any successful compensating action. Keep exact live destination identifiers and raw receipts in the adopting project's private evidence.
 
-The workbook comparison and dummy transport procedures were informed by ShiftReport's October and November 2026 project-local reviews. The [project's verification record](../../IT%20Projects/ShiftReport/docs/status/current-state.md#flask-and-shared-formats) describes the scope of its own runs.
+The workbook comparison and dummy transport procedures were informed by ShiftReport's October and November 2026 project-local reviews. The project's verification record describes the scope of its own runs.
 
-Sources include [Aqaqeer demo catalog](../../IT%20Projects/Aqaqeer/docs/demo-data.md), [ShiftReport desktop and interop verification](../../IT%20Projects/ShiftReport/docs/guides/desktop/testing-and-interop.md), [Mukhtabir Android demo and recovery](../../IT%20Projects/Mukhtabir/Android/docs/guides/offline-and-recovery.md), and [Musajjil's historical desktop review](../../IT%20Projects/Musajjil/docs/PYTHON_LOGIC_REVIEW.md). The last source illustrates review classification and is a historical record.
+Sources include Aqaqeer demo catalog, ShiftReport desktop and interop verification, Mukhtabir Android demo and recovery, and Musajjil's historical desktop review. The last source illustrates review classification and is a historical record.
+
+## Building a demo and a parity map
+
+**Demo.** Install it beside the real app under its own ID. Share the screens and swap only the controller and storage: memory-only data, fake snapshot and receipts, no network or session services. Mark every exported page DEMO, keep only cosmetic settings, and add a memory adapter whenever a shared contract gains an action.
+
+**Parity map.** Name one client as the behavior reference. For each function record the owning source on the reference side, the matching entry point on the other side, and what is deliberately excluded. A source map shows coverage, not that the behavior was tested.
+
+**Interop.** Commit only synthetic fixtures with a generator script. Claim two-way file compatibility only after both directions ran; a skipped reverse check is not a pass. Run live transport tests only against a designated disposable account, with a receipt that you inspect before repeating.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*
+
+## Sample data that looks real
+
+If a demo uses real product names (for example medicines), verify name, strength and form against an authoritative label and record the source and review date. State that stock, expiry and other values are fictional, add no dosing or treatment advice, and leave brand names blank. A fresh process should return the demo to its least-privileged mode.
+
+*From Aqaqeer documents supplied on 23 December 2026; not re-tested here.*

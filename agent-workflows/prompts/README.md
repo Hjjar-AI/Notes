@@ -67,5 +67,5 @@ Use one template that fits the task and adapt it to the project scope. Arabic an
 - 📁 [Programming](programming/README.md) (11 files)
 - 📁 [Prompt review](prompt-review/README.md) (1 file)
 - 📁 [Thinking and organizing](thinking-and-organizing/README.md) (2 files)
-- 📁 [Writing and communication](writing-and-communication/README.md) (2 files)
+- 📁 [Writing and communication](writing-and-communication/README.md) (3 files)
 - [دليل استخدام الموجهات](%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D9%88%D8%AC%D9%87%D8%A7%D8%AA.md)

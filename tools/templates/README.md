@@ -12,6 +12,7 @@ Starting points that the guides link to. Every value is synthetic: replace names
 | [myapp.logrotate](myapp.logrotate) | `/etc/logrotate.d/myapp` | [Rotate and retain logs](../../operations/server-administration/logging-and-monitoring-basics.md#rotate-and-retain-logs) |
 | [ci.yml](ci.yml) | `.github/workflows/ci.yml` | [GitHub Actions cheat sheet](../../git/github-actions/github-actions-cheat-sheet.md#minimal-workflow) |
 | [pull_request_template.md](pull_request_template.md) | `.github/pull_request_template.md` | [Open a pull request](../../git/commit-messages-and-pull-requests.md#open-a-pull-request) |
+| [SECURITY.md](SECURITY.md) | Repository root or `.github/SECURITY.md` | [Security policy file](../../git/github-repository-and-ci.md#security-policy-file) |
 | [env.example](env.example) | Project root as `.env.example`; copy to `.env` locally | [Secrets management](../../operations/server-administration/secrets-management.md#local-development) |
 
 ## Using a template

@@ -37,7 +37,7 @@ Do not delete `.gradle`, `.kotlin` or an IDE directory merely because its name l
 
 ## Diagnose a project that works in only one launcher
 
-Compare the effective Gradle JVM, wrapper distribution, SDK root, Gradle home and working directory before attempting repair. Confirm the required platform and build-tools packages are present and that the execution user can traverse their parent directories. Preserve separate checkout outputs and scoped credentials if more than one app shares these paths. [Mukhtabir build and setup](../../../IT%20Projects/Mukhtabir/Android/docs/guides/build-and-setup.md) · [ShiftReport troubleshooting](../../../IT%20Projects/ShiftReport/docs/guides/android/troubleshooting.md) · [Lects Android handoff](../../../IT%20Projects/Lects/docs/android.md)
+Compare the effective Gradle JVM, wrapper distribution, SDK root, Gradle home and working directory before attempting repair. Confirm the required platform and build-tools packages are present and that the execution user can traverse their parent directories. Preserve separate checkout outputs and scoped credentials if more than one app shares these paths. (Examples: Mukhtabir, ShiftReport, Lects.)
 
 ## Understand why CI downloads again
 
@@ -91,7 +91,7 @@ Two Linux users can share maintained tool installations and a read-only dependen
 
 `GRADLE_USER_HOME` contains more than downloaded dependencies: daemon registries, wrapper distributions, configuration and caches can have different owners and locks. Writability of the top directory does not prove access to an existing daemon directory. Do not repair another user's home or live cache with recursive `chmod`, `chown`, lock deletion, or root builds.
 
-Standard Gradle supports a user-home selection (`GRADLE_USER_HOME` or `-g`) and project-cache selection (`--project-cache-dir`). Custom launchers may override environment selections, inject options, or redirect output with project properties. Read the actual launcher; [the project map](../../projects/shared-android-tooling.md) records important differences.
+Standard Gradle supports a user-home selection (`GRADLE_USER_HOME` or `-g`) and project-cache selection (`--project-cache-dir`). Custom launchers may override environment selections, inject options, or redirect output with project properties. Read the actual launcher; [build wrapper controls](project-build-wrapper-controls.md) lists what to look for.
 
 <a id="source-gradle-caches-across-linux-accounts--wrapper-distributions-and-offline-mode"></a>
 
@@ -257,7 +257,7 @@ cat gradle/wrapper/gradle-wrapper.properties
 ls "$HOME/.gradle/wrapper/dists"
 ```
 
-Do not run an unfamiliar project's `--check` helper solely because of its name. Read its implementation first: some setup/launch helpers install packages, reserve versions, seed data, or perform schema work. Use the [project tooling map](../../projects/shared-android-tooling.md) for the source-specific helpers reviewed in this extraction.
+Do not run an unfamiliar project's `--check` helper solely because of its name. Read its implementation first: some setup/launch helpers install packages, reserve versions, seed data, or perform schema work. Use the [build wrapper controls](project-build-wrapper-controls.md) for what such helpers may override.
 
 <a id="source-toolchain-and-build-preflight--check-machine-wide-activity-before-each-heavy-run"></a>
 

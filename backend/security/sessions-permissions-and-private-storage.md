@@ -38,6 +38,24 @@ A workflow capability does not itself enforce cumulative download volume. If a p
 
 Protected content must remain protected across all delivery paths. Completing an operation and releasing confidential review material can be separate outcomes: persist an authorized completion once, return a clear saved/withheld state, and later read retained results without repeating side effects.
 
+## Patterns for accounts, uploads and browser sessions
+
+**Roles.** Keep grants independent (for example organizer, moderator, admin) rather than one ladder, and do not equate an application admin with a framework superuser. Protect the last active admin from being banned, deleted or demoted.
+
+**Tokens and lockout.** Store only token hashes and rotate on refresh inside a write transaction. Persist failure counters per account and per IP, with a stricter threshold for staff. Accept client-IP headers only from a configured proxy. Tell a banned user the reason only after correct credentials.
+
+**Consent.** Make each policy change a new immutable version and keep every signup attached to the version that was accepted.
+
+**Uploads.** Stop oversized data while streaming, re-encode images to strip metadata, store under random names outside public media and audit each download. Type validation is not malware scanning.
+
+**Review queues.** Claim atomically and let only the lock holder decide. Show the holder's name and give admins an unlock. Delete identity documents after the decision is committed.
+
+**Server-rendered web client on a token API.** Keep tokens in HttpOnly, SameSite cookies (Secure outside local development), require CSRF on every mutation including logout, forward only allowlisted operations (never a URL from the browser) and keep tokens out of HTML and JavaScript storage.
+
+**Account export and deletion.** Exclude password and token hashes from exports. On deletion, anonymize audit actors, release held reservations, decide who stewards published items and clean private files after the commit.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*
+
 ## Sources
 
 Clinic contracts/operations/UI records; Lects accounts/notifications guides; Mukhtabir agent, contracts and archived relationship/learning reviews. [Django CSRF reference](https://docs.djangoproject.com/en/5.2/ref/csrf/) · [source coverage](../../library/guide-sources-and-checks.md#historical-project-extraction). These are design patterns, not a claim that any current deployment has been security-certified.

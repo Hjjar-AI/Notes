@@ -76,11 +76,11 @@ Verified all 236 mapped destinations are reachable from the main index. Checked 
 
 The former topic indexes were consolidated into the main, Android, Operations, Design and Documents, and Tools indexes. The original technology library index described 195 notes, plus its topic indexes. Its Arabic and English material remains in the corresponding topic and project guides.
 
-Retained project plans, schemas, extraction templates, tooling comparisons and historical workflow records are in [Project References](../projects/README.md). The [dated Aqaqeer extraction](../Verification%20and%20Recovery/Reference%20Records.md) keeps all nine original files and their relative paths within the snapshot. Contemporary procedures are in the current topic guides.
+Retained project plans, schemas, extraction templates, tooling comparisons and historical workflow records are in [Project References](../projects/README.md). The dated Aqaqeer extraction (since removed; Git history keeps it) kept all nine original files and their relative paths within the snapshot. Contemporary procedures are in the current topic guides.
 
 ### Supplied Git and Vue guides
 
-The original Git guide map traced setup and daily work to the [daily and recovery guide](../git/daily-work-and-recovery.md), ignore templates to [repository hygiene](../git/repository-hygiene.md), integrations to [branches and conflicts](../git/branches-and-conflicts.md), repository administration to [Git administration](../git/repository-administration.md), collaboration to [GitHub repository controls](../git/github-repository-and-ci.md), and editor workflows to [Git in VS Code](../ide/git-in-vscode.md). Corrections to the earlier orphan-snapshot and ignore-rule claims live in the [history rewrite guide](../git/history-rewrites-and-secret-cleanup.md) and repository hygiene guide. The [ShiftReport record](../projects/shiftreport/git-workflow-local-reference.md) retains project-specific history. The earlier editor did not check live project state or execute those instructions.
+The original Git guide map traced setup and daily work to the [daily and recovery guide](../git/daily-work-and-recovery.md), ignore templates to [repository hygiene](../git/repository-hygiene.md), integrations to [branches and conflicts](../git/branches-and-conflicts.md), repository administration to [Git administration](../git/repository-administration.md), collaboration to [GitHub repository controls](../git/github-repository-and-ci.md), and editor workflows to [Git in VS Code](../ide/git-in-vscode.md). Corrections to the earlier orphan-snapshot and ignore-rule claims live in the [history rewrite guide](../git/history-rewrites-and-secret-cleanup.md) and repository hygiene guide. The ShiftReport record is now a generic [publication checklist](../git/safe-publication-checklist.md). The earlier editor did not check live project state or execute those instructions.
 
 The supplied VueSPA note is represented in the [Vue design and delivery guide](../frontend/vue/vue-spa-design-and-delivery.md) and the [design prompt](../agent-workflows/prompts/programming/vue-spa-design-prompt.md), including its reusable instructions and original metadata. The earlier report identified that prompt as byte-identical to the supplied `Skills/VueSPA skill.txt`. It was kept as reference material without installation or activation.
 
@@ -94,7 +94,7 @@ The earlier source report recorded read-only extraction followed by authorized c
 | --- | --- |
 | JDK/Gradle/SDK, caches, KSP, signing, devices, releases, native UI/offline | [Android development](../android/README.md) |
 | Two Linux users, permissions, shell configuration and separate credentials | [Multiple accounts](../systems/shared-administration/multiple-linux-accounts.md) |
-| Actual Mukhtabir / ShiftReport / Lects wrapper and signing differences | [Project tooling map](../projects/shared-android-tooling.md) |
+| Actual Mukhtabir / ShiftReport / Lects wrapper and signing differences | [Build wrapper controls](../android/build-and-toolchains/project-build-wrapper-controls.md) |
 | Supplied VueSPA workflow and reusable original prompt | [Vue design and delivery](../frontend/vue/vue-spa-design-and-delivery.md), [prompt](../agent-workflows/prompts/programming/vue-spa-design-prompt.md) |
 | Shared UI owners, RTL, themes, async lifecycle, accessibility, print | [UI ownership](../frontend/ui-ownership-themes-and-rtl.md) |
 | Versioned transactions, receipts and uncertain outcomes | [Write recovery](../verification-and-recovery/durable-writes-and-offline-recovery.md#source-versioned-writes-and-uncertain-outcomes) |
@@ -181,3 +181,49 @@ The entries above describe earlier passes. These archived copies were later remo
 | Saved MultiCodex guides | [Manual setup and review record](../ide/multicodex/manual-setup.md) |
 | AI context report notes | [Source review packets](../agent-workflows/source-review-packets.md#sizing-a-context-bundle-for-an-ai-model) |
 | Termux installation transcript | [Termux compact guide](../systems/termux/termux-comprehensive-compact-guide.md) |
+
+## Project documents added on 23 December 2026
+
+Twenty uploaded files from Munassiq, Clinic (backend and frontend) and ShiftReport were distributed into topic guides and short project pages. Exact commands, environment settings and run evidence stay in those repositories. Nothing was built, run or re-tested.
+
+| Material | Where it went |
+| --- | --- |
+| Agent rules | [Instructions and handoffs](../agent-workflows/instructions-and-handoffs.md#authorization-and-execution-rules-worth-stating) |
+| Workflow and Git notes | [Actions guide](../git/github-actions/github-actions-builds-artifacts-and-releases.md#practices-from-multi-platform-and-android-projects), [security policy](../git/github-repository-and-ci.md#security-policy-file) |
+| Accounts and dashboard | [Sessions and permissions](../backend/security/sessions-permissions-and-private-storage.md#patterns-for-accounts-uploads-and-browser-sessions) |
+| Deployment, setup and bundles | [Home server](../operations/deployment/home-server-with-static-ip-https.md), [release verification](../operations/deployment/verify-release-bundles.md), [packaging](../operations/deployment/windows-packaging.md) |
+| Android and design | [Server connection](../android/devices-and-ui/connecting-to-a-self-hosted-server.md), [UI checks](../android/devices-and-ui/native-ui-and-device-checks.md) |
+| Telegram and locations | [Telegram as a store](../networking/telegram/telegram-as-a-shared-store.md), [location data](../backend/databases/seeding-location-data.md) |
+| Project decisions | [Munassiq](../projects/munassiq/README.md), [Clinic](../software-design/project-invariants.md), [ShiftReport](../software-design/project-invariants.md) |
+
+A second batch of twenty ShiftReport files was added the same day. Workstation paths, account names and certificate fingerprints were left out.
+
+| Material | Where it went |
+| --- | --- |
+| Android tests and device checks | [Instrumentation and emulator testing](../android/devices-and-ui/instrumentation-and-emulator-testing.md) |
+| Build and troubleshooting | [Toolchain upgrade lessons](../android/build-and-toolchains/build-cache-troubleshooting.md#lessons-from-a-coordinated-toolchain-upgrade) |
+| Windows packaging and requirements | [Tk applications](../operations/deployment/windows-packaging.md#native-tk-and-customtkinter-applications) |
+| Git and workflow operations | [Evidence and cleanup](../git/github-actions/github-actions-builds-artifacts-and-releases.md#keep-evidence-then-clean-up) |
+| Demo, interop and web map | [Demo and parity](../verification-and-recovery/isolated-demos-and-client-parity.md#building-a-demo-and-a-parity-map) |
+| Architecture, protocol, setup, design, About | [ShiftReport architecture](../networking/telegram/telegram-as-a-shared-store.md) |
+| `extract_vba.py` | [VBA extraction](../tools/vba/README.md) |
+
+Telegram identifier collection and the shared Android workstation layout were already covered and were not copied again.
+
+A third batch of 19 Aqaqeer verification files was added the same day. The reusable methods went into the verification, backup, signing, instrumentation and secrets guides, a generic [JUnit reconciler](../tools/testing/README.md) and [Aqaqeer's tooling page](../android/devices-and-ui/instrumentation-and-emulator-testing.md). Device serials and workstation paths were left out; project scripts were not copied.
+
+A fourth batch of 20 Aqaqeer documents and scripts was added the same day: reusable points went into the handoff, CSV import, backup, demo, Telegram, release, Actions and testing-tool pages, with a project summary in [Aqaqeer implementation notes](../software-design/scoping-small-team-apps.md). The detailed requirements, architecture, Arabic user guide, run history and sample drug table stay in the project repository.
+
+Also on 23 December 2026: project-neutral rewrites of the supplied scripts were added as [reference scripts](../tools/reference-scripts.md) (tested with fakes only), and a supplied Arabic [prompting guide](../ai/prompting/medical-study-prompting-guide.md) and prompt library were copied with only titles and links changed; their external claims were not rechecked.
+
+Later that day: [corrected copies](../projects/aqaqeer/fixed-scripts/README.md) of five supplied scripts; the [video style library](../design-and-documents/medical-animation-style-library.md) (video links removed, content not rechecked); generalized versions of a [checklist workflow](../design-and-documents/checklist-booklet-from-pasted-text.md) and a [chapter rewrite brief](../agent-workflows/prompts/writing-and-communication/restructure-a-reference-chapter.md).
+
+A second pass on 23 December 2026 finished reading the long project documents and added the missing points to the CI, emulator, signing, offline-recovery and data-import guides. It also checked the two medical prompting files and the video style library against their linked sources:
+
+- Replaced a broken WHO link and an unreachable NICE link in the [prompting guide](../ai/prompting/medical-study-prompting-guide.md).
+- Qualified the Larsen trial summary in the prompt library (testing with feedback; 40 participants completed).
+- Added a [pharmacology check](../design-and-documents/medical-animation-style-library.md#pharmacology-check) to the video style library.
+- The `hw.heapSize` setting was confirmed in the emulator action's source; whether the emulator ignores it was not tested.
+- Sources were read as fetched pages, in places only the relevant part or abstract. Link anchors and the videos themselves were not checked.
+
+Later on 23 December 2026, at the owner's request, project-bound rules and notes were rewritten as project-neutral guides that name the project only as an example. The project pages they replaced were removed, including status snapshots, which were not carried over. Git history keeps the originals. Links into a local `IT Projects` folder, which this repository does not contain, became plain names. Product plans, feature ideas, data definitions, extraction prompts and the corrected Aqaqeer scripts stay under [projects](../projects/README.md).

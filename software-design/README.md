@@ -46,3 +46,5 @@ Architecture and reusable engineering reference material.
 
 - 📁 [Architecture](architecture/README.md) (3 files)
 - 📁 [References](references/README.md) (4 files)
+- [Scoping an app for a small team](scoping-small-team-apps.md)
+- [Rules worth fixing early](project-invariants.md)

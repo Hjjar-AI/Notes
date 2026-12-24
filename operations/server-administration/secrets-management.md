@@ -113,3 +113,9 @@ Rotate when someone with access leaves, when a device is lost, after a suspected
 5. Notify affected people if their data may have been accessed, according to your obligations.
 
 Related: [Server hardening checklist](server-hardening-checklist.md), [Self-signed certificates](../../backend/security/self-signed-certificates.md). [Operations index](../README.md)
+
+## Scanning Git history without leaking findings
+
+Pin the scanner archive by checksum and scan all refs with full redaction, for example `gitleaks git . --log-opts=--all --redact=100`. Write the report with mode 600, print only the finding count to public logs, and treat a timeout or empty report as an incomplete scan, not a pass. A found secret must still be revoked or rotated.
+
+*From Aqaqeer verification scripts supplied on 23 December 2026; not re-run here.*

@@ -130,7 +130,7 @@ Updates normally require the same package, a compatible signing identity/lineage
 
 ## Rehearse both first install and update
 
-Select the candidate by exact bytes and keep a synthetic installed baseline for the update. Check the package ID, version code, supported signature schemes and intended certificate before touching the test device. Exercise first launch and replace the baseline through the intended delivery path. Inspect preserved local state after the update. Keep a restricted signing receipt and a separate runtime acceptance record. A recorded signer and source prove artifact identity. Update acceptance needs its own observation. [Aqaqeer release procedure](../../../IT%20Projects/Aqaqeer/docs/release.md) · [Lects direct distribution](../../../IT%20Projects/Lects/docs/release.md)
+Select the candidate by exact bytes and keep a synthetic installed baseline for the update. Check the package ID, version code, supported signature schemes and intended certificate before touching the test device. Exercise first launch and replace the baseline through the intended delivery path. Inspect preserved local state after the update. Keep a restricted signing receipt and a separate runtime acceptance record. A recorded signer and source prove artifact identity. Update acceptance needs its own observation. For an in-place update, record the package UID and first-install time (`adb shell dumpsys package <id>`) before and after: an unchanged pair shows the app was updated rather than reinstalled. (Used in Aqaqeer and, for direct distribution, Lects.)
 
 ## Diagnose failures without replacing identity
 
@@ -220,7 +220,7 @@ Use the verified release certificate fingerprint; assetlinks contains public dat
 
 ### Version reservations are project-specific
 
-Some reviewed launchers reserve one patch/code pair per packaging invocation, share it across variants, and retain gaps after failure/cancellation. IDE/direct Gradle/Windows paths can bypass those POSIX reservations. Preserve tracked counters and synchronize across machines; disconnected counters cannot guarantee globally unique codes. Never reuse a consumed reservation merely to make the history look tidy. See the [tooling map](../../projects/shared-android-tooling.md) for actual flags and boundaries.
+Some reviewed launchers reserve one patch/code pair per packaging invocation, share it across variants, and retain gaps after failure/cancellation. IDE/direct Gradle/Windows paths can bypass those POSIX reservations. Preserve tracked counters and synchronize across machines; disconnected counters cannot guarantee globally unique codes. Never reuse a consumed reservation merely to make the history look tidy. See [build wrapper controls](../build-and-toolchains/project-build-wrapper-controls.md).
 
 Source trail: [extraction map](../../library/guide-sources-and-checks.md#historical-project-extraction), especially Lects release/deployment/Android notes and the two shared-signing/build guides. Historical signing/device claims are retained as source observations, not current acceptance.
 

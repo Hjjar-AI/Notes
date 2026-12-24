@@ -26,7 +26,7 @@ External links can be informational while in-app registration remains authoritat
 
 ## Reservation transitions
 
-For event registration, define the states of a reservation and which actor can change each state. Allocate a seat, advance the waitlist and record the notification intent through the same durable decision. Make waitlist ordering deterministic, including ties. If rescheduling temporarily holds seats for reconfirmation, give each hold an expiry and make its release and promotion idempotent. Test two users competing for the last seat and a deadline crossing a reschedule or cancellation. The [Lects proposal](../../projects/lectures-dashboard/README.md) preserves its original product choices.
+For event registration, define the states of a reservation and which actor can change each state. Allocate a seat, advance the waitlist and record the notification intent through the same durable decision. Make waitlist ordering deterministic, including ties. If rescheduling temporarily holds seats for reconfirmation, give each hold an expiry and make its release and promotion idempotent. Test two users competing for the last seat and a deadline crossing a reschedule or cancellation. The [Munassiq planning prompt](../../projects/munassiq/planning-prompt.md) preserves its original product choices.
 
 ## Immutable evidence and delayed receipts
 

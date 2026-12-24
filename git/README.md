@@ -46,3 +46,4 @@ Start with the daily guide, then use the branches and editor guides when needed.
 - [Git repository administration](repository-administration.md)
 - [Repository consolidation and history preservation](repository-consolidation.md)
 - [Tracked files, ignore rules, and repository cleanup](repository-hygiene.md)
+- [Checklist: publish a repository change safely](safe-publication-checklist.md)

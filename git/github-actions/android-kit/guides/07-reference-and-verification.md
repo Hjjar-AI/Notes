@@ -5,13 +5,13 @@
 
 ## Patterns drawn from the three projects
 
-This kit is independent of those checkouts. Paths below are optional reference links for the shared workstation and can be absent on other machines.
+This kit is independent of those checkouts. The project names are examples of where each pattern was used.
 
-| Reference | Pattern retained | What to decide per project |
+| Example project | Pattern retained | What to decide per project |
 | --- | --- | --- |
-| [Aqaqeer build and Actions guide](../../../../../IT%20Projects/Aqaqeer/docs/build.md) | Typed dispatch inputs, variant boundaries, fresh production extraction, resolved dependency/advisory checks, short evidence retention and limited HTTP 429 retries | Gradle/KSP scope, version registry, stable signer policy, account budget and any automated retention |
-| [ShiftReport workflow guide](../../../../../IT%20Projects/ShiftReport/docs/guides/android/git-and-github.md) | Selectable API coverage, distinct capture and instrumentation, separate signed artifacts, ownership and transport diagnostics | API matrix, old-API shell qualification and exact offline cases for the current app |
-| [Mukhtabir workflow guide](../../../../../IT%20Projects/Mukhtabir/Android/docs/guides/git-and-github.md) | Separate primary/demo packages, per-module JVM/lint evidence, version-preserving builds, artifact-first signing and preview-first maintenance | Modules and variants, local version flags, release or application-specific policies |
+| Aqaqeer | Typed dispatch inputs, variant boundaries, fresh production extraction, resolved dependency/advisory checks, short evidence retention and limited HTTP 429 retries | Gradle/KSP scope, version registry, stable signer policy, account budget and any automated retention |
+| ShiftReport | Selectable API coverage, distinct capture and instrumentation, separate signed artifacts, ownership and transport diagnostics | API matrix, old-API shell qualification and exact offline cases for the current app |
+| Mukhtabir | Separate primary/demo packages, per-module JVM/lint evidence, version-preserving builds, artifact-first signing and preview-first maintenance | Modules and variants, local version flags, release or application-specific policies |
 
 Rulesets, paid features, schedules, remote counters, release naming, KSP processors, Gradle wrappers and application fixture methods differ across those projects. The kit centralizes all adopter inputs in its JSON template and expects explicit review before enabling jobs. The sample confines cleanup to a preview and signing to artifacts. Add publisher, deletion and instrumentation workflows using the guides after project-specific decisions.
 

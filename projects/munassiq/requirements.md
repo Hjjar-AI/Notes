@@ -1,4 +1,4 @@
-# Events, lectures and service listings app: requirements
+# Munassiq (مُنسِّق): requirements
 
 Carried over from notes exported on 30 November 2026. Decisions for a planned web server and Android app, aimed at psychiatrists and maybe psychologists. Later bullets can refine earlier ones.
 

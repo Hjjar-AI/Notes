@@ -21,3 +21,5 @@
 - [Python Web Server with PostgreSQL](python-web-server-with-postgresql.md)
 - [SQL indexing and migrations cheat sheet](sql-indexing-and-migrations-cheat-sheet.md)
 - [SQLite - Concurrency, WAL, JSON, and EMR](sqlite-concurrency-wal-json-and-emr.md)
+- [Seed countries and cities from GeoNames](seeding-location-data.md)
+- [Django: SQLite to MariaDB and Memcached](django-sqlite-to-mariadb-and-memcached.md)

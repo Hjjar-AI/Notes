@@ -19,11 +19,21 @@ Use explicit desired values for retryable setters, such as “bookmark on.” A 
 
 Apply a received result only to the matching route/entity, owner, and active request generation. Guard late callbacks after a user changes account, signs out, or closes the editor. Protect saved drafts, cached downloads and receipts by account/server. Define what stays readable with an offline or expired session and what requires fresh authorization.
 
+## Merging offline edits and destructive maintenance
+
+- Merge three ways (common base, local, server) and surface real conflicts. A later timestamp alone must not win.
+- Read the published result back before marking local changes as acknowledged.
+- Require a fresh backup receipt, tied to the current data state, before irreversible cleanup.
+- Do not wipe data or keys to get past a mismatch; stop and keep the evidence.
+- Make Undo recheck the current values and record a new edit, so it cannot overwrite a later change.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*
+
 ## Verify the exact interruption
 
 Use synthetic fixtures to force a pause before commit, after durable commit but before acknowledgement, and during a subsequent read. Check separate handling of stale revision, repeated same intent, modified intent, removed target and inaccessible result. Observe the actual precondition and mutation count. Verify after reopening the app where durability is the claim. Keep identifiers and timings in evidence without logging private request bodies.
 
-Project source patterns include [Mukhtabir write recovery and concurrency](../../IT%20Projects/Mukhtabir/backend/docs/contracts/writeRecovery.md), [Mukhtabir Android offline behavior](../../IT%20Projects/Mukhtabir/Android/docs/guides/offline-and-recovery.md), [ShiftReport desktop interop](../../IT%20Projects/ShiftReport/docs/guides/desktop/testing-and-interop.md), and [Aqaqeer operations](../../IT%20Projects/Aqaqeer/docs/operations.md). These sources define the actual project behaviors. See [test scope and evidence](verification-test-scope-evidence-and-recovery.md) for evidence limits and [backup design](encrypted-backups-format-and-recovery-design.md) for staged restore.
+Project source patterns include Mukhtabir write recovery and concurrency, Mukhtabir Android offline behavior, ShiftReport desktop interop, and Aqaqeer operations. These sources define the actual project behaviors. See [test scope and evidence](verification-test-scope-evidence-and-recovery.md) for evidence limits and [backup design](encrypted-backups-format-and-recovery-design.md) for staged restore.
 
 <a id="source-versioned-writes-and-uncertain-outcomes"></a>
 

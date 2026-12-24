@@ -277,7 +277,7 @@ All original bundles, intermediate stages, final bundles, and SHA-256 receipts a
 | `square-markers/` | Selected square-marker text prompts, prior versions, and receipt |
 | `pickers/` | Current picker bundles, preceding square-marker bundles, and receipt |
 
-The archived `pickers/*.before` bundles restore square-marker text prompts. Use the root `.original` files to restore the original installation. The intermediate bundles are indexed by their original paths. Use the local evidence resolver’s `--extract` option to recover one. [Local evidence recovery](../IT%20Projects/Aqaqeer/local/verification/README.md)
+The archived `pickers/*.before` bundles restore square-marker text prompts. Use the root `.original` files to restore the original installation. The intermediate bundles are indexed by their original paths. Use the local evidence resolver’s `--extract` option to recover one.
 
 The evidence inventory is:
 
@@ -388,13 +388,13 @@ The user confirmed that the initial hint text became visible. The final picker r
 
 ## Reference locations on this workstation
 
-- [Aqaqeer workflow sources](../IT%20Projects/Aqaqeer/.github/workflows/)
-- [Repository CI policy](../IT%20Projects/Aqaqeer/.github/scripts/check-ci-policy.py)
-- [Repository working rules](../IT%20Projects/Aqaqeer/.github/AGENTS.md)
-- [Build and workflow guide](../IT%20Projects/Aqaqeer/docs/build.md)
-- [Validation and limitations](../IT%20Projects/Aqaqeer/docs/validation.md)
-- [Retained extension evidence](../IT%20Projects/Aqaqeer/local/verification/runs/current/vscode-workflow-hints-0.32.3/)
-- [Local evidence manifest](../IT%20Projects/Aqaqeer/local/verification/manifest.json)
+- Aqaqeer workflow sources
+- Repository CI policy
+- Repository working rules
+- Build and workflow guide
+- Validation and limitations
+- Retained extension evidence
+- Local evidence manifest
 - Installed extension: `/home/mhmmd/.vscode/extensions/github.vscode-github-actions-0.32.3/`
 - Inspected VS Code API declarations: `/usr/share/code/resources/app/out/vscode-dts/vscode.d.ts`
 - Inspected renderer and styles: `/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js` and `.css`

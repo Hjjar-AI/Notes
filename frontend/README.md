@@ -44,3 +44,4 @@ Vue guides, state-management notes, and reusable UI templates. Template code was
 - [i18n migration protocol (project-agnostic)](internationalization-migration.md)
 - [Node and frontend tooling](node-and-frontend-tooling.md)
 - [UI Ownership - Themes, RTL, and Async State](ui-ownership-themes-and-rtl.md)
+- [Checklist: predictable data flow](data-flow-review-checklist.md)

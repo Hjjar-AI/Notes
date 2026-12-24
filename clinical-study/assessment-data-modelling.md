@@ -31,4 +31,4 @@ When a consumer supports several export contracts, validate each version against
 
 Validate coverage, field constraints, encodings, answer indexes, repeated cases and stable IDs. Review a representative export/import round trip with synthetic data. Use the [source and translation guide](source-and-translation-review.md) for editorial decisions and clinical source checks.
 
-Derived from Mukhtabir's [book extraction skill](../../IT%20Projects/Mukhtabir/backend/docs/reusable-skills/book-data-extraction/SKILL.md) and [assessment data reference](../../IT%20Projects/Mukhtabir/backend/docs/reusable-skills/book-data-extraction/references/assessment-data.md).
+Derived from Mukhtabir's book extraction skill and assessment data reference.
