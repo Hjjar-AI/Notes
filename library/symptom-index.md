@@ -58,6 +58,7 @@ Find the message or behavior you are seeing, then follow the link. Each row name
 
 | You see | Usual cause | Go to |
 | --- | --- | --- |
+| Port light on but no link, `NO-CARRIER`, `Link detected: no` | Cable, port or chip fault, or speed negotiation | [Diagnosis ladder](../networking/ethernet-link-troubleshooting/diagnosis-ladder.md), [Linux link commands](../networking/ethernet-link-troubleshooting/linux-link-commands.md) |
 | No internet at all | Failure at some layer | [The method](../networking/network-troubleshooting-toolkit.md#the-method) |
 | Pages fail but pinging an address works | DNS | [DNS common failures](../networking/dns-basics-and-troubleshooting.md#common-failures) |
 | `NXDOMAIN`, `SERVFAIL` | Missing record or resolver problem | [DNS common failures](../networking/dns-basics-and-troubleshooting.md#common-failures) |

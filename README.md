@@ -24,6 +24,7 @@
 | Build a web front end or copy UI templates | [Frontend](frontend/README.md) |
 | Find launchers, converters or note migration instructions | [Tools and scripts](tools/README.md) |
 | Find reading roadmaps and saved study notes | [Learning and research](learning/README.md) |
+| Review AI-written code, plan a project before the first prompt, or diagnose a failing test | [Vibe coding](vibe-coding/README.md) |
 | Look up commands and syntax quickly | [Cheat sheets and quick references](library/cheat-sheets.md) |
 | Find a fix from an error message or symptom | [Symptom index](library/symptom-index.md) |
 | Look up a term | [Glossary](library/glossary.md) |
@@ -60,10 +61,11 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | [`ide/`](ide/README.md) | 14 |
 | [`learning/`](learning/README.md) | 3 |
 | [`library/`](library/README.md) | 6 |
-| [`networking/`](networking/README.md) | 29 |
+| [`networking/`](networking/README.md) | 34 |
 | [`operations/`](operations/README.md) | 39 |
 | [`projects/`](projects/README.md) | 34 |
 | [`software-design/`](software-design/README.md) | 12 |
 | [`systems/`](systems/README.md) | 28 |
 | [`tools/`](tools/README.md) | 46 |
 | [`verification-and-recovery/`](verification-and-recovery/README.md) | 5 |
+| [`vibe-coding/`](vibe-coding/README.md) | 6 |
