@@ -25,7 +25,7 @@ Use the adopting repository's build instructions for its exact paths, versions, 
 
 - [System Images](system-images/README.md)
 
-For dated differences in project wrappers, signing overrides and generated outputs, use the [Android project tooling comparison](../projects/shared-android-tooling.md).
+For wrapper, signing-override and output-location patterns, use [build wrapper controls](build-and-toolchains/project-build-wrapper-controls.md).
 
 ## All files in this folder
 
@@ -34,3 +34,4 @@ For dated differences in project wrappers, signing overrides and generated outpu
 - 📁 [Devices and UI](devices-and-ui/README.md) (3 files)
 - 📁 [Signing and release](signing-and-release/README.md) (3 files)
 - 📁 [System images](system-images/README.md) (4 files)
+- [Controls for a customized build wrapper](build-and-toolchains/project-build-wrapper-controls.md)

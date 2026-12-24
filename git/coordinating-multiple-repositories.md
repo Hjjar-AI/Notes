@@ -16,7 +16,7 @@ This note keeps the project-specific repository map and coordination rules. Shar
 
 List the frontend, backend, and Android checkouts and their active base branches. Confirm the remote, default branch, access, and reviews in each. The October 2026 Quiz notes used `main` across three independent repositories. This describes the October 2026 convention. Consult the current project guides for the exact remote names and rules.
 
-Sources include the earlier Quiz coordination notes and the current Mukhtabir [Android Git guide](../../IT%20Projects/Mukhtabir/Android/docs/guides/git-and-github.md), [backend documentation](../../IT%20Projects/Mukhtabir/backend/docs/README.md), and [frontend documentation](../../IT%20Projects/Mukhtabir/frontend/docs/README.md).
+Sources include the earlier Quiz coordination notes and the current Mukhtabir Android Git guide, backend documentation, and frontend documentation.
 
 
 ## Start a change in one repository

@@ -79,3 +79,14 @@ Server PDFs use their own renderer/font contract. Open exact retained bytes, kee
 Review narrow/short screens, boundary widths, large text/zoom, RTL/LTR, long mixed values, zero/one/many states, nested overlays, keyboard/IME, all intended themes/densities and reduced motion. Source examples include 320–390px phones, 768/769px boundaries and larger desktops, with badges crossing 0/1/99/100. These are useful cases, not proof of complete coverage.
 
 DOM emulation/import smoke checks do not measure layout, real focus/native popups, font requests, browser print or actual accessibility. A set of focused reruns is not automatically one clean full run or new unique scenarios. Keep source, browser and device evidence separate. [Source coverage](../library/guide-sources-and-checks.md#historical-project-extraction).
+
+## Details that are easy to miss
+
+- Keep machine values (codes, numbers, identifiers) left-to-right inside RTL layouts.
+- Parse dates strictly and reject rollovers. Treat only null, undefined and the empty string as missing: keep zero, "no", "unknown" and year-only birth.
+- When recovering a saved edit whose server version has changed, show the server values and offer the saved fields for explicit review. Never take a new edit version from a later read.
+- Only the top overlay handles Tab and Escape.
+- On session change, clear drafts, stores, caches, previews and polls, and reject late responses.
+- For preprinted paper, keep physical right and down offsets independent of RTL, print at 100% and check with a printed 50 mm ruler.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*

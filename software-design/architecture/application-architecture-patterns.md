@@ -407,3 +407,14 @@ src/
 Atomic Design is a powerful way to structure your Vue components for long-term maintainability. Since you already have a solid base with feature modules and global base components, transitioning to a full Atomic Design system is mostly a matter of **reorganizing existing components** and adding **template/layout layers**. It's especially beneficial if you plan to expand the app or involve multiple developers.
 
 Would you like me to provide a detailed migration plan or a sample template/component refactor for one area (e.g., Dashboard or QuestionList)?
+
+## Safe CSV import
+
+- Stream strict UTF-8 with an optional BOM; limit bytes, records, cell size and columns.
+- Fail the whole file before writing when headers are duplicate or unknown or quoting is broken. Report other problems per row.
+- Preview first. Rows start unselected, duplicates need an explicit decision, and clearing an optional value is explicit.
+- Bind column names to stable IDs for the session, so a later rename cannot redirect the write.
+- Commit in small chunks, each with its history in one transaction, rechecking targets and permissions. Keep earlier chunks if a later one fails.
+- In result files, neutralize formula-looking cells.
+
+*From Aqaqeer documents supplied on 23 December 2026; not re-tested here.*

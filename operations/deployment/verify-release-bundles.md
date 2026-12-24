@@ -11,4 +11,13 @@ Choose the source revisions, workflow definition and intended target OS before b
 
 When replacing a failed build, keep the earlier result and bind the retry to one exact source/definition pair. A later green smoke check applies to the archive it exercised. Project-specific package names, tags and expected runtime dependencies stay in their own build guide.
 
-Clinic documents verifying downloaded packages separately on Linux and Windows, with an exact frontend revision recorded next to the backend commit. ShiftReport's web and native Windows packages each have their own resource and shutdown checks. These are source examples of the procedure. [Clinic release automation](../../../IT%20Projects/Clinic/backend/docs/automation.md) · [ShiftReport Flask bundle](../../../IT%20Projects/ShiftReport/web/bundle.md) · [Windows packaging](windows-packaging.md)
+Clinic documents verifying downloaded packages separately on Linux and Windows, with an exact frontend revision recorded next to the backend commit. ShiftReport's web and native Windows packages each have their own resource and shutdown checks. These are source examples of the procedure. Clinic release automation · ShiftReport Flask bundle · [Windows packaging](windows-packaging.md)
+
+## Smoke checks and draft releases
+
+- Give the program a `check` command that exercises locks, MIME types, time zones, fonts and a sample PDF without reading real configuration or opening a database.
+- Verify each archive on its own operating system: check the SHA-256 and source commits, extract into a path containing spaces and run the extracted program. Start it with disposable settings and confirm that anonymous access to private data is refused.
+- Do not install on the verification machine anything the bundle claims to include.
+- Create a draft release only from a successful run: download and verify the archives again, require the tag to point at that run's commit, and never overwrite existing assets.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*

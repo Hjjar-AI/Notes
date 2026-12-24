@@ -9,9 +9,9 @@
 | Branch and tag rulesets | Which refs may be created, updated, or deleted and by whom. Keep desired settings available for review and verify applied rules through GitHub when authorized. |
 | Workflow and signing controls | Which refs can run privileged jobs, which jobs need write permissions or secrets, and which actions use reviewed full commit SHAs. Inspect local composite actions and the scripts they invoke. |
 
-### Aqaqeer's choices
+### Example choices (used in Aqaqeer)
 
-The checked-in branch ruleset protects the default branch from force pushes and deletion. The tag ruleset protects reservation and production tags from updates and deletion. Aqaqeer documented applying both on 15 November 2026 with direct pushes and tag creation allowed. The shared version registry relies on retaining consumed reservation tags, including after failed builds or cleanup. Treat the GitHub settings record as dated evidence. Check live settings before changing or relying on enforcement for an operation. [Branch policy](../../IT%20Projects/Aqaqeer/.github/repository-settings/default-branch.json) · [Tag policy](../../IT%20Projects/Aqaqeer/.github/repository-settings/production-tags.json) · [Recorded settings review](../../IT%20Projects/Aqaqeer/docs/evidence/repository-review-20261114.md)
+The checked-in branch ruleset protects the default branch from force pushes and deletion. The tag ruleset protects reservation and production tags from updates and deletion. Aqaqeer documented applying both on 15 November 2026 with direct pushes and tag creation allowed. The shared version registry relies on retaining consumed reservation tags, including after failed builds or cleanup. Treat the GitHub settings record as dated evidence. Check live settings before changing or relying on enforcement for an operation.
 
 ## Review a workflow change across its dependencies
 
@@ -20,7 +20,7 @@ The checked-in branch ruleset protects the default branch from force pushes and 
 3. Trace each output or artifact to its consumer. Review the names, version source, exact run identity, visibility, and retention. Keep signing or publication permissions scoped to the jobs that need them.
 4. Update the usage guide when input values, defaults, guards, or output contracts change. Record source review, compilation, runtime results, and human acceptance individually. The [Android kit operating guides](github-actions/android-kit/README.md#guides) provide the detailed workflow patterns.
 
-A source-only check can verify paths, local links, and repository policies before a build. Find out whether it reads the working tree, staged files, or the committed checkout. Aqaqeer’s source-only checker includes eligible untracked files and reads current file contents, so review the staged diff separately. [Aqaqeer repository check](../../IT%20Projects/Aqaqeer/docs/build.md#setup-and-commands)
+A source-only check can verify paths, local links, and repository policies before a build. Find out whether it reads the working tree, staged files, or the committed checkout. Aqaqeer’s source-only checker includes eligible untracked files and reads current file contents, so review the staged diff separately.
 
 ## Bind a run or artifact to its source
 
@@ -43,11 +43,11 @@ Set these variables for the actual run and candidate. The tag command resolves a
 
 For a targeted retry, preserve original failures and carry forward valid passes only when their source, environment, and inputs still support the claim. Check whether a shared workflow input reruns passing jobs too. Determine whether a retry reuses the same artifact or consumes a new version reservation. Keep evidence before its workflow retention expires, and keep public receipts free of secrets. [Verification and recovery guide](../verification-and-recovery/verification-test-scope-evidence-and-recovery.md#preserve-evidence-and-resume-selectively) · [Android signing and retention guide](github-actions/android-kit/guides/05-signing-release-and-retention.md)
 
-### Aqaqeer's release and recovery evidence
+### Example release and recovery evidence (Aqaqeer)
 
-The validation record ties the published `0.0.13` APK to source `436022e` and workflow run `46239334828`. That record lists package and signer checks and links the release. The plan tracks startup, representative app behavior, and in-place update acceptance separately. Use the recorded source when reviewing that APK, even after documentation commits advance the branch. [Signing and release procedure](../../IT%20Projects/Aqaqeer/docs/release.md) · [Release validation](../../IT%20Projects/Aqaqeer/docs/validation.md#private-release-preparation) · [Remaining signed APK acceptance](../../IT%20Projects/Aqaqeer/docs/plan.md#rel1--signed-apk-acceptance--p1)
+The validation record ties the published `0.0.13` APK to source `436022e` and workflow run `46239334828`. That record lists package and signer checks and links the release. The plan tracks startup, representative app behavior, and in-place update acceptance separately. Use the recorded source when reviewing that APK, even after documentation commits advance the branch.
 
-The project adds workflow 16 for recovery boundaries and resource checks. Its selectors and helpers are project-specific. When adopting the pattern elsewhere, use synthetic fixtures, show that the intended fault was reached, verify recovered state, and record individual outcomes. The Android starter provides the [fault precondition pattern](github-actions/android-kit/guides/04-emulators-and-evidence.md#prove-the-injected-boundary). [Aqaqeer workflow 16](../../IT%20Projects/Aqaqeer/.github/workflows/recovery.yml) · [Recovery workflow reference](../../IT%20Projects/Aqaqeer/docs/build.md#hosted-recovery-boundaries)
+The project adds workflow 16 for recovery boundaries and resource checks. Its selectors and helpers are project-specific. When adopting the pattern elsewhere, use synthetic fixtures, show that the intended fault was reached, verify recovered state, and record individual outcomes. The Android starter provides the [fault precondition pattern](github-actions/android-kit/guides/04-emulators-and-evidence.md#prove-the-injected-boundary). (Used in Aqaqeer, workflow 16.)
 
 ## Pull requests
 
@@ -137,3 +137,9 @@ Review repository, tag, audience, and assets first. Keep generated binaries in a
 Use repository roles and organization teams to grant the access needed. In an authorized checkout, `gh repo view`, `gh pr status`, and `gh run list` help inspect context. Review plan and repository visibility before relying on a security feature. Review actual bypass permissions and required checks in the active rules. Publishing actions such as `gh pr merge`, `gh repo create`, and `gh release create` follow the project's approved process.
 
 [Git and GitHub guide index](README.md)
+
+## Security policy file
+
+Add a `SECURITY.md` that says how to report privately, what to include (versions, expected and observed behavior, sanitized steps) and what never to attach: tokens, destination IDs, passwords, invite or connection files, signing keys, database exports, backups and personal or patient data. Point to GitHub private vulnerability reporting only after checking it is enabled, and give a fallback contact. Do not promise a response time you cannot keep. Start from the [template](../tools/templates/SECURITY.md).
+
+*From project documents supplied on 23 December 2026; not re-tested here.*

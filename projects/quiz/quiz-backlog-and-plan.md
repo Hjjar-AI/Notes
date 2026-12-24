@@ -23,4 +23,4 @@ Record the target user, behavior, dependencies, acceptance criteria, priority, a
 - Question extraction: two separate importer contracts under `استخراج الأسئلة`; select the contract before using a prompt.
 - Participant invitation draft under `تواصل`; [Windows launch script and setup guide](../../tools/launchers/windows-launcher-waitress-and-nginx.md) under `تقنية/Scripts/Launchers`.
 
-The existing database migration guide is retained unchanged at its current location; migration work requires a separate explicit request.
+Database migration: [SQLite to MariaDB and Memcached](../../backend/databases/django-sqlite-to-mariadb-and-memcached.md). Migration work requires a separate explicit request.

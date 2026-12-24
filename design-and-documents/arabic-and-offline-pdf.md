@@ -32,7 +32,7 @@ For A5 print, establish page size, running header/footer and writing area. Let c
 
 Check page geometry and count with `pdfinfo`, embedded fonts with `pdffonts`, and searchable/copyable text with `pdftotext`. Rasterize selected pages to inspect connected glyphs, order of mixed-script strings, clipping, line/page breaks and footer clearance. Inspect at least the first, last and densest pages and representative mixed-script content. Record whether a human checked physical print or assistive reading separately.
 
-Additional source material comes from the memory export notes below and [Clinic PDF verification](../../IT%20Projects/Clinic/backend/docs/verification.md). These checks describe acceptance criteria and depend on the actual exported files.
+Additional source material comes from the memory export notes below and Clinic PDF verification. These checks describe acceptance criteria and depend on the actual exported files.
 
 <a id="source-arabic-pdf-layout-and-immutable-exports"></a>
 
@@ -60,7 +60,7 @@ Missing glyphs, shaping, word joining, extraction order, caret/selection and sea
 
 WeasyPrint needs its supported native stack for the chosen version/OS, not just a Python wheel. MIME checking may also need native libmagic and a `magic.mgc` database. On Windows match Python/native bitness and keep registered DLL-directory handles alive; service environments can differ from interactive PATH. Explicit MIME detectors may need thread-local ownership.
 
-The Clinic source uses MSYS2 UCRT64 Pango/file packages, `WEASYPRINT_DLL_DIRECTORIES` and an application-specific DLL-path loader, plus `LIBMAGIC_DATABASE`. Its PDF font-directory override is an application setting, not a universal WeasyPrint variable. Read the installed-version [WeasyPrint setup documentation](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html).
+One setup (used in Clinic) uses MSYS2 UCRT64 Pango/file packages, `WEASYPRINT_DLL_DIRECTORIES` and an application-specific DLL-path loader, plus `LIBMAGIC_DATABASE`. Its PDF font-directory override is an application setting, not a universal WeasyPrint variable. Read the installed-version [WeasyPrint setup documentation](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html).
 
 For packaged apps distinguish source/module path, temporary one-file resource extraction, executable directory, chosen config directory, process working directory and user-data directory. Runtime records and private config must not be written into bundled resources or the distribution folder.
 

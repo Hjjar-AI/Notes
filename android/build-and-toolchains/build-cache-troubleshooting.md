@@ -5,7 +5,7 @@
 3. For KSP or daemon problems, identify the failing process, JVM and lookup/output directory. A JVM access error and a corrupt generated-state error are different diagnoses. Match any worker flags to the process that needs them. Before quarantining a cache, confirm the exact directory is generated and isolated, that writers have stopped, and that commands will use the intended workspace.
 4. Rerun only the check needed to distinguish the failure. Preserve the original log, generated-state path, toolchain diagnosis and unresolved risks. Keep packaging, signing, and real-device acceptance separately identifiable.
 
-ShiftReport records historical Kotlin metadata and KSP cases as worked evidence, including a proposed recovery with its execution status. Match the linked case to the actual toolchain before borrowing flags or paths. [ShiftReport Android troubleshooting](../../../IT%20Projects/ShiftReport/docs/guides/android/troubleshooting.md) · [Mukhtabir build and setup](../../../IT%20Projects/Mukhtabir/Android/docs/guides/build-and-setup.md)
+ShiftReport records historical Kotlin metadata and KSP cases as worked evidence, including a proposed recovery with its execution status. Match the linked case to the actual toolchain before borrowing flags or paths. (Examples: ShiftReport and Mukhtabir.)
 
 <a id="source-build-and-ksp-troubleshooting"></a>
 
@@ -77,3 +77,17 @@ Source trail: [extraction map](../../library/guide-sources-and-checks.md#histori
 title: Android - Build and KSP Troubleshooting
 ---
 -->
+
+## Lessons from a coordinated toolchain upgrade
+
+These are observations from one project (AGP 8.13.2, Gradle 8.14.8, Kotlin 2.4.21, Hilt 2.58), not a recommended set. Check current compatibility tables first.
+
+- Upgrade Kotlin, KSP, the Compose compiler, Room and Hilt as one reviewed change.
+- Hilt's Java processor can reject newer Kotlin metadata; the project added a processor-only `kotlin-metadata-jvm` dependency.
+- A Compose lint detector crashed until the Compose BOM was raised. The detector was not disabled.
+- Newer Kotlin may need a newer R8 than the one bundled with AGP.
+- `compileDebugSources` can omit Hilt's final Java step; run `hiltJavaCompileDebug` as well in compile-only checks.
+- Different Gradle versions write different dependency metadata formats. Never merge them by hand.
+- Before sharing an APK, check signer and version code with `apksigner verify --print-certs` and `aapt dump badging`, and 16 KB ZIP alignment with `zipalign -c -P 16 4`.
+
+*From ShiftReport documents supplied on 23 December 2026; not re-tested here.*

@@ -169,3 +169,20 @@ Debugging habits that save time:
 | `.env` | No. Add it to `.gitignore` and share a synthetic `.env.example`. |
 
 Related: [Git in VS Code](git-in-vscode.md), [shortcuts and productivity](vscode-shortcuts-and-productivity.md), [Python environments and testing](python-environments-and-testing-in-vscode.md). [IDE index](README.md)
+
+## Tasks that need nvm on Linux
+
+VS Code tasks run a non-interactive shell, so tools installed through nvm may be missing. Run the task through an interactive shell, or set this in `.vscode/settings.json` (or in the `settings` object of a multi-root `.code-workspace` file), then reload the window:
+
+```json
+{
+  "terminal.integrated.automationProfile.linux": {
+    "path": "/usr/bin/bash",
+    "args": ["-i"]
+  }
+}
+```
+
+For a one-terminal launcher, offer `configure` (create `.env` only if absent) and `check` (prerequisites and ports, without touching the database), and have Ctrl+C stop every process it started.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*

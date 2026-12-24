@@ -21,7 +21,7 @@ Check the packaged program on each supported OS and architecture, using a clean 
 
 Test single-file mode as its own artifact. It has a different resource/extraction lifecycle. Recheck startup, temporary-directory behavior, and preservation of settings across an update. Check the toolchain's documented minimum Windows version before targeting a legacy release. A documented experiment is a separate claim from compatibility.
 
-Project sources include [ShiftReport native Windows packaging](../../../IT%20Projects/ShiftReport/docs/guides/desktop/windows-exe.md), [ShiftReport web client bundling](../../../IT%20Projects/ShiftReport/web/bundle.md), and [Clinic executable bundles](../../../IT%20Projects/Clinic/backend/docs/bundles.md).
+Project sources include ShiftReport native Windows packaging, ShiftReport web client bundling, and Clinic executable bundles.
 
 <a id="source-python-desktop-distribution-and-runtime-paths"></a>
 
@@ -96,3 +96,57 @@ A demo can verify selected startup/rendering behavior using synthetic state, whi
 title: Python Desktop - Distribution and Runtime Paths
 ---
 -->
+
+## Frozen server applications
+
+- Stage only allowlisted source, templates and built frontend files. Exclude `.env`, databases, uploads, backups and tests.
+- Keep configuration and data outside the application folder, and pass the configuration path on the command line.
+- Starting the program must never create schemas or accounts, migrate, seed, restore or install anything.
+- Include a build manifest with source commits and dependency versions. Without fully locked inputs this gives provenance, not byte-for-byte reproducibility.
+- Linux bundles depend on the build system's native ABI. Name the libraries required and do not claim other distributions.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*
+
+## Native Tk and CustomTkinter applications
+
+Build on Windows with an isolated environment outside the source folder, and keep the folder (`--onedir`) form as the recommended output.
+
+```bat
+"%BUILD_PY%" -m PyInstaller ^
+  --name MyApp --onedir --windowed --clean --noupx ^
+  --collect-all customtkinter ^
+  --collect-all certifi ^
+  --collect-all tzdata ^
+  --add-data "fonts;fonts" ^
+  --add-data "assets;assets" ^
+  desktop_gui.py
+```
+
+- Ship the whole folder with its font licenses. Send protected connection files and passwords separately.
+- Test on each target Windows version and architecture, from an account without Python, including right-to-left text and PDF output.
+- To diagnose a silent startup failure, build a second copy with `--console`, redirect its output to a file and read `warn-<name>.txt` in the work folder.
+- Treat `--onefile` as a separate experiment: it unpacks on every start and needs its own checks.
+- A portable program is not a portable database. Data protected with Windows DPAPI stays tied to the original profile; move it with an encrypted backup.
+- An Excel front end can launch such a helper: a build script writes a new workbook and ZIP, never overwriting the original, with a hash manifest and build information. See [VBA extraction](../../tools/vba/README.md).
+
+### A legacy Windows 7 pin set
+
+Recorded for CPython 3.8.10, on top of the application's own requirements. It is a compatibility constraint, not current security support, and Windows 7 execution was not verified.
+
+```text
+pyinstaller==5.13.2
+pyinstaller-hooks-contrib==2024.2
+altgraph==0.17.4
+packaging==24.2
+pefile==2023.2.7
+pywin32-ctypes==0.2.2
+setuptools==68.2.2
+wheel==0.45.1
+olefile==0.47
+importlib-metadata==8.5.0
+zipp==3.20.2
+```
+
+The source also pinned `cryptography==42.0.7` for Windows 7 wheels. A frozen program's `--self-check <new-file.json>` option (time zones, encryption round trip, TLS certificates, no network) gives a target-machine receipt; record separately that the target was or was not verified.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*

@@ -17,4 +17,14 @@ After activation, verify private application health and the external route separ
 
 Keep the previous build and configuration. Switching the executable back may be inadequate after an incompatible schema or data migration. Define when to switch traffic back, when to roll forward, and when restoration is required. Capture the failed boundary before pruning logs. Retain backups under the deployment's retention policy and rehearse recovery on a separate target.
 
-Adapted from the procedure in [Lects deployment](../../../IT%20Projects/Lects/docs/deployment.md), [Clinic setup](../../../IT%20Projects/Clinic/backend/docs/setup.md), [Clinic operations](../../../IT%20Projects/Clinic/backend/docs/operations.md), and [Mukhtabir deployment](../../../IT%20Projects/Mukhtabir/backend/docs/guides/DEPLOYMENT.md). The [PostgreSQL guide](../data-and-reliability/postgresql-setup-and-restore.md) covers database-specific steps.
+Adapted from the procedure in Lects deployment, Clinic setup, Clinic operations, and Mukhtabir deployment. The [PostgreSQL guide](../data-and-reliability/postgresql-setup-and-restore.md) covers database-specific steps.
+
+## Waitress behind a proxy
+
+- Bind to `127.0.0.1` and trust forwarded headers only from the named proxy address, never a wildcard. The proxy must replace incoming forwarded headers.
+- Set the proxy upload limit above the application's largest request. Waitress's total request cap is separate from Django's in-memory upload threshold.
+- Serve collected static files from the proxy and deny direct access to media.
+- Never turn an unknown API path into the single-page app's success page.
+- With several workers, use a shared cache and shared lock directory. Rate limits, previews and locks kept in one process do not carry across.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*

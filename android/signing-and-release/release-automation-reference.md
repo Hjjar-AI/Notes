@@ -196,3 +196,24 @@ Automation Outcome
 The moment the tag hits GitHub, the cloud runner fires up, processes your code, links your key parameters securely behind the scenes, and builds your application.
 Once complete, you can open your web browser, navigate straight to the Releases tab of your repository, open the newly populated Draft v1.0.0, fill out your changelog notes, and publish the update live to your community!
 Now that your primary architectural pipeline guide is complete, would you like me to add code segments to this document to automatically produce a SHA-256 integrity checksum file alongside your APK, or should we look into establishing F-Droid metadata automation parameters next?
+
+## Sign an already-built APK in an isolated step
+
+- Require the expected certificate SHA-256, package, version code and name, and the complete set of ABI outputs. Refuse an existing output folder.
+- Accept exactly one key source: a local path or a Base64 secret written to a mode-600 temporary file.
+- Pass passwords to `apksigner` as `env:NAME`, never as arguments, and do not forward its error output to public logs.
+- Check `zipalign`, the signer, and that release builds are not debuggable; remove signing variables from the environment of later inspection tools.
+- Publish nothing until every APK passes. Write the mapping file, a receipt with source commit and run, and `SHA256SUMS`.
+- A "next version code" helper only suggests. Take the maximum of the local counter, published codes and distributed codes, and never reset the sequence.
+
+*From Aqaqeer verification scripts supplied on 23 December 2026; not re-run here.*
+
+## Version numbers that are never reused
+
+- Reserve a version code under a lock before packaging starts. A failed build consumes it; `clean` does not reset it.
+- Compile, test, lint and dry-run tasks should not advance it.
+- For releases from several machines, reserve from a shared registry (for example protected tags) and allow a minimum floor without replacing the local counter.
+- Keep debug, demo and production on separate application IDs, and do not move between debug and production signers as if it were an update.
+- Publish `SHA256SUMS` and the signer fingerprint: the checksum verifies the bytes, the certificate identifies the signer.
+
+*From Aqaqeer documents supplied on 23 December 2026; not re-tested here.*

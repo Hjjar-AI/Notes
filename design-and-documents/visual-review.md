@@ -16,7 +16,7 @@ Name shared tokens and components by role. Document state changes, visual hierar
 
 A handoff should include the target journey, component states, source of truth, spacing/type rules, strings and acceptance conditions. When synthesizing interviews or usability notes, keep raw observations traceable and distinguish them from design conclusions. Review one journey at a time before generalizing a pattern.
 
-Project sources include [ShiftReport design catalog](../../IT%20Projects/ShiftReport/docs/reference/design-catalog.md), [Mukhtabir theme guidelines](../../IT%20Projects/Mukhtabir/frontend/docs/guides/theme-guidelines.md) and [visual QA checklist](../../IT%20Projects/Mukhtabir/frontend/docs/verification/visual-qa-checklist.md), [Lects Android design notes](../../IT%20Projects/Lects/docs/android-design.md), and the [design toolkit](design-toolkit/README.md).
+Project sources include ShiftReport design catalog, Mukhtabir theme guidelines and visual QA checklist, Lects Android design notes, and the [design toolkit](design-toolkit/README.md).
 
 ## Choose a design workflow
 

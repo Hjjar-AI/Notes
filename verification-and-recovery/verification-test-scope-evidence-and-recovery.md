@@ -73,7 +73,7 @@ Keep valid passes unless relevant changes invalidate them. On resume, run failed
 
 ## Compare client and environment claims
 
-Verify positive and negative cases on the same scoped artifact. For a client that spans native, web or desktop, keep contract fixtures and live transport tests individually identifiable. A local in-memory demo can establish the presentation path. A provider-backed import, installed update or cross-client delivery needs the corresponding provider, baseline or independent client. Capture provider grants, ownership and cleanup only where the test needs them. [ShiftReport cross-client checks](../../IT%20Projects/ShiftReport/docs/guides/desktop/testing-and-interop.md) · [Aqaqeer verification scope](../../IT%20Projects/Aqaqeer/docs/test-coverage.md) · [Clinic frontend verification](../../IT%20Projects/Clinic/frontend/docs/verification.md)
+Verify positive and negative cases on the same scoped artifact. For a client that spans native, web or desktop, keep contract fixtures and live transport tests individually identifiable. A local in-memory demo can establish the presentation path. A provider-backed import, installed update or cross-client delivery needs the corresponding provider, baseline or independent client. Capture provider grants, ownership and cleanup only where the test needs them. (Examples: ShiftReport cross-client checks, Aqaqeer, Clinic.)
 
 ## A compact result record
 
@@ -82,3 +82,38 @@ Record: objective; source/dirty-state identity; artifact/version/signer; environ
 Keep requirements, implementation mechanisms, remaining work and executed evidence in distinct canonical documents. Static completion, runtime completion and human acceptance should be readable separately without reconstructing a chronological conversation.
 
 Related: [GitHub Actions](../git/github-actions/github-actions-builds-artifacts-and-releases.md), [backup/recovery design](encrypted-backups-format-and-recovery-design.md).
+
+## Testing real process death from the host
+
+An in-process exception does not prove recovery from a killed app. For a restore, export or multi-step write:
+
+1. Name the checkpoints: before and after the journal, activation, each commit and cleanup, plus inside an open transaction. Include a no-kill control and a repeated-death case.
+2. The test pauses at a checkpoint and writes a marker with a unique event ID and its PID and UID.
+3. The host checks that the PID, UID, start time and package belong to the isolated test app, then requests the kill. Recheck identity immediately before it.
+4. Confirm that the process is gone and that the run did **not** end normally.
+5. Verify twice from cold starts, in different processes, then clean up as its own recorded phase.
+
+Where the host may not signal the process, the test can kill itself after the host's check. List unexecuted scenarios, and select only failed or unexecuted ones when resuming.
+
+*From Aqaqeer verification scripts supplied on 23 December 2026; not re-run here.*
+
+## Owned resources on phones and test services
+
+- Refuse to start if the test package, demo package or a pinned test message already exists: you do not own it.
+- Record the installed identity (UID, path, install and update times) and recheck it before uninstalling.
+- Record every message ID the run creates and delete only those.
+- Push a test credential file with mode 600, remove it first in cleanup, and make each cleanup step independent so one failure cannot skip the rest.
+- Save system settings such as font scale and rotation, restore them in `finally` and record whether they match.
+- Before tapping or capturing, check that your app has focus.
+- Store source hashes, the exact command, the log and only reports newer than the run's start.
+- Do not rely on `assert` for safety checks or verifiers: `python -O` removes it.
+
+After retries, [reconcile the JUnit reports](../tools/testing/README.md) instead of adding the runs together.
+
+*From Aqaqeer verification scripts supplied on 23 December 2026; not re-run here.*
+
+## Keep retained evidence findable
+
+Keep one manifest with run IDs, source revisions and public hashes. When old reports are moved, compressed or deduplicated, record the mapping from the original path and provide a small resolver, so older receipts still work. Record retirements with their checksums, and name the later passing run beside a resolved failure. Keep credentials outside the evidence index.
+
+*From Aqaqeer verification scripts supplied on 23 December 2026; not re-run here.*

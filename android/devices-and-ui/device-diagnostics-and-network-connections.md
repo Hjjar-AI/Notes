@@ -68,4 +68,4 @@ Separate preparation, review and commit outcomes. “Saved locally; synchronizat
 
 ## References
 
-[adb](https://developer.android.com/tools/adb), [emulator networking](https://developer.android.com/studio/run/emulator-networking), [Network Security Config](https://developer.android.com/privacy-and-security/security-config). Source-specific connection precedence and envelope rules remain in the [project tooling map](../../projects/shared-android-tooling.md) and [source map](../../library/guide-sources-and-checks.md#historical-project-extraction).
+[adb](https://developer.android.com/tools/adb), [emulator networking](https://developer.android.com/studio/run/emulator-networking), [Network Security Config](https://developer.android.com/privacy-and-security/security-config). Decide connection precedence per project; see [build wrapper controls](../build-and-toolchains/project-build-wrapper-controls.md) and [source map](../../library/guide-sources-and-checks.md#historical-project-extraction).

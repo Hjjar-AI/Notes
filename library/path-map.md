@@ -142,7 +142,7 @@ Use this to update bookmarks, scripts or links in other projects that point at t
 | `Design and Documents/Feature Selection Introduction.md` | [`design-and-documents/feature-checklist-introduction-template.md`](../design-and-documents/feature-checklist-introduction-template.md) |
 | `Design and Documents/Frontend/Internationalization Migration.md` | [`frontend/internationalization-migration.md`](../frontend/internationalization-migration.md) |
 | `Design and Documents/Frontend/README.md` | [`frontend/README.md`](../frontend/README.md) |
-| `Design and Documents/Frontend/State/Predictable Data Flow - Saved Review Findings.md` | [`projects/quiz/frontend-data-flow-review-findings.md`](../projects/quiz/frontend-data-flow-review-findings.md) |
+| `Design and Documents/Frontend/State/Predictable Data Flow - Saved Review Findings.md` | [`frontend/data-flow-review-checklist.md`](../frontend/data-flow-review-checklist.md) |
 | `Design and Documents/Frontend/State/README.md` | Removed, see the [source record](guide-sources-and-checks.md#retirement-of-archived-copies-on-23-december-2026) |
 | `Design and Documents/Frontend/UI Ownership Themes and RTL.md` | [`frontend/ui-ownership-themes-and-rtl.md`](../frontend/ui-ownership-themes-and-rtl.md) |
 | `Design and Documents/Frontend/UI Templates/Backgrounds.md` | [`frontend/ui-templates/backgrounds.md`](../frontend/ui-templates/backgrounds.md) |
@@ -351,10 +351,10 @@ Use this to update bookmarks, scripts or links in other projects that point at t
 | `Operations/sqlite-to-server-database.md` | [`operations/data-and-reliability/sqlite-to-server-database.md`](../operations/data-and-reliability/sqlite-to-server-database.md) |
 | `Operations/verify-release-bundles.md` | [`operations/deployment/verify-release-bundles.md`](../operations/deployment/verify-release-bundles.md) |
 | `Operations/windows-packaging.md` | [`operations/deployment/windows-packaging.md`](../operations/deployment/windows-packaging.md) |
-| `Project References/Lectures Dashboard/README.md` | [`projects/lectures-dashboard/README.md`](../projects/lectures-dashboard/README.md) |
-| `Project References/Lectures Dashboard/مُنسِّق [APP NAME].md` | [`projects/lectures-dashboard/مُنسِّق [APP NAME].md`](../projects/lectures-dashboard/%D9%85%D9%8F%D9%86%D8%B3%D9%91%D9%90%D9%82%20%5BAPP%20NAME%5D.md) |
+| `Project References/Lectures Dashboard/README.md` | [`projects/munassiq/README.md`](../projects/munassiq/README.md) |
+| `Project References/Lectures Dashboard/مُنسِّق [APP NAME].md` | [`projects/munassiq/planning-prompt.md`](../projects/munassiq/planning-prompt.md) |
 | `Project References/Quiz/Feature Catalog - Overview and Decisions.md` | [`projects/quiz/feature-catalog-overview-and-decisions.md`](../projects/quiz/feature-catalog-overview-and-decisions.md) |
-| `Project References/Quiz/MariaDB and Memcached Migration.md` | [`projects/quiz/mariadb-and-memcached-migration.md`](../projects/quiz/mariadb-and-memcached-migration.md) |
+| `Project References/Quiz/MariaDB and Memcached Migration.md` | [`backend/databases/django-sqlite-to-mariadb-and-memcached.md`](../backend/databases/django-sqlite-to-mariadb-and-memcached.md) |
 | `Project References/Quiz/Plan.md` | [`projects/quiz/quiz-backlog-and-plan.md`](../projects/quiz/quiz-backlog-and-plan.md) |
 | `Project References/Quiz/README.md` | [`projects/quiz/README.md`](../projects/quiz/README.md) |
 | `Project References/Quiz/استخراج الأسئلة/Mukhtabir - Bundle v1 Extraction Prompt.md` | [`projects/quiz/question-extraction/mukhtabir-bundle-v1-extraction-prompt.md`](../projects/quiz/question-extraction/mukhtabir-bundle-v1-extraction-prompt.md) |
@@ -372,9 +372,9 @@ Use this to update bookmarks, scripts or links in other projects that point at t
 | `Project References/Quiz/ميزات/8 - Search & Platform Infrastructure.md` | [`projects/quiz/features/08-search-and-platform-infrastructure.md`](../projects/quiz/features/08-search-and-platform-infrastructure.md) |
 | `Project References/Quiz/ميزات/README.md` | [`projects/quiz/features/README.md`](../projects/quiz/features/README.md) |
 | `Project References/README.md` | [`projects/README.md`](../projects/README.md) |
-| `Project References/Shared Android Tooling.md` | [`projects/shared-android-tooling.md`](../projects/shared-android-tooling.md) |
-| `Project References/ShiftReport/Git Workflow - Local Reference.md` | [`projects/shiftreport/git-workflow-local-reference.md`](../projects/shiftreport/git-workflow-local-reference.md) |
-| `Project References/ShiftReport/README.md` | [`projects/shiftreport/README.md`](../projects/shiftreport/README.md) |
+| `Project References/Shared Android Tooling.md` | [`android/build-and-toolchains/project-build-wrapper-controls.md`](../android/build-and-toolchains/project-build-wrapper-controls.md) |
+| `Project References/ShiftReport/Git Workflow - Local Reference.md` | [`git/safe-publication-checklist.md`](../git/safe-publication-checklist.md) |
+| `Project References/ShiftReport/README.md` | [`software-design/project-invariants.md`](../software-design/project-invariants.md) |
 | `Project References/Vue Clinic/Feature Backlog.md` | [`projects/vue-clinic/feature-backlog.md`](../projects/vue-clinic/feature-backlog.md) |
 | `Project References/Vue Clinic/README.md` | [`projects/vue-clinic/README.md`](../projects/vue-clinic/README.md) |
 | `Project References/Vue Clinic/بيانات ومخططات/CSV Scales.md` | [`projects/vue-clinic/data-and-schemas/csv-scales.md`](../projects/vue-clinic/data-and-schemas/csv-scales.md) |

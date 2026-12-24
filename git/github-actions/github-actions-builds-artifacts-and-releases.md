@@ -293,3 +293,61 @@ Inspect the first failing step. Preserve original failures, successful earlier p
 Review action pins, compatible runtimes, dependency proposals and account usage. Check runner minutes, artifact storage and cache storage separately. Inspect the account’s current policy and availability before relying on a budget limit. Determine whether a budget sends alerts or also stops usage. Preserve necessary downloads before artifact expiry or run deletion. [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) · [Budgets and alerts](https://docs.github.com/en/billing/concepts/budgets-and-alerts)
 
 Related: [signing keys](../../android/signing-and-release/android-signing-keys-and-github-secrets.md), [toolchains](../../android/build-and-toolchains/android-toolchains-shared-sdks-and-gradle-caches.md), [verification evidence](../../verification-and-recovery/verification-test-scope-evidence-and-recovery.md).
+
+## Practices from multi-platform and Android projects
+
+**Validate the workflows themselves.** A small read-only job can download a checksum-verified `actionlint`, parse the YAML for duplicate keys, check that external actions use full commit SHAs and syntax-check embedded scripts without running them.
+
+**Concurrency.** Cancel superseded automatic runs within the same workflow, event and branch. Give scheduled and manual runs unique groups so nothing replaces them. Leave release jobs serialized and uncancelled.
+
+**Two repositories.** To check compatibility, pass an exact commit SHA for the other side. A pinned reusable workflow definition and the source SHAs passed into it are separate things: choosing newer source does not update the definition.
+
+**Dependency audits.** Run them on manifest changes and on a schedule, keep reports even when the job fails, never auto-fix, and treat an advisory-service error as a failure, not a clean scan.
+
+**Summaries and caches.** Record the checked-out commit at once, and write an `always()` summary with revisions, step results and artifact IDs. Cache downloads only, not installed environments or audit results.
+
+**Android specifics.**
+
+- Save Gradle and emulator-image caches only from successful default-branch runs. Cache each API level separately.
+- Retry only a confirmed temporary dependency failure, such as HTTP 429 from the repository (at most 3 attempts, waiting 120 then 240 seconds) or a plugin that could not be resolved before any task ran (once, after 30 seconds). Never retry compiler or assertion failures, and reuse the reserved version code.
+- Key the Gradle wrapper cache exactly; let the dependency cache restore from a rolling prefix.
+- Expose signing secrets only to the final signing job.
+- Pass a numeric `0` input through as a string so a falsy-value fallback cannot replace it.
+- If one emulator API level fails, still run the others and report each separately.
+- Package an unsigned APK first, then sign that exact payload in an isolated job.
+- Reserve a version code with a tag bound to the commit only after the required checks on that commit have passed. A later failure consumes the code.
+- Give debug previews their own application ID, label and storage, and use them only with disposable data.
+- Lint baselines: generate them in a job, review the XML diff and commit it by hand. Fix new warnings instead of adding them to the baseline.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*
+
+## Keep evidence, then clean up
+
+Download evidence before artifacts expire or runs are deleted:
+
+```bash
+run=RUN_ID
+dir=$(mktemp -d "actions-$run-XXXXXX")
+gh api "repos/OWNER/REPO/actions/runs/$run" > "$dir/run.json"
+gh run download "$run" --repo OWNER/REPO --dir "$dir/artifacts"
+gh api "repos/OWNER/REPO/actions/runs/$run/logs" > "$dir/logs.zip"
+```
+
+Check every exit status, compare the downloaded folders with the run's artifact list and keep the files private.
+
+For cleanup workflows:
+
+- Default to a preview. A preview does not approve a later deletion run.
+- Recheck each candidate just before deleting, and report an uncertain result without repeating the request.
+- Deleting a run also deletes its logs and artifacts.
+- Delete only debug releases that carry your own ownership marker, keep the newest few and never touch production, draft or foreign releases.
+
+An opt-in `pre-push` hook (`git config --local core.hooksPath .githooks`) can reject private files in outgoing commits before they leave the machine. It complements review and secret scanning; it does not replace them.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*
+
+## Staying within free limits
+
+One public repository used manual dispatch, standard runners, bounded timeouts, one-day artifact retention and a single scheduled job that deletes runs older than seven days. Release assets are retained separately. Storage quota can block an upload while logs still appear, so download what you need quickly. Alerts do not stop spending: if a payment method exists, set a budget that stops usage. Check current GitHub billing terms before relying on any of this.
+
+*From Aqaqeer documents supplied on 23 December 2026; not re-tested here.*

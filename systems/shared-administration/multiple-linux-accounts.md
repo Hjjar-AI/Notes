@@ -51,7 +51,7 @@ Avoid simultaneous builds of the same checkout. Even with per-user dependency ca
 
 ## Android and application account details
 
-Use [read-only dependency snapshots](../../android/build-and-toolchains/android-toolchains-shared-sdks-and-gradle-caches.md#source-gradle-caches-across-linux-accounts), [shared debug signing](../../android/signing-and-release/shared-debug-signing-across-accounts.md), and the [project tooling map](../../projects/shared-android-tooling.md) for the Android-specific controls. A permission check or matching key fingerprint is not a verified second-account build/update.
+Use [read-only dependency snapshots](../../android/build-and-toolchains/android-toolchains-shared-sdks-and-gradle-caches.md#source-gradle-caches-across-linux-accounts), [shared debug signing](../../android/signing-and-release/shared-debug-signing-across-accounts.md), and the [build wrapper controls](../../android/build-and-toolchains/project-build-wrapper-controls.md) for the Android-specific controls. A permission check or matching key fingerprint is not a verified second-account build/update.
 
 For two Codex logins under **one Linux user**, use the separate [existing Codex/VS Code guide](../../ide/multicodex/manual-setup.md) and its review limits. That topic concerns separate application state, not creating OS users or sharing Android caches. This extraction did not sign in, change credentials, launch an IDE, edit either user's home, or repeat that tutorial's runtime checks.
 

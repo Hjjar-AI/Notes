@@ -24,6 +24,10 @@ CSV UTF-8 BOM policy is importer-specific; quote multiline fields and delimiters
 
 A replacement preview should bind file digest, map/options, selected scope, actor and relevant current content/revisions. Reject stale/empty/invalid replacements rather than accidentally retiring entire lists. Explain access broadening and deletion scope before confirmation. Import permissions, replacement passwords, byte limits and throttles remain independent safeguards.
 
+Neutralize formulas in exports meant for reading in a spreadsheet, but keep raw text in import templates, retry files and backups so a round trip does not alter values.
+
+Loosen matching for Arabic search only: ignore diacritics and tatweel, fold hamza forms and ta marbuta, and ignore a standalone ء. Do not reuse that folding for uniqueness or identity rules, where distinct names could collide. *From project documents supplied on 23 December 2026; not re-tested here.*
+
 ## Partial imports and temporary limits
 
 Track confirmed successes, rejected rows/files, unattempted items and unknown responses separately. Keep the queue/drafts across tab or route changes as the product permits. Do not resend a confirmed success because a later stage failed.

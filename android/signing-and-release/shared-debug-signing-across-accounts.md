@@ -91,7 +91,7 @@ Or supply `PROJECT_DEBUG_KEYSTORE` in the build/IDE environment. This example us
 
 The standard debug alias/passwords are `androiddebugkey`/`android`; nonstandard keystores need their actual private configuration. An explicit unreadable key fails; no configured selection retains ordinary account-specific debug signing. Production signing must have its own configuration and must not silently fall back to debug.
 
-The reviewed source projects use **`MUKHTABIR_DEBUG_KEYSTORE`** and **`SHIFTREPORT_DEBUG_KEYSTORE`**, respectively. These names and `debug.keystore` are implemented in their Gradle scripts, not universal settings. [Project tooling map](../../projects/shared-android-tooling.md).
+These names are a per-project convention, not Gradle settings (e.g., `SHIFTREPORT_DEBUG_KEYSTORE`, used in ShiftReport). [Build wrapper controls](../build-and-toolchains/project-build-wrapper-controls.md).
 
 ## Check from each login session
 

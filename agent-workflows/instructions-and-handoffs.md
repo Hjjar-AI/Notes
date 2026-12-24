@@ -31,7 +31,7 @@ Next action: use the package receipt to select the exact artifact and test accou
 Evidence: local verification receipt, with source and target recorded
 ```
 
-Based on the documentation ownership and handoff patterns in [Aqaqeer](../../IT%20Projects/Aqaqeer/docs/AGENTS.md), [Clinic backend](../../IT%20Projects/Clinic/backend/AGENTS.md), [Clinic frontend](../../IT%20Projects/Clinic/frontend/AGENTS.md), [Lects](../../IT%20Projects/Lects/docs/handoff.md), and [ShiftReport](../../IT%20Projects/ShiftReport/AGENTS.md). The [verification guide](../verification-and-recovery/verification-test-scope-evidence-and-recovery.md) covers evidence in detail.
+Based on the documentation ownership and handoff patterns in Aqaqeer, Clinic backend, Clinic frontend, Lects, and ShiftReport. The [verification guide](../verification-and-recovery/verification-test-scope-evidence-and-recovery.md) covers evidence in detail.
 
 <a id="source-documentation-ownership-and-verification-evidence"></a>
 
@@ -90,3 +90,36 @@ Sources: project AGENTS/Agents, current plans/logs and dated review/verification
 title: Documentation Ownership and Verification Evidence
 ---
 -->
+
+## Authorization and execution rules worth stating
+
+State these explicitly in a project's `AGENTS.md`, so an agent does not have to guess:
+
+- **Separate approvals.** Migrations, automated tests, builds and packaging, version or dependency changes, staging and commits each need their own permission. Approval to build does not cover tests.
+- **Reuse approval inside its scope.** "Continue" includes unfinished source and roadmap work. Ask only for missing scope or authority.
+- **Preflight builds.** Check for other builds, IDEs and compilers, and compare free RAM and swap with the configured heaps. Defer if the machine is busy. Never kill other people's processes or clear their caches.
+- **Do not poll hosted workflows.** When only hosted runs remain, record the run IDs, source commit and next checks, then stop. Resume when the owner says so.
+- **Treat interrupted runs as incomplete.** A terminal test result alone does not prove that cleanup finished.
+- **Separate source identities.** Record the qualified application commit apart from later CI or documentation commits.
+- **Usage limits.** If a visible allowance is nearly used up, finish the current step and stop. Never guess a usage figure.
+- **Never initialize, seed or restore real storage just to verify something.** A process or port probe does not prove the schema or login is ready.
+
+One way to keep documents from drifting: allow only `README.md` and `AGENTS.md` at the root, give remaining work one file and dated evidence another, and let topic guides own durable setup and contracts. Remove resolved tasks, but keep unique decisions and the scope of past results.
+
+*From project documents supplied on 23 December 2026; not re-tested here.*
+
+## One home per concern in project documents
+
+| Document | Owns |
+| --- | --- |
+| Requirements | Product rules and acceptance criteria |
+| Architecture | Mechanisms as implemented |
+| Build and release | Pinned commands, signing, version numbers |
+| Operations | Recovery and administrator procedures |
+| User guide | What the user taps, in the user's language |
+| Plan | Remaining work, with IDs, dependencies and "done when" |
+| Validation | Checks actually run, on which revision, and open gates |
+
+Link instead of repeating. Update an existing checkpoint rather than adding a diary entry for each small change. Before handing off, remove superseded next steps and keep unresolved limits. Authorization and stops apply per activity and environment: permission for hosted runs does not resume local builds, phones or live services.
+
+*From Aqaqeer documents supplied on 23 December 2026; not re-tested here.*

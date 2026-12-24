@@ -1,6 +1,6 @@
 # Validate GitHub Actions YAML before reviewing policy
 
-Aqaqeer, Mukhtabir Android, and ShiftReport use the same [Python YAML loader](tools/ci_yaml.py). Its `load_yaml(Path(...))` uses PyYAML and builds a mapping with exact string keys. It keeps `on` a string, resolves `true` and `false` as booleans, and rejects duplicate keys or a non-mapping root. Its purpose is to make subsequent policy checks read the same shape consistently. Use workflow lint and the actual platform to verify workflow expressions or semantics.
+Use this [Python YAML loader](tools/ci_yaml.py) (e.g., used in Aqaqeer, Mukhtabir Android and ShiftReport). Its `load_yaml(Path(...))` uses PyYAML and builds a mapping with exact string keys. It keeps `on` a string, resolves `true` and `false` as booleans, and rejects duplicate keys or a non-mapping root. Its purpose is to make subsequent policy checks read the same shape consistently. Use workflow lint and the actual platform to verify workflow expressions or semantics.
 
 ```python
 from pathlib import Path

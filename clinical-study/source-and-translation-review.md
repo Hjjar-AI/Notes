@@ -16,7 +16,7 @@ Read the complete question, vignette and explanation before writing. Translate m
 | Finding | Type of issue, applicability, evidence and decision status |
 | Delivery | Affected formats/languages, stable record ID, revised explanation and regeneration check |
 
-Adapted from the Mukhtabir [source issue review](../../IT%20Projects/Mukhtabir/backend/docs/reusable-skills/source-issue-review/SKILL.md), [evidence record reference](../../IT%20Projects/Mukhtabir/backend/docs/reusable-skills/source-issue-review/references/issue-records.md), [specialist translation review](../../IT%20Projects/Mukhtabir/backend/docs/reusable-skills/specialist-translation-review/SKILL.md), and the clinical verification method in the memory exports (below).
+Adapted from the Mukhtabir source issue review, evidence record reference, specialist translation review, and the clinical verification method in the memory exports (below).
 
 ## Source priority and verification workflow for an exam memo
 

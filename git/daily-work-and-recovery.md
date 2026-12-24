@@ -199,9 +199,9 @@ Use `git check-ignore -v --no-index -- path/to/file` to identify an applicable i
 
 See [repository hygiene](repository-hygiene.md) for the full ignore, EOL, hook and cleanup procedures.
 
-## See the pattern in Aqaqeer
+## Worked example (used in Aqaqeer)
 
-Aqaqeer keeps generated APKs, signing material, and machine-local evidence outside normal source commits through its ignore rules. Its attributes use LF for detected text, CRLF for Windows batch files, and binary handling for selected archives and assets. Use the same approach with patterns suited to the adopting project. [Aqaqeer ignore rules](../../IT%20Projects/Aqaqeer/.gitignore) · [Aqaqeer Git attributes](../../IT%20Projects/Aqaqeer/.gitattributes)
+Aqaqeer keeps generated APKs, signing material, and machine-local evidence outside normal source commits through its ignore rules. Its attributes use LF for detected text, CRLF for Windows batch files, and binary handling for selected archives and assets. Use the same approach with patterns suited to the adopting project.
 
 ## Choose the smallest operation
 
