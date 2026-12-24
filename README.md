@@ -61,7 +61,7 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | [`ide/`](ide/README.md) | 14 |
 | [`learning/`](learning/README.md) | 3 |
 | [`library/`](library/README.md) | 6 |
-| [`networking/`](networking/README.md) | 29 |
+| [`networking/`](networking/README.md) | 34 |
 | [`operations/`](operations/README.md) | 39 |
 | [`projects/`](projects/README.md) | 34 |
 | [`software-design/`](software-design/README.md) | 12 |

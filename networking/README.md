@@ -18,6 +18,7 @@ IP routing, home routers, network services and access control references.
 | Work out subnets, routes, VLANs and IPv6 | [Routing and Addressing](routing-and-addressing/README.md) |
 | Share files over WebDAV | [WebDAV](webdav/README.md) |
 | Set up Telegram bots and reporting | [Telegram](telegram/README.md) |
+| Fix a wired port that shows a light but no link | [Ethernet link troubleshooting](ethernet-link-troubleshooting/README.md) |
 | Look up an error or a term | [Symptom index](../library/symptom-index.md), [Glossary](../library/glossary.md) |
 
 ## WebDAV
