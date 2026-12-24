@@ -11,4 +11,5 @@
 
 - 📁 [GitHub workflow review](github-workflow-review/SKILL.md) (5 files)
 - 📁 [Prompts](prompts/README.md) (24 files)
+- 📁 [Kobo XLSForm skills](kobo-xlsform/README.md) (25 files)
 - [Working preferences for AI assistants](working-preferences.md)
