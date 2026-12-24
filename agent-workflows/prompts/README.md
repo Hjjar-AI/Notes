@@ -51,16 +51,7 @@ Use one template that fits the task and adapt it to the project scope. Arabic an
 
 - [Vue SPA Design - Reusable Prompt](programming/vue-spa-design-prompt.md)
 
-## Related topics
-
-- [استخراج البيانات](data-extraction/README.md)
-- [برمجة](programming/README.md)
-- [تفكير وتنظيم](thinking-and-organizing/README.md)
-- [صور وتصميم](images-and-design/README.md)
-- [كتابة وتواصل](writing-and-communication/README.md)
-- [مراجعة الموجهات](prompt-review/README.md)
-
-## All files in this folder
+## More in this folder
 
 - 📁 [Data extraction](data-extraction/README.md) (2 files)
 - 📁 [Images and design](images-and-design/README.md) (5 files)
@@ -68,4 +59,3 @@ Use one template that fits the task and adapt it to the project scope. Arabic an
 - 📁 [Prompt review](prompt-review/README.md) (1 file)
 - 📁 [Thinking and organizing](thinking-and-organizing/README.md) (2 files)
 - 📁 [Writing and communication](writing-and-communication/README.md) (3 files)
-- [دليل استخدام الموجهات](%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D9%88%D8%AC%D9%87%D8%A7%D8%AA.md)

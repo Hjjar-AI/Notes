@@ -55,7 +55,7 @@ Machine-specific defaults belong in local configuration. Shared documentation sh
 
 `$HOME`, an application title and a named VS Code profile do not necessarily identify the active extension directory. Inspect `--user-data-dir`, `--extensions-dir`, the active desktop/remote/web host and resolved paths. Agent-specific home variables can identify agent state while extensions live elsewhere. Named profiles may share installed bundles.
 
-Preserve existing editor settings and extensions while diagnosing toolchain issues. Do not repair the main installation when the failing window uses an isolated instance. The [VS Code Actions guide](../../VS%20Code%20GitHub%20Actions%20-%20Hints%20and%20Pickers.md) gives a concrete multi-instance example.
+Preserve existing editor settings and extensions while diagnosing toolchain issues. Do not repair the main installation when the failing window uses an isolated instance. The [VS Code Actions guide](../../ide/vscode-github-actions-hints-and-pickers.md) gives a concrete multi-instance example.
 
 ## Validate and record the actual boundary
 

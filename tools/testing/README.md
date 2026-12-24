@@ -22,13 +22,11 @@ The other scripts here are listed in the [reference script guide](../reference-s
 
 *Adapted from an Aqaqeer script supplied on 23 December 2026.*
 
-## All files in this folder
+## More in this folder
 
-- [reconcile_junit.py](reconcile_junit.py)
 - [resolve_evidence.py](resolve_evidence.py)
 - [run_step.py](run_step.py)
 - [telegram_cleanup.py](telegram_cleanup.py)
-- [telegram_preflight.py](telegram_preflight.py)
 - [verify_aead_vectors.py](verify_aead_vectors.py)
 
 [Tools index](../README.md)

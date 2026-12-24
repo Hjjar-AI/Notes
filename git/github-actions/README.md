@@ -12,10 +12,6 @@
 
 For branch and tag policy, reviews and exact source identification, see [GitHub repository controls and CI provenance](../github-repository-and-ci.md). [Git index](../README.md) · [Main index](../../README.md)
 
-## All files in this folder
+## More in this folder
 
-- 📁 [Android kit](android-kit/README.md) (11 files)
-- [GitHub Actions: builds, artifacts and releases](github-actions-builds-artifacts-and-releases.md)
-- [GitHub Actions cheat sheet](github-actions-cheat-sheet.md)
-- [Validate GitHub Actions YAML before reviewing policy](yaml-validation.md)
 - [Repository and CI review checklist](repository-and-ci-checklist.md)

@@ -1,6 +1,6 @@
 # Learning paths
 
-Ordered reading lists for common goals. Follow a path top to bottom, and stop when you have what you need. The [main index](../README.md) is better for lookups; paths are for learning a subject in sequence. The older [learning roadmaps](../learning/roadmaps.md) hold saved study plans.
+Ordered reading lists for common goals. Follow a path top to bottom, and stop when you have what you need. The [main index](../README.md) is better for lookups; paths are for learning a subject in sequence. The older [learning roadmaps](../learning/README.md) hold saved study plans.
 
 - [From Git basics to CI](#from-git-basics-to-ci)
 - [From a Python script to a hosted web app](#from-a-python-script-to-a-hosted-web-app)

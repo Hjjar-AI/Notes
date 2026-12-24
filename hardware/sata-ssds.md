@@ -66,3 +66,7 @@ All 10 are standard 2.5" SATA III drives — electrically and physically compati
 - **Bracket/caddy transfer**: The m6's primary bay holds the drive in a metal bracket with side rails (this is standard for that chassis, which originally shipped with a 9.5mm HDD). All the SSDs above are 7mm. You need to **transfer the original bracket from your old HDD onto the new SSD** — it mounts from the sides, so the extra thickness isn't an issue; you don't need a separate spacer/shim.
 - After install, confirm TRIM is active (`fsutil behavior query DisableDeleteNotify` should return 0) and leave Windows' default SSD handling alone (no manual defrag scheduling needed on Win10/11).
 - With only 8GB RAM, Windows will lean on the pagefile sometimes — another reason TLC over QLC matters here, and another reason not to go below 240GB.
+
+## Laptop optical bay
+
+The HP Pavilion m6-1045dx uses an ultra-slim 9.5 mm optical drive bay, which sets the size of a drive caddy.

@@ -77,7 +77,6 @@ Fake setup checks passed using a temporary home directory, substitute VS Code ex
 
 [Parent index](../README.md)
 
-## All files in this folder
+## More in this folder
 
-- [Fake setup verification](fake-verification.md)
 - [Two-Codex-Accounts-VS-Code-Ubuntu](manual-setup.md)

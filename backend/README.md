@@ -18,38 +18,26 @@ API contracts, caching, databases, Django and Flask reference material. See [ope
 | Host an app, run it in containers and watch it | [Operations](../operations/README.md), [Docker and Compose](../operations/deployment/docker-and-compose-essentials.md), [Logging and monitoring](../operations/server-administration/logging-and-monitoring-basics.md) |
 | Protect secrets and data | [Secrets management](../operations/server-administration/secrets-management.md), [Backup strategy and restore](../operations/server-administration/backup-strategy-and-restore.md) |
 
-Frameworks, databases, deployment, security, and saved Nginx references. Migration references listed here have been retained without inspection or edits.
+Frameworks, databases, deployment, security, and saved Nginx references.
 
 - [Nginx](../operations/nginx/README.md)
 
-- [Testing Django and Flask with pytest](testing/testing-django-and-flask-with-pytest.md)
-- [Django - ORM, Traffic Spikes, and Request Queuing](django/django-orm-traffic-spikes-and-request-queuing.md)
 - [Django - Web Server and Complex Logic](django/django-web-server-and-complex-logic.md)
-
-## APIs
-
-- [HTTP API design checklist](apis/http-api-design-checklist.md)
-- [REST, GraphQL, and gRPC](apis/rest-graphql-and-grpc.md)
 
 ## Caching
 
-- [Django Caching](caching/django-caching.md)
 - [Memcached - Installation and Operation](caching/memcached-installation-and-operation.md)
 
 ## Databases
 
-- [Database Choice for Django](databases/database-choice-for-django.md)
 - [Locally Hosted Database Platforms](databases/locally-hosted-database-platforms.md)
 - [PostgreSQL 18 on Ubuntu - Setup and Operations](databases/postgresql-18-on-ubuntu-setup-and-operations.md)
 - [PostgreSQL on Windows 7](databases/postgresql-on-windows-7.md)
 - [Python Web Server with PostgreSQL](databases/python-web-server-with-postgresql.md)
-- [SQL indexing and migrations cheat sheet](databases/sql-indexing-and-migrations-cheat-sheet.md)
 - [SQLite - Concurrency, WAL, JSON, and EMR](databases/sqlite-concurrency-wal-json-and-emr.md)
 
 ## Deployment
 
-- [Docker and Compose essentials](../operations/deployment/docker-and-compose-essentials.md)
-- [Logging and monitoring basics](../operations/server-administration/logging-and-monitoring-basics.md)
 - [Flask - Linux Binary and Debian Package](../operations/deployment/flask-linux-binary-and-debian-package.md)
 - [Flask - Windows Executable and Auto-Start](../operations/deployment/flask-windows-executable-and-auto-start.md)
 
@@ -71,25 +59,15 @@ Frameworks, databases, deployment, security, and saved Nginx references. Migrati
 
 ## Extracted production patterns
 
-- [Operations guides](../operations/README.md)
 - [APIs - Versioned Writes and Uncertain Outcomes](../verification-and-recovery/durable-writes-and-offline-recovery.md#source-versioned-writes-and-uncertain-outcomes)
 - [Django and Vue - Portable Runtime and Hosting](../operations/deployment/django-and-vue-portable-runtime-and-hosting.md)
 - [Sessions, Permissions, and Private Storage](security/sessions-permissions-and-private-storage.md)
 
-## Related topics
-
-- [APIs](apis/README.md)
-- [Caching](caching/README.md)
-- [Databases](databases/README.md)
-- [Flask](flask/README.md)
-- [Security](security/README.md)
-
-## All files in this folder
+## More in this folder
 
 - 📁 [APIs](apis/README.md) (3 files)
 - 📁 [Caching](caching/README.md) (2 files)
 - 📁 [Databases](databases/README.md) (7 files)
 - 📁 [Django](django/README.md) (2 files)
 - 📁 [Flask](flask/README.md) (3 files)
-- 📁 [Security](security/README.md) (3 files)
 - 📁 [Testing](testing/README.md) (1 file)

@@ -23,15 +23,11 @@ Use the adopting repository's build instructions for its exact paths, versions, 
 
 ## Related topics
 
-- [System Images](system-images/README.md)
-
 For wrapper, signing-override and output-location patterns, use [build wrapper controls](build-and-toolchains/project-build-wrapper-controls.md).
 
-## All files in this folder
+## More in this folder
 
 - 📁 [Build and toolchains](build-and-toolchains/README.md) (4 files)
-- 📁 [Compatibility](compatibility/README.md) (3 files)
 - 📁 [Devices and UI](devices-and-ui/README.md) (3 files)
 - 📁 [Signing and release](signing-and-release/README.md) (3 files)
 - 📁 [System images](system-images/README.md) (4 files)
-- [Controls for a customized build wrapper](build-and-toolchains/project-build-wrapper-controls.md)

@@ -12,8 +12,6 @@ Redaction only catches common token and assignment patterns. Read the output bef
 
 *Simplified from a ShiftReport tool supplied on 23 December 2026: its fallback reader depended on a module that was not included, so only the oletools path was kept.*
 
-## All files in this folder
-
-- [extract_vba.py](extract_vba.py)
+## More in this folder
 
 [Tools index](../README.md)

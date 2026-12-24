@@ -78,6 +78,6 @@ Command and syntax lookups, grouped by what you are doing. Each links to the top
 
 ## Saved miscellany
 
-[Tools quick references](../tools/hardware-and-windows-quick-notes.md) holds older hardware and Windows network-reset notes.
+[Tools quick references](../systems/windows/powershell-and-winget-cheat-sheet.md) holds older hardware and Windows network-reset notes.
 
 Sheets give commands, not guarantees. Check a destructive command against your own system before running it, and keep exact commands, credentials and policies with the project that adopts them.

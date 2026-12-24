@@ -26,12 +26,6 @@ See [Verification and recovery](../verification-and-recovery/README.md) for evid
 - [Notifications and Scheduled Jobs - Delivery Guarantees](data-and-reliability/notifications-and-scheduled-jobs.md)
 - [Synchronization - Reviewed Snapshot Publication](data-and-reliability/reviewed-snapshot-publication.md)
 
-## Related topics
-
-- [Deployment Notes](deployment/README.md)
-- [Hosting References](hosting-providers/README.md)
-- [Nginx](nginx/README.md)
-
 ## All files in this folder
 
 - 📁 [Data and reliability](data-and-reliability/README.md) (6 files)

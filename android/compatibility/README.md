@@ -43,9 +43,3 @@ The reference tables describe typical platform and provider behavior. Check the 
 Carried over from notes exported on 30 November 2026.
 
 - asked to remember, as general ideas for supporting old Android versions (e.g. Android 6 / API 23): one compat wrapper for API 26+ Java APIs (such as java.util.Base64 → android.util.Base64 below 26); lint NewApi as an error at the minSdk; emulator test comparing compat output with reference vectors; busy states for slow key derivation on old phones; low-memory checks before large backups/restores; a clear error for outdated root certificates (never trust-all); document late background refresh under Doze/battery saving; test on one real old device (cold start, reboot, Keystore after lock change) before dropping the "preview" label
-
-## All files in this folder
-
-- [Plan and build for an older Android API](planning-and-build.md)
-- [Handle Android API differences at runtime](runtime-and-data.md)
-- [Verify and roll out an Android API floor change](verification-and-rollout.md)

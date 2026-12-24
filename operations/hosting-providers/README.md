@@ -1,9 +1,5 @@
 # Hosting References
 
-## Related topics
-
-- [PythonAnywhere](pythonanywhere/README.md)
-
 [Parent index](../README.md)
 
 ## All files in this folder

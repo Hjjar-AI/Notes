@@ -6,10 +6,3 @@
 - [Encrypted backup formats and recovery design](encrypted-backups-format-and-recovery-design.md) covers authenticated files, resource limits, durable restore and credential rotation.
 
 [Main index](../README.md)
-
-## All files in this folder
-
-- [Recover interrupted writes and offline work](durable-writes-and-offline-recovery.md)
-- [Encrypted backups: format and recovery design](encrypted-backups-format-and-recovery-design.md)
-- [Verify isolated demos and cross-client parity](isolated-demos-and-client-parity.md)
-- [Verification: test scope, evidence and recovery](verification-test-scope-evidence-and-recovery.md)

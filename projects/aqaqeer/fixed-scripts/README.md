@@ -19,11 +19,3 @@ Copies of five scripts from the Aqaqeer project with defects fixed on 23 Decembe
 Set `ANDROID_SERIAL` before running `ui_step.py` or the acceptance scripts; the phone serial is no longer stored in them. The acceptance scripts also read `ADB` (default `adb`), and `acceptance_phone.py` needs `ANDROID_HOME`. `run-real.py` reads `ADB` too.
 
 Checked by compiling and with fake `adb` and Telegram calls for the two cleanup scripts, not on a phone or against Telegram.
-
-## All files in this folder
-
-- [acceptance_phone.py](acceptance_phone.py)
-- [acceptance_ui_review.py](acceptance_ui_review.py)
-- [run-real.py](run-real.py)
-- [run_android_suite.py](run_android_suite.py)
-- [ui_step.py](ui_step.py)

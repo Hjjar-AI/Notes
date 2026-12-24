@@ -54,7 +54,3 @@ Fences indented inside list items are dedented before checking. Headerless `ini`
 Both scripts were run against a synthetic folder with seeded mistakes, not against this library. The link checker reported each seeded broken file, anchor, reference, absolute path and whitespace problem, and accepted percent-encoded paths, angle-bracket paths, link titles, duplicate-heading anchors, Arabic heading anchors, `<a id>` anchors, directory links, reference links, and links inside code. The snippet checker reported all five seeded syntax errors (bash, JSON, YAML, TOML, Python), accepted valid blocks including JSONC with `//` inside a string, and honored the skip marker. The first run on the real library flagged 71 blocks, most of them caused by list-indented fences, headerless ini fragments and `<placeholder>` text. Those three causes are fixed in the checker; the remaining findings need a read by eye. Record the first clean result in the [verification record](../../library/guide-sources-and-checks.md).
 
 [Tools index](../README.md)
-
-## All files in this folder
-
-- [Review schedule](review-schedule.md)

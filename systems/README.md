@@ -27,10 +27,3 @@ Linux, Windows, workstation administration and Termux.
 - [Termux](termux/README.md): Android terminal environment, local AI and Python packages.
 
 Hardware-specific notes retain their target machine names and historical limits. [Android build/signing guides](../android/README.md) cover native development rather than operating-system installation. For remote access from an editor, see [Dev Containers and remote development](../ide/dev-containers-and-remote-development.md).
-
-## All files in this folder
-
-- 📁 [Linux](linux/README.md) (10 files)
-- 📁 [Shared administration](shared-administration/README.md) (3 files)
-- 📁 [Termux](termux/README.md) (8 files)
-- 📁 [Windows](windows/README.md) (3 files)

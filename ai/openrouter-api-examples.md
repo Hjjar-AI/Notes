@@ -44,3 +44,7 @@ curl https://openrouter.ai/api/v1/chat/completions \
   ]
 }'
 ```
+
+## Unverified concern about a custom SDK wheel
+
+A saved comment questioned an `_OAI.py` file in a custom OpenAI SDK wheel. No repository link, sample or analysis came with it, so the claim cannot be checked. Install SDKs from the official package index.
