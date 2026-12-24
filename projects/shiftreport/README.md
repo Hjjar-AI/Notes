@@ -10,3 +10,4 @@
 
 - [ShiftReport - Git Workflow (Local Reference)](git-workflow-local-reference.md)
 - [ShiftReport product decisions](product-decisions.md)
+- [ShiftReport: architecture and protocol](architecture-and-protocol.md)
