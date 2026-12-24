@@ -4,7 +4,7 @@ A configurable starting point for new Android repositories, with sixteen manual 
 
 The examples assume GitHub.com, a Git checkout with a Gradle wrapper, standard Linux x86-64 hosted runners, and a supported Android Gradle Plugin. Task paths, variants, SDKs, signing identities, runner entitlement and evidence policy belong to the adopting project.
 
-For Git branch and tag policy, workflow review, and recording exact source versions, read the [GitHub repository controls and CI provenance guide](../../github-repository-and-ci.md). For editor input presentation, see the [VS Code workflow picker guide](../../../VS%20Code%20GitHub%20Actions%20-%20Hints%20and%20Pickers.md).
+For Git branch and tag policy, workflow review, and recording exact source versions, read the [GitHub repository controls and CI provenance guide](../../github-repository-and-ci.md). For editor input presentation, see the [VS Code workflow picker guide](../../../ide/vscode-github-actions-hints-and-pickers.md).
 
 ## Get started
 

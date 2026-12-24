@@ -14,11 +14,7 @@ title: Hardware - Index
 - [Intel Processors Before Core i](processors/intel-processors-before-core-i.md)
 - [Server CPUs](processors/server-cpus.md)
 
-## Related topics
+## More in this folder
 
-- [Processors](processors/README.md)
-
-## All files in this folder
-
+- [Eliminating Echo in online meetings](eliminating-echo.md)
 - 📁 [Processors](processors/README.md) (3 files)
-- [SATA SSDs - Compatibility and Storage Planning](sata-ssds.md)

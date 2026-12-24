@@ -49,7 +49,7 @@ Find the message or behavior you are seeing, then follow the link. Each row name
 | You see | Usual cause | Go to |
 | --- | --- | --- |
 | Script blocked, `running scripts is disabled` | Execution policy | [Execution policy and scripts](../systems/windows/powershell-and-winget-cheat-sheet.md#execution-policy-and-scripts) |
-| Network stack misbehaving | Corrupt Winsock or IP state | [Network commands](../systems/windows/powershell-and-winget-cheat-sheet.md#network), [Quick references](../tools/hardware-and-windows-quick-notes.md) |
+| Network stack misbehaving | Corrupt Winsock or IP state | [Network commands](../systems/windows/powershell-and-winget-cheat-sheet.md#network), [Quick references](../systems/windows/powershell-and-winget-cheat-sheet.md) |
 | Windows files are damaged | System file corruption | [Repair and diagnostics](../systems/windows/powershell-and-winget-cheat-sheet.md#repair-and-diagnostics-administrator) |
 | Dual boot lost or setup stuck at OOBE | Boot configuration or setup flow | [Windows 10 OOBE and dual-boot recovery](../systems/windows/windows-10-oobe-and-dual-boot-recovery.md) |
 | Environment variable change not seen | Existing terminals keep old values | [Environment variables and PATH](../systems/windows/powershell-and-winget-cheat-sheet.md#environment-variables-and-path) |

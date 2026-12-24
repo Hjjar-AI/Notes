@@ -17,7 +17,7 @@ Vue guides, state-management notes, and reusable UI templates. Template code was
 
 - [UI Templates - Backgrounds](ui-templates/backgrounds.md)
 - [UI Templates - Buttons](ui-templates/buttons.md)
-- [UI Templates - Cards](ui-templates/cards.md)
+- [UI Templates - Cards](ui-templates/cards/README.md)
 - [UI Templates - Checkboxes](ui-templates/checkboxes.md)
 - [UI Templates - Cirrus UI Kit](ui-templates/cirrus-ui-kit.md)
 - [UI Templates - Complete HTML Page](ui-templates/complete-html-page.md)
@@ -28,20 +28,9 @@ Vue guides, state-management notes, and reusable UI templates. Template code was
 - [UI Templates - Switches](ui-templates/switches.md)
 - [UI Templates - Tooltips](ui-templates/tooltips.md)
 
-## Notes and guides
-
-- [Node and frontend tooling](node-and-frontend-tooling.md)
-- [i18n migration protocol (project-agnostic)](internationalization-migration.md)
-
-## Related topics
-
-- [UI Templates](ui-templates/README.md)
-
-## All files in this folder
+## More in this folder
 
 - 📁 [UI templates](ui-templates/README.md) (16 files)
-- 📁 [Vue](vue/README.md) (5 files)
 - [i18n migration protocol (project-agnostic)](internationalization-migration.md)
 - [Node and frontend tooling](node-and-frontend-tooling.md)
-- [UI Ownership - Themes, RTL, and Async State](ui-ownership-themes-and-rtl.md)
 - [Checklist: predictable data flow](data-flow-review-checklist.md)

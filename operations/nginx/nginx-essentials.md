@@ -83,7 +83,7 @@ server {
 - The certificate file must hold the server certificate first, followed by the intermediate chain.
 - `ssl_session_cache shared:SSL:10m;` with `keepalive_timeout` reduces repeated handshakes.
 - One server block can serve both protocols: `listen 80; listen 443 ssl;`.
-- Self-signed certificates are covered in the [workstation deployment guide](django-and-spa-deployment-on-a-workstation.md) and [self-signed certificates](../../backend/security/self-signed-certificates.md).
+- Self-signed certificates are covered in the [workstation deployment guide](../deployment/django-spa-workstation/README.md) and [self-signed certificates](../../backend/security/self-signed-certificates.md).
 
 ## Caching controls
 

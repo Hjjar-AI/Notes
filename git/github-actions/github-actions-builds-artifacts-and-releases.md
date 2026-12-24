@@ -104,7 +104,7 @@ Pass input data through `env` and quote it. Do not interpolate untrusted titles,
 | Step/job outputs | Small metadata passed explicitly between steps/jobs |
 | Artifacts | Files transferred between jobs or retained for download |
 
-For choice/boolean descriptions, list every exact token and its meaning: `Options: false = skip reports; true = create reports. Default: false.` Describe ranges, formats and blank behavior for text/numbers. Typed YAML determines the choices; prose explains them. Editor clients can render inputs differently; see the [VS Code guide](../../VS%20Code%20GitHub%20Actions%20-%20Hints%20and%20Pickers.md).
+For choice/boolean descriptions, list every exact token and its meaning: `Options: false = skip reports; true = create reports. Default: false.` Describe ranges, formats and blank behavior for text/numbers. Typed YAML determines the choices; prose explains them. Editor clients can render inputs differently; see the [VS Code guide](../../ide/vscode-github-actions-hints-and-pickers.md).
 
 A shell `export` applies to the current step. Write `NAME=value` to `$GITHUB_ENV` for later steps in the same job. Write an executable-directory path to `$GITHUB_PATH` for later steps, and Markdown to `$GITHUB_STEP_SUMMARY` for an operator-facing summary. Keep credentials out of outputs and caches. [Workflow commands](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands)
 

@@ -31,16 +31,8 @@ Project plans, feature decisions, participant communication, and distinct questi
 - [7 - Bilingual & Interoperability](features/07-bilingual-and-interoperability.md)
 - [8 - Search & Platform Infrastructure](features/08-search-and-platform-infrastructure.md)
 
-## Related topics
-
-- [استخراج الأسئلة](question-extraction/README.md)
-- [تواصل](outreach/README.md)
-- [ميزات](features/README.md)
-
-## All files in this folder
+## More in this folder
 
 - 📁 [Features](features/README.md) (8 files)
 - 📁 [Outreach](outreach/README.md) (1 file)
 - 📁 [Question extraction](question-extraction/README.md) (2 files)
-- [Quiz - Feature Catalog and Decisions](feature-catalog-overview-and-decisions.md)
-- [Quiz - Plan](quiz-backlog-and-plan.md)

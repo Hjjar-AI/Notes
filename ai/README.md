@@ -10,13 +10,11 @@ Model fundamentals, device constraints, and saved API and access references. Tre
 
 Local models, context preparation, access notes, and saved configuration guides.
 
-## Access
+## Access, fundamentals and examples
 
-- [Syrian AI Access and Optimization - 2026](access/syrian-ai-access-and-optimization-2026.md)
-
-## Fundamentals
-
-- [AI, Code Generation, and Certainty](fundamentals/ai-code-generation-and-certainty.md)
+- [Syrian AI Access and Optimization - 2026](syrian-ai-access-and-optimization-2026.md)
+- [AI, Code Generation, and Certainty](ai-code-generation-and-certainty.md)
+- [OpenRouter API examples](openrouter-api-examples.md)
 
 ## Local Models
 
@@ -27,19 +25,3 @@ Local models, context preparation, access notes, and saved configuration guides.
 
 - [Medical study prompting guide (Arabic)](prompting/medical-study-prompting-guide.md)
 - [Medical study prompt library (Arabic)](prompting/medical-study-prompt-library.md)
-
-## Related topics
-
-- [Access](access/README.md)
-- [API Examples](api-examples/README.md)
-- [Fundamentals](fundamentals/README.md)
-- [Local Models](local-models/README.md)
-- [Prompting](prompting/README.md)
-
-## All files in this folder
-
-- 📁 [Access](access/README.md) (1 file)
-- 📁 [API examples](api-examples/README.md) (1 file)
-- 📁 [Fundamentals](fundamentals/README.md) (1 file)
-- 📁 [Local models](local-models/README.md) (2 files)
-- 📁 [Prompting](prompting/README.md) (2 files)

@@ -27,23 +27,10 @@
 | Review pull requests, rulesets, CI runs and releases | [GitHub repository controls and CI provenance](github-repository-and-ci.md) |
 | Coordinate a cross-client or cross-repository change | [Coordinate changes across repositories](coordinating-multiple-repositories.md) |
 | Design workflows, handle artifacts or install the Android workflow kit | [GitHub Actions workflows](github-actions/README.md) |
-| Troubleshoot locally customized workflow inputs in VS Code | [VS Code GitHub Actions hints and pickers](../VS%20Code%20GitHub%20Actions%20-%20Hints%20and%20Pickers.md) |
+| Troubleshoot locally customized workflow inputs in VS Code | [VS Code GitHub Actions hints and pickers](../ide/vscode-github-actions-hints-and-pickers.md) |
 
 Start with the daily guide, then use the branches and editor guides when needed. For a credential incident, start with the response decision in the history guide. The [main index](../README.md) covers related tooling, operations and verification.
 
-## All files in this folder
+## More in this folder
 
-- 📁 [GitHub Actions](github-actions/README.md) (14 files)
-- [Branches, history comparisons, and conflicts](branches-and-conflicts.md)
-- [Commit messages and pull requests](commit-messages-and-pull-requests.md)
-- [Coordinate changes across repositories](coordinating-multiple-repositories.md)
-- [Daily Git work and recovery](daily-work-and-recovery.md)
-- [Git cheat sheet](git-cheat-sheet.md)
-- [Git troubleshooting playbook](git-troubleshooting-playbook.md)
-- [GitHub repository controls and CI provenance](github-repository-and-ci.md)
-- [History Rewrites and Secret Cleanup](history-rewrites-and-secret-cleanup.md)
-- [New project repository checklist](new-project-repository-checklist.md)
-- [Git repository administration](repository-administration.md)
-- [Repository consolidation and history preservation](repository-consolidation.md)
-- [Tracked files, ignore rules, and repository cleanup](repository-hygiene.md)
 - [Checklist: publish a repository change safely](safe-publication-checklist.md)

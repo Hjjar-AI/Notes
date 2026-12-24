@@ -15,7 +15,7 @@ title: Library Guide - Organization and Joplin
 | Reusable AI instruction | `أوامر للذكاء`, grouped by task |
 | Project backlog, decisions, schemas, or extraction contract | `مشاريع`, under the project |
 | Short mixed references | `Quick References.md`; promote a growing topic to its own note |
-| Unanswered research question | `learning/research-backlog.md` |
+| Unanswered research question | `learning/README.md` (open questions) |
 | Previous wording and editorial records | `.notes-organization`; exclude from normal browsing/import |
 
 Preserve Arabic content in Arabic. Use descriptive titles without “ultimate”, “complete”, or similar filler. Keep hardware, operating system, framework, and version constraints when they affect the instructions. Distinguish practical guides, saved references, historical transcripts, and project plans.

@@ -10,7 +10,7 @@
 - [Keep dependencies healthy](#keep-dependencies-healthy)
 - [Troubleshooting](#troubleshooting)
 
-For Vue application design see the [Vue guides](vue/README.md). For Node installation steps on Linux see [Node.js installation](../systems/linux/node.js-installation.md). A comparison of Vitest features is in [Vitest feature comparison](../software-design/references/vitest-feature-comparison.md).
+For Vue application design see the [Vue guides](vue/README.md). For Node installation steps on Linux see [Node.js installation](../systems/linux/nodejs-installation.md). A comparison of Vitest features is in [Vitest feature comparison](../software-design/references/vitest-feature-comparison.md).
 
 ## Install and manage Node
 

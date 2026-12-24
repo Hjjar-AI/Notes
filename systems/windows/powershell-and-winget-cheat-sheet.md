@@ -105,3 +105,17 @@ Get-PhysicalDisk | Select-Object FriendlyName, HealthStatus
 Run `DISM` first if `sfc` reports corruption it cannot fix. Disk-level problems on dual-boot machines are covered in [Windows 10 OOBE and dual-boot recovery](windows-10-oobe-and-dual-boot-recovery.md).
 
 Related: [Python environments in VS Code](../../ide/python-environments-and-testing-in-vscode.md). [Windows index](README.md)
+
+## Saved network reset sequence
+
+Run as administrator, then restart. It clears Winsock and IP settings.
+
+```bat
+netsh winsock reset
+netsh int ip reset
+ipconfig /release
+ipconfig /renew
+ipconfig /flushdns
+```
+
+Saved article, not verified: [a remote desktop tool](https://www.xda-developers.com/remote-desktop-tool-teamviewer-on-steroids-i-can-not-recommend-it-enough/).

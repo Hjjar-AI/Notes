@@ -1,6 +1,6 @@
 # UI card examples 17–32
 
-[Cards index](../cards.md)
+[Cards index](README.md)
 
 <a id="example-17"></a>
 

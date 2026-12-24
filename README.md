@@ -1,4 +1,4 @@
-# General programming and IDE guides
+# Notes: technical, study and project guides
 
 <a id="git-github-and-android-distribution"></a>
 <a id="toolchains-verification-and-recovery"></a>
@@ -49,23 +49,21 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | Folder | Files |
 | --- | --- |
 | [`agent-workflows/`](agent-workflows/README.md) | 44 |
-| [`ai/`](ai/README.md) | 24 |
-| [`android/`](android/README.md) | 23 |
-| [`backend/`](backend/README.md) | 29 |
+| [`ai/`](ai/README.md) | 10 |
+| [`android/`](android/README.md) | 26 |
+| [`backend/`](backend/README.md) | 31 |
 | [`clinical-study/`](clinical-study/README.md) | 8 |
-| [`design-and-documents/`](design-and-documents/README.md) | 31 |
-| [`frontend/`](frontend/README.md) | 30 |
-| [`git/`](git/README.md) | 63 |
-| [`hardware/`](hardware/README.md) | 6 |
-| [`ide/`](ide/README.md) | 17 |
-| [`learning/`](learning/README.md) | 5 |
-| [`library/`](library/README.md) | 7 |
-| [`networking/`](networking/README.md) | 28 |
-| [`operations/`](operations/README.md) | 46 |
-| [`projects/`](projects/README.md) | 30 |
-| [`software-design/`](software-design/README.md) | 10 |
-| [`systems/`](systems/README.md) | 29 |
-| [`tools/`](tools/README.md) | 28 |
+| [`design-and-documents/`](design-and-documents/README.md) | 33 |
+| [`frontend/`](frontend/README.md) | 28 |
+| [`git/`](git/README.md) | 65 |
+| [`hardware/`](hardware/README.md) | 7 |
+| [`ide/`](ide/README.md) | 14 |
+| [`learning/`](learning/README.md) | 3 |
+| [`library/`](library/README.md) | 6 |
+| [`networking/`](networking/README.md) | 29 |
+| [`operations/`](operations/README.md) | 39 |
+| [`projects/`](projects/README.md) | 34 |
+| [`software-design/`](software-design/README.md) | 12 |
+| [`systems/`](systems/README.md) | 28 |
+| [`tools/`](tools/README.md) | 46 |
 | [`verification-and-recovery/`](verification-and-recovery/README.md) | 5 |
-
-Renamed or moved files are listed in the [path map](library/path-map.md).

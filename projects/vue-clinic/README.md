@@ -16,11 +16,6 @@ Project backlog and clinical data/schema references. These are project records; 
 - [Vue Clinic - Clinical Assessment JSON Schemas](data-and-schemas/clinical-assessment-json-schemas.md)
 - [OpenEMR Data Fields](data-and-schemas/openemr-data-fields.md)
 
-## Related topics
-
-- [بيانات ومخططات](data-and-schemas/README.md)
-
-## All files in this folder
+## More in this folder
 
 - 📁 [Data and schemas](data-and-schemas/README.md) (3 files)
-- [Vue Clinic - Feature Backlog](feature-backlog.md)
