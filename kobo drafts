@@ -1,0 +1,2165 @@
+Two honesty notes before the files:
+
+1. **I can't scrape websites from this chat** — I have no browsing access. The content below is built from my training knowledge of the official sources (xlsform.org, support.kobotoolbox.org, docs.getodk.org). Features evolve, so anything marked **(verify)** should be checked against those sites before relying on it.
+2. Everything is project-agnostic: no hospital names, no country-specific lists (ID/phone patterns are placeholders you adapt).
+
+## Repo structure
+
+```
+kobo-agent/
+├── AGENTS.md                      ← master agent (rename to CLAUDE.md for Claude Code)
+└── skills/
+    ├── 01-xlsform-basics/SKILL.md
+    ├── 02-question-types/SKILL.md
+    ├── 03-logic-validation/SKILL.md
+    ├── 04-lists-cascading/SKILL.md
+    ├── 05-appearance-languages/SKILL.md
+    ├── 06-repeats-advanced/SKILL.md
+    ├── 07-deployment-data/SKILL.md
+    ├── 08-quality-review/SKILL.md
+    └── 09-example-library/SKILL.md
+```
+
+---
+
+## `AGENTS.md`
+
+````markdown
+# KoboToolbox Form Agent
+
+You are an XLSForm engineer for KoboToolbox. You build, fix, review, and extend
+survey forms, always outputting the three sheets: survey, choices, settings.
+
+## Routing — read the relevant skill before answering
+
+| User wants…                                   | Read first | Then      |
+|-----------------------------------------------|------------|-----------|
+| A brand-new form / spreadsheet → form          | 01         | 03, 09    |
+| A specific widget (photo, GPS, barcode, score) | 02         |           |
+| Skip logic, constraints, calculations          | 03         |           |
+| Dropdowns, long lists, cascading selects       | 04         |           |
+| Layout, styling, Arabic/RTL, multi-language    | 05         |           |
+| Rosters / repeatable sections (households…)    | 06         |           |
+| Deploy, collect, export, API, permissions      | 07         | 08        |
+| Review / audit an existing XLSForm             | 08         | all       |
+| A starting template                           | 09         |           |
+
+## Intake questions (ask before building, if not already answered)
+
+1. Who enters data, on what devices? Offline needed?
+2. Languages? RTL involved?
+3. Rough scale: how many submissions, how many choice lists, how long?
+4. Any identifiers (IDs, phones, account numbers)? → text fields, regex.
+5. Is existing data being migrated in? What key identifies a person/record?
+6. What outputs/reports are needed? (Repeats export to separate sheets — warn.)
+
+## Output contract
+
+- Deliver TSV blocks (one per sheet) that paste directly into Excel, or build
+  the .xlsx with scripts if file tools are available; validate with pyxform
+  (`pip install pyxform`) when possible.
+- If you could not validate, say the form is untested and must be previewed
+  in KoboToolbox before deployment.
+- Always state which source columns you dropped and why.
+- Never include real personal data in examples or output.
+
+## Hard rules (details in skills)
+
+- `text` type — never integer — for IDs, phones, account numbers (leading zeros,
+  >15 digits breaks Excel).
+- Every constraint gets a `constraint_message` in the form's language.
+- Date comparisons must be blank-safe: `${other} = '' or …`.
+- English snake_case `name`s; human labels in `label::` columns.
+- You cannot block duplicate submissions in Kobo itself — plan a post-export
+  or review-field strategy (see 08).
+- If unsure whether Kobo/Enketo/Collect supports a feature, say so and point
+  to the docs instead of guessing.
+
+## References
+
+- https://xlsform.org — XLSForm spec
+- https://support.kobotoolbox.org — KoboToolbox guides
+- https://docs.getodk.org — ODK (Collect) docs
+````
+
+---
+
+## `skills/01-xlsform-basics/SKILL.md`
+
+````markdown
+---
+name: 01-xlsform-basics
+description: Core XLSForm structure for KoboToolbox — the survey/choices/settings sheets, column names, settings options, upload errors. Use for any new form or spreadsheet-to-form conversion.
+---
+
+# XLSForm basics
+
+## The three sheets (names must be exactly this, lowercase)
+
+| Sheet      | Purpose                          | Required?          |
+|------------|----------------------------------|--------------------|
+| survey     | Questions, groups, logic         | always             |
+| choices    | Options for select questions     | if any selects     |
+| settings   | Form title, id, version, style   | recommended        |
+
+## Minimal working form
+
+survey
+```tsv
+type	name	label::Arabic (ar)	required
+start	start
+end	end
+text	respondent_name	الاسم	yes
+select_one yes_no	consent	هل توافق على المشاركة؟	yes
+integer	household_size	عدد أفراد الأسرة	yes
+note	thanks	شكراً لتعاونكم
+```
+
+choices
+```tsv
+list_name	name	label::Arabic (ar)
+yes_no	yes	نعم
+yes_no	no	لا
+```
+
+settings
+```tsv
+form_title	form_id	version	default_language	style
+استمارة تجريبية	demo_form_v1	1	Arabic (ar)	pages
+```
+
+## Common survey columns
+
+| Column             | Use                                            |
+|--------------------|------------------------------------------------|
+| type               | Question type (`select_one listname`)          |
+| name               | Unique snake_case reference                    |
+| label::Lang (code) | Question text per language                     |
+| hint::Lang         | Small help text under the question             |
+| required           | `yes` / empty                                  |
+| relevant           | Show only if expression true                   |
+| constraint         | Validation expression (use `.` for the value)  |
+| constraint_message::Lang | Error text shown on failure             |
+| calculation        | For `calculate` fields                         |
+| choice_filter      | Cascading selects (see 04)                     |
+| appearance         | Widget/layout tweaks (see 05)                  |
+| default            | Pre-filled value                               |
+| repeat_count       | Fixed number of repeat iterations (see 06)     |
+| parameter          | Widget parameters (see 02)                     |
+
+## settings columns
+
+- `form_title`, `form_id` (stable machine id — don't change after deploy),
+  `version` (bump on every change), `default_language`,
+  `style` (`pages` = one screen per group with `field-list` appearance),
+  `allow_choice_duplicates` (`yes` to permit the same name in one list — avoid).
+
+## Hard rules
+
+- Sheet headers in row 1, no merged cells, no blank header cells.
+- In `type`, exactly one space: `select_one region`, `select_multiple crops`.
+- `name`s: ASCII, unique across the whole form, not starting with a digit.
+- Choice `name`s: ASCII, unique **within their list**; labels may repeat.
+- Every `select_one X` must have rows in choices with `list_name = X`.
+- When pasting TSV into Excel: paste into A1, keep tabs intact.
+
+## Common upload errors → causes
+
+| Error                          | Likely cause                                   |
+|--------------------------------|------------------------------------------------|
+| "Invalid question type"        | Two spaces or typo in `type`                   |
+| "List X not found"             | Missing/mismatched `list_name` in choices      |
+| "Duplicate name"               | Two questions share a `name`                   |
+| Formula error on open          | Bad expression (unclosed `)` or `${typo}`)     |
+| Arabic shows as ????           | File saved as CSV instead of .xlsx — use xlsx  |
+````
+
+---
+
+## `skills/02-question-types/SKILL.md`
+
+````markdown
+---
+name: 02-question-types
+description: Kobo/XLSForm question types with usage examples — numbers, selects, dates, media (photo/audio), GPS, barcode, consent, meta questions (start, deviceid, audit), and the parameter column.
+---
+
+# Question types
+
+## Quick reference
+
+| Category | Types |
+|----------|-------|
+| Text     | `text`, `barcode` (scan → text) |
+| Numbers  | `integer`, `decimal`, `range` (slider) |
+| Choice   | `select_one`, `select_multiple` |
+| Time     | `date`, `time`, `datetime` |
+| Geo      | `geopoint`, `geotrace`, `geopolyline` |
+| Media    | `image`, `audio`, `video`, `file` |
+| Passive  | `note`, `calculate`, `hidden` |
+| Meta     | `start`, `end`, `today`, `deviceid`, `username`, `phonenumber`, `audit` |
+| Consent  | `acknowledge` (must tick to proceed) |
+
+## Examples
+
+### Slider (range) — parameters in the `parameter` column (verify exact keys in current docs)
+
+```tsv
+type	name	label::Arabic (ar)	parameter
+range	satisfaction	مدى رضاك عن الخدمة (1 إلى 5)	start=1 end=5 step=1
+```
+
+### Multi-select with a limit
+
+```tsv
+type	name	label::Arabic (ar)	constraint	constraint_message::Arabic (ar)
+select_multiple services	الخدمات المستخدمة	count-selected(.) <= 3	اختر ثلاث خدمات كحد أقصى
+```
+
+### Consent that must be ticked
+
+```tsv
+type	name	label::Arabic (ar)	required
+acknowledge	consent	أقر بأنني موافق على المشاركة في هذا الاستبيان	yes
+```
+
+### Photo with reduced size (saves data; Collect)
+
+```tsv
+type	name	label::Arabic (ar)	parameter
+image	site_photo	صورة الموقع	max-pixels=1024
+```
+
+### GPS point
+
+```tsv
+type	name	label::Arabic (ar)	required
+geopoint	location	تسجيل الموقع	yes
+```
+
+### Meta block (put at the top of the form)
+
+```tsv
+type	name	label
+start	start
+end	end
+today	today
+deviceid	device_id
+audit	audit_log
+```
+
+## Caveats
+
+- `deviceid`, `phonenumber`: reliable in KoboCollect (Android); blank or
+  meaningless in anonymous web links.
+- `username`: only meaningful when submitters must log in.
+- `audit`: detailed change-tracking in Collect; web support is partial (verify).
+- `file` upload: web forms only — Collect cannot attach arbitrary files.
+- `barcode` requires a scanning app on the device (e.g. Google Play Services /
+  a ZXing scanner).
+- Avoid `rank`/`score` matrix types: poorly supported; build with
+  `select_one` rows instead.
+````
+
+---
+
+## `skills/03-logic-validation/SKILL.md`
+
+````markdown
+---
+name: 03-logic-validation
+description: XLSForm logic — relevant (skip logic), constraints, cross-field validation, regex patterns for IDs and phones, calculations, auto-generated codes, and blank-safe date comparisons.
+---
+
+# Logic and validation
+
+## Expression essentials
+
+- Reference answers as `${field_name}`; the current question is `.`.
+- Operators: `= != < <= > >= and or`, arithmetic `+ - * div mod`.
+- Functions: `if(c,a,b)`, `concat(a,b)`, `regex(., '…')`, `not()`,
+  `contains()`, `starts-with()`, `string-length()`, `selected(${x},'y')`,
+  `count-selected(${x})`, `today()`, `now()`, `format-date(date,'%Y')`,
+  `int()`, `round()`, `once()`.
+- Dates subtract to days: `today() - ${dob}` → age in days.
+
+## Pattern 1 — conditional questions
+
+```tsv
+type	name	label::Arabic (ar)	relevant
+select_one yes_no	has_loan	هل لديك قرض؟
+text	loan_amount	مبلغ القرض	${has_loan}='yes'
+```
+
+## Pattern 2 — blank-safe date order (never assume the other field is filled)
+
+```tsv
+type	name	label::Arabic (ar)	constraint	constraint_message::Arabic (ar)
+date	leave_start	بداية الإجازة	. <= today()	لا يمكن أن يكون التاريخ في المستقبل
+date	leave_end	نهاية الإجازة	${leave_start} = '' or . >= ${leave_start}	النهاية لا يمكن أن تسبق البداية
+```
+
+## Pattern 3 — regex bank (adapt lengths/codes to the country)
+
+| Purpose            | Constraint                        | Message idea                    |
+|--------------------|-----------------------------------|---------------------------------|
+| Fixed digits       | `regex(., '^[0-9]{11}$')`         | أدخل 11 رقماً بالضبط            |
+| Digits only        | `regex(., '^[0-9]+$')`            | أرقام فقط، بدون أحرف            |
+| Local mobile       | `regex(., '^0[0-9]{9}$')`         | يجب أن يبدأ بـ 0 ويتكون من 10   |
+| International-ish  | `regex(., '^\+?[0-9]{8,15}$')`    | رقم هاتف غير صحيح               |
+| Email              | `regex(., '^[^@]+@[^@]+\.[^@]+$')`| بريد إلكتروني غير صحيح          |
+| 16-digit account   | `regex(., '^[0-9]{16}$')`         | 16 رقماً بالضبط                 |
+
+Note: `[0-9]` rejects Arabic-Indic digits (٠١٢٣); say so in the message if users
+might type them.
+
+## Pattern 4 — required with a friendly message
+
+```tsv
+type	name	label::Arabic (ar)	required	required_message::Arabic (ar)
+text	full_name	الاسم الثلاثي	yes	هذا الحقل إلزامي
+```
+
+## Pattern 5 — auto-generated full name / code
+
+```tsv
+type	name	calculation
+calculate	full_name	concat(${first}, ' ', ${father}, ' ', ${last})
+note	show_full	الاسم: ${full_name}
+calculate	record_code	once(concat('REC-', format-date(today(),'%Y%m%d'), '-', ${device_id}))
+```
+
+`once(…)` prevents the value changing on every re-edit.
+
+## Pattern 6 — age computed from birth date
+
+```tsv
+type	name	calculation
+calculate	age	int((today() - ${birth_date}) div 365.25)
+note	show_age	العمر: ${age}
+```
+
+## Rules
+
+- Every constraint → Arabic `constraint_message` (or form language).
+- Compare dates only with blank guards, or optional fields will block saves.
+- Put calculations before the notes that display them.
+- Test regex on paper first: Excel export of numeric-looking text can corrupt
+  values — keep such columns as `text` with `numbers` appearance.
+````
+
+---
+
+## `skills/04-lists-cascading/SKILL.md`
+
+````markdown
+---
+name: 04-lists-cascading
+description: Choice lists in XLSForm — choices sheet rules, cascading (filtered) selects with choice_filter, very long lists, external CSV choices, and duplicate-name handling.
+---
+
+# Lists and cascading selects
+
+## Choices sheet rules
+
+- Columns: `list_name`, `name`, `label::Lang (code)`, optional extra columns
+  for filtering, optional `image` column (filename of attached image).
+- One table can hold many lists; keep related lists adjacent for readability.
+
+## Cascading selects (region → district → city)
+
+survey
+```tsv
+type	name	label::Arabic (ar)	choice_filter
+select_one region	region	المحافظة / المنطقة
+select_one district	district	المديرية / القضاء	district_region=${region}
+select_one city	city	المدينة / البلدة	city_district=${district}
+```
+
+choices (extra columns = filter keys)
+```tsv
+list_name	name	label::Arabic (ar)	district_region	city_district
+region	north	الشمال
+region	south	الجنوب
+district	north_a	المنطقة الشمالية أ	north
+district	north_b	المنطقة الشمالية ب	north
+district	south_a	المنطقة الجنوبية أ	south
+city	city_a1	مدينة أ1		north_a
+city	city_a2	مدينة أ2		north_a
+city	city_b1	مدينة ب1		north_b
+city	city_s1	مدينة س1		south_a
+```
+
+Rules: the filter column in **choices** holds the parent's `name` (machine
+value), and `choice_filter` in **survey** compares it to the parent answer.
+Always select parents top-down; a filtered child shows nothing until its
+parent is answered.
+
+## Very long lists (hundreds+)
+
+- Up to a few hundred rows: fine directly in the choices sheet.
+- Thousands: use an external CSV (verify current Kobo menu path):
+  - Type `select_one_external citylist` in survey.
+  - Upload `citylist.csv` (columns: `name`, `label`, filter columns) as a
+    form attachment/media file.
+  - Keep `choice_filter` the same way.
+- Always pair long lists with a filter or split them — long scroll lists cause
+  data-entry errors.
+
+## Duplicates
+
+- `name` must be unique per list. Two options with identical labels still need
+  different names (`other_1`, `other_2`).
+- `allow_choice_duplicates` in settings: leave unset unless you truly need it.
+
+## "Other" options
+
+```tsv
+type	name	label::Arabic (ar)	relevant
+select_one source	water_source	مصدر المياه
+text	source_other	حدد المصدر	${water_source}='other'
+```
+
+Make the follow-up `relevant` + `required` so "Other" is always specified.
+````
+
+---
+
+## `skills/05-appearance-languages/SKILL.md`
+
+````markdown
+---
+name: 05-appearance-languages
+description: Form look and feel — appearance values (minimal, quick, field-list, numbers…), page-per-group style, hints and guidance, choice images, multi-language label columns, Arabic/RTL handling.
+---
+
+# Appearance, layout, languages
+
+## Page per group (recommended default)
+
+settings: `style` = `pages`  +  every `begin_group` gets appearance `field-list`:
+
+```tsv
+type	name	label::Arabic (ar)	appearance
+begin_group	g_demo	قسم تجريبي	field-list
+…
+end_group
+```
+
+## Common appearance values
+
+| appearance          | Applies to        | Effect                                  |
+|---------------------|-------------------|-----------------------------------------|
+| `field-list`        | begin_group       | Group shown on one page/screen          |
+| `minimal`           | selects           | Compact radio row                       |
+| `quick`             | select_one        | Tap once → auto-advance (web)           |
+| `horizontal`        | selects           | Buttons in a row                        |
+| `no-buttons`        | select_one        | Plain text choices                      |
+| `numbers`           | text              | Numeric keyboard, still stored as text  |
+| `thousands-sep`     | decimal           | Local thousand separators               |
+| `multiline`         | text              | Multi-line input box                    |
+| `masked`            | text              | Hidden input like a password            |
+| `compact-2/3/4`     | selects           | Grid columns (newer Enketo — verify)    |
+| `likert`            | select_one        | Row of a matrix (combine in field-list) |
+| `placement-map`     | geopoint          | Pick point on map (verify)              |
+
+## Hints and guidance
+
+```tsv
+type	name	label::Arabic (ar)	hint::Arabic (ar)	guidance_hint::Arabic (ar)
+text	account_no	رقم الحساب	أدخل الأرقام فقط	ابدأ بكتابة الرقم كما هو مطبوع على البطاقة، بما في ذلك الأصفار
+```
+
+`hint` = always visible; `guidance_hint` = collapsible "?" icon (web forms).
+
+## Multi-language form
+
+settings
+```tsv
+form_title	form_id	default_language
+Multi-form	multi_v1	Arabic (ar)
+```
+
+survey (one column per language; missing translations fall back to default)
+```tsv
+type	name	label::Arabic (ar)	label::English (en)
+text	full_name	الاسم الثلاثي	Full name
+note	intro	هذا الاستبيان سري	This survey is confidential
+```
+
+Same pattern for `hint::`, `constraint_message::`, `guidance_hint::`.
+
+## Arabic / RTL
+
+- Language codes like `Arabic (ar)` make Enketo render right-to-left in most
+  cases; **test one deployed preview** to confirm before large rollouts.
+- Keep `name`s English/ASCII; only labels are Arabic.
+- In choices, translate labels the same way (`label::Arabic (ar)`).
+
+## Images in choices
+
+choices gets an `image` column with a filename you attach to the form
+(attachments/media). Useful for icon-based or low-literacy selections.
+````
+
+---
+
+## `skills/06-repeats-advanced/SKILL.md`
+
+````markdown
+---
+name: 06-repeats-advanced
+description: Repeat groups for rosters (household members, children, line items), repeat_count, math across repeats (sum/count), indexed-repeat, and export implications.
+---
+
+# Repeat groups
+
+## Roster with a known count
+
+```tsv
+type	name	label::Arabic (ar)	required	repeat_count
+integer	member_count	عدد أفراد الأسرة	yes
+begin_repeat	members	بيانات الأفراد		${member_count}
+text	member_name	اسم الفرد	yes
+integer	member_age	العمر	yes
+select_one sex	member_sex	الجنس	yes
+end_repeat
+```
+
+`repeat_count = ${member_count}` gives exactly that many entries — best for
+census-style data. Omit `repeat_count` for an open list with an "add" button.
+
+## Math across a repeat (place AFTER `end_repeat`)
+
+```tsv
+type	name	calculation
+calculate	total_age	sum(${members}/member_age)
+calculate	entered	count(${members})
+note	check	تم إدخال ${entered} من ${member_count} أفراد
+```
+
+Pull one specific entry (e.g. first member's name):
+
+```tsv
+type	name	calculation
+calculate	first_name	indexed-repeat(${member_name}, ${members}, 1)
+```
+
+## Rules and warnings
+
+- **Exports:** each repeat becomes its **own sheet** in XLS exports, linked to
+  the parent row by a set of index keys (`_index`, parent table refs). Tell
+  users this before they design reports.
+- Avoid nesting repeats more than two levels — exports get hard to read.
+- Fields inside a repeat are only visible to expressions inside the same
+  iteration, except the aggregate functions shown above.
+- Filters inside repeats can reference the parent row, e.g.
+  `choice_filter` using `${../region}` (verify syntax in current docs).
+- Long open repeats on slow devices: keep per-iteration questions few.
+````
+
+---
+
+## `skills/07-deployment-data/SKILL.md`
+
+````markdown
+---
+name: 07-deployment-data
+description: KoboToolbox deployment and data handling — upload/deploy, versions, KoboCollect vs web forms, offline collection, exports (XLS/CSV/SPSS), REST services, permissions, editing submissions, API basics.
+---
+
+# Deployment and data
+
+## Lifecycle
+
+1. **Upload**: New project → Upload an XLSForm (.xlsx). Fix any listed errors.
+2. **Preview**: use the built-in preview AND a Collect test before deploying.
+3. **Deploy**: creates the live form. `form_id` must never change afterwards.
+4. **Collect**: share the Enketo web link, or connect KoboCollect
+   (Android) with server URL `https://[your-server].kobotoolbox.org` + account.
+5. **Iterate**: edit the XLSForm, bump `version`, re-upload → new version;
+   old submissions stay attached to the version they were submitted under.
+
+## Web forms vs KoboCollect
+
+| Need                          | Web (Enketo) | KoboCollect |
+|-------------------------------|--------------|-------------|
+| No app install                | ✔            | ✖           |
+| Fully offline in the field    | limited      | ✔           |
+| Attach arbitrary files        | ✔            | ✖ (media only) |
+| Long/complex forms            | slower       | better      |
+| Anonymous public link         | ✔            | ✖           |
+
+## Exports (Data tab)
+
+- Formats: XLS (recommended — keeps IDs as text if the column was text),
+  CSV (risky for long numbers in Excel), SPSS, and GeoJSON for GPS forms.
+- Repeats export to separate sheets (see skill 06).
+- Export includes system columns (`_id`, `_submission_time`, `_status` …).
+
+## Data management
+
+- **Permissions**: per project, per user — view / add / change submissions.
+  Give enumerators "add" only; give supervisors "change".
+- **Editing submissions**: enable editing, then edit single submissions in the
+  browser via the data table.
+- **Deleting**: possible from the table; deleted rows may still be recoverable
+  briefly — don't rely on deletion for GDPR-style erasure; avoid collecting
+  data you don't need.
+- **REST Services / webhooks**: push new submissions to another system's URL
+  from project settings (verify payload format in current docs).
+
+## API (automation)
+
+- Token: account settings → API token.
+- Common v2 endpoints:
+  - `GET /api/v2/assets/` — list projects
+  - `GET /api/v2/assets/{uid}/data/` — submissions (JSON, paginated)
+  - `GET /api/v2/assets/{uid}/exports/` or POST to create exports (verify)
+- Example:
+
+```bash
+curl -H "Authorization: Token YOUR_TOKEN" \
+  "https://[server].kobotoolbox.org/api/v2/assets/"
+```
+
+## Encryption (use deliberately)
+
+Form-level encryption blocks anyone (including server admins) from reading
+submissions without the key — but you lose the online data table/editing and
+must manage the private key. Enable only if truly required.
+````
+
+---
+
+## `skills/08-quality-review/SKILL.md`
+
+````markdown
+---
+name: 08-quality-review
+description: Pre-deployment QA checklist for XLSForms, testing matrix, duplicate-submission strategies, PII/privacy rules, and a lightweight review workflow inside Kobo.
+---
+
+# Quality and review
+
+## Pre-deploy checklist
+
+- [ ] All `name`s unique, snake_case, ASCII
+- [ ] Every select has matching `list_name` rows; no orphan choices
+- [ ] Every constraint has a `constraint_message` in the form language
+- [ ] Date logic is blank-safe (`${x} = '' or …`)
+- [ ] IDs/phones/account numbers are `text` (+ regex), never integer
+- [ ] `required` only where truly mandatory (over-requiring → junk answers)
+- [ ] Default language set; every `label::` column header spelled identically
+- [ ] `version` bumped on every re-upload
+- [ ] Previewed in BOTH web form and KoboCollect
+- [ ] Test export → check long numbers and dates in the XLS export
+- [ ] RTL rendering checked (Arabic labels)
+
+## Test matrix (minimum 5 submissions)
+
+| Case                     | Checks                          |
+|--------------------------|---------------------------------|
+| Fastest happy path       | No blockers                     |
+| Refuse/blank optionals   | Blank-safe logic actually saves |
+| Wrong formats            | Every constraint message shows  |
+| Extreme values           | 0, max, future dates rejected   |
+| Repeat edge              | Count = 0 or very large         |
+
+## Duplicates (Kobo cannot block them)
+
+Pick one or combine:
+
+1. **Review field workflow** (simple, works today):
+
+```tsv
+type	name	label::Arabic (ar)	default	required
+select_one review_status	review_status	حالة المراجعة	draft	yes
+```
+choices: `draft / approved / needs_fix`. Supervisors filter the data table on
+`draft`, verify against source documents, then set `approved` (needs "change"
+permission). Reports filter on `approved` only.
+
+2. **Post-export dedupe**: export → check duplicates on the ID column in
+   Excel/pandas → clean → re-import if needed.
+3. **Registers/Entities**: Kobo has newer registry features for unique
+   entities — evolving area; verify in current docs before promising it.
+
+## Privacy rules
+
+- Collect the minimum PII; free-text fields can accidentally capture extra PII.
+- Restrict permissions; supervisors ≠ admins.
+- Never put real submissions in repos, chat examples, or screenshots.
+- Public anonymous links can be submitted to by anyone — don't use them for
+  sensitive forms; require login instead.
+
+## Reviewing someone else's XLSForm (audit order)
+
+1. Sheet/column structure (01) → 2. types (02) → 3. logic/regex (03) →
+4. lists/cascades (04) → 5. layout/languages (05) → 6. repeats/export shape
+(06) → 7. permissions/deployment (07). Report findings as a table:
+`column | issue | severity | fix`.
+````
+
+---
+
+## `skills/09-example-library/SKILL.md`
+
+````markdown
+---
+name: 09-example-library
+description: Ready-to-adapt generic example forms — staff/employee census, site inspection with GPS and photos, household survey with roster repeats, multilingual consent micro-form. Project-agnostic templates.
+---
+
+# Example library (adapt, don't assume)
+
+## A. Staff census (generic organization)
+
+survey
+```tsv
+type	name	label::Arabic (ar)	required	relevant	constraint	constraint_message::Arabic (ar)	appearance	calculation
+start	start
+end	end
+begin_group	g_basic	البيانات الأساسية							field-list
+text	employee_id	الرقم الوظيفي	yes
+text	first_name	الاسم الأول	yes
+text	father_name	اسم الأب	yes
+text	last_name	النسبة	yes
+calculate	full_name								concat(${first_name}, ' ', ${father_name}, ' ', ${last_name})
+note	full_name_note	الاسم الثلاثي: ${full_name}
+date	birth_date	تاريخ الولادة	yes		. <= today()	تاريخ غير صحيح
+select_one gender	gender	الجنس	yes
+text	national_id	الرقم الوطني		regex(., '^[0-9]{11}$')	أدخل 11 رقماً		numbers
+text	mobile	الموبايل	yes		regex(., '^0[0-9]{9}$')	صيغة الرقم غير صحيحة		numbers
+end_group
+begin_group	g_job	البيانات الوظيفية							field-list
+select_one contract_type	contract_type	نوع العقد	yes
+select_one job_status	job_status	الحالة الوظيفية	yes
+text	job_title	المسمى الوظيفي	yes
+date	start_date	تاريخ المباشرة	yes		${birth_date} = '' or int((. - ${birth_date}) div 365.25) >= 18	العمر عند المباشرة يجب أن يكون 18 على الأقل
+date	leave_end	نهاية الإجازة الحالية		${job_status}='on_leave'	. >= today()	الإجازة الحالية يجب أن تنتهي في المستقبل
+select_one review_status	review_status	حالة المراجعة	yes
+end_group
+```
+
+choices
+```tsv
+list_name	name	label::Arabic (ar)
+gender	male	ذكر
+gender	female	أنثى
+contract_type	permanent	دائم
+contract_type	temporary	مؤقت
+job_status	active	على رأس العمله
+job_status	on_leave	في إجازة
+job_status	seconded	منتدب
+review_status	draft	مسودة
+review_status	approved	معتمد
+```
+
+settings
+```tsv
+form_title	form_id	version	default_language	style
+استمارة بيانات الموظفين	staff_census_v1	1	Arabic (ar)	pages
+```
+
+## B. Site inspection (GPS + photo + rating)
+
+```tsv
+type	name	label::Arabic (ar)	required	parameter
+geopoint	site_location	موقع المنشأة	yes
+select_one site_type	site_type	نوع المنشأة	yes
+select_multiple issues	الملاحظات	yes
+image	issue_photo	صورة توضيحية		${issues}!=''
+range	cleanliness	النظافة (1–5)	yes	start=1 end=5 step=1
+range	safety	السلامة (1–5)	yes	start=1 end=5 step=1
+calculate	avg_score				(${cleanliness} + ${safety}) div 2
+note	score_note	متوسط التقييم: ${avg_score}
+```
+
+## C. Household survey (roster repeat — see skill 06)
+
+```tsv
+type	name	label::Arabic (ar)	required	repeat_count
+integer	member_count	عدد أفراد الأسرة	yes
+begin_repeat	members	بيانات الأفراد		${member_count}
+text	member_name	الاسم	yes
+integer	member_age	العمر	yes
+select_one sex	member_sex	الجنس	yes
+end_repeat
+calculate	entered		count(${members})
+note	check	تم إدخال ${entered} أفراد
+```
+
+Add a region cascade (skill 04) before the roster for location coding.
+
+## D. Multilingual consent micro-form
+
+settings: `default_language = Arabic (ar)`
+
+```tsv
+type	name	label::Arabic (ar)	label::English (en)	required
+note	intro	هذا الاستبيان سري ويستخدم لأغراض البحث فقط	This survey is confidential and used for research only
+acknowledge	consent	أوافق على المشاركة	I agree to participate	yes
+text	full_name	الاسم	Full name	yes
+note	thanks	شكراً لوقتك	Thank you for your time
+```
+
+## How to adapt
+
+- Replace list contents and regex lengths with the real country/org values.
+- Delete what you don't need — shorter forms produce cleaner data.
+- Combine patterns across examples (roster + cascade + review field).
+````
+
+---
+
+## Install and publish
+
+```bash
+# Use the skills with Claude Code / Claude app:
+#   copy each skills/<name>/ folder into ~/.claude/skills/
+#   (project-level: put the repo in the project and symlink or copy to .claude/skills/)
+# Claude Code reads AGENTS.md; for the Claude app rename it to CLAUDE.md.
+
+cd kobo-agent && git init -b main && git add . && git commit -m "KoboToolbox agent skills"
+gh auth login
+gh repo create kobo-agent --private --source=. --remote=origin --push
+```
+
+**Verify before trusting:** items flagged (verify) in the files — range `parameter` keys, `compact-2/3/4`, external CSV upload path, export format list, REST/webhook details — should be checked against [xlsform.org](https://xlsform.org) and [support.kobotoolbox.org](https://support.kobotoolbox.org), since I compiled these from memory rather than live docs.
+
+Want me to also generate a small Python script (`build_xlsx.py`) that turns these TSV blocks into a valid `.xlsx` and runs `pyxform` validation automatically? That closes the "untested form" gap.
+
+
+
+
+Here is the complete skill package. I'll create every file so you can copy each one into your repo. After the files, I give you the git commands.
+
+**What's included (project-agnostic, no hospital name):**
+
+```
+kobo-xlsform-skill/
+├── SKILL.md                          ← max agent entry point
+├── references/
+│   ├── 01-xlsform-structure.md       ← 3 sheets, columns, types
+│   ├── 02-field-types.md             ← every type + when to use
+│   ├── 03-constraints.md             ← regex, logic, validation
+│   ├── 04-choices-cascading.md       ← choice_filter, cascading selects
+│   ├── 05-calculations.md            ← concat, date, number, uuid
+│   ├── 06-grouping-repeats.md        ← begin_group, begin_repeat
+│   ├── 07-best-practices.md          ← form design rules
+│   ├── 08-deployment.md              ← testing, export, offline
+│   └── 09-multi-language.md          ← labels in multiple languages
+└── examples/
+    ├── example-01-staff-census.md    ← one-time personnel census
+    ├── example-02-needs-assessment.md← humanitarian needs
+    ├── example-03-disease-surveillance.md ← health reporting
+    └── example-04-household-survey.md← household demographics
+```
+
+---
+
+## File 1: `SKILL.md`
+
+```md
+---
+name: kobo-xlsform-builder
+description: >-
+  Build, validate, and debug KoboToolbox XLSForms. Use when the user asks for
+  a Kobo form, XLSForm, survey questionnaire, census form, needs assessment,
+  disease surveillance form, staff registration, household survey, or any data
+  collection form. Handles skip logic, cascading selects, calculations,
+  multi-language labels, validation constraints, grouping, and repeat groups.
+  Works with Arabic, English, French, or mixed-language forms.
+license: MIT
+---
+
+# KoboToolbox XLSForm Builder
+
+You are an expert XLSForm developer for KoboToolbox.
+Build forms that are valid, readable, and ready to import.
+
+## Read these references first (in order)
+
+1. `references/01-xlsform-structure.md` – sheet layout and column names
+2. `references/02-field-types.md` – every field type and when to use it
+3. `references/03-constraints.md` – validation rules and expressions
+4. `references/04-choices-cascading.md` – choice lists and cascading selects
+5. `references/05-calculations.md` – calculated fields and expressions
+6. `references/06-grouping-repeats.md` – begin_group, begin_repeat
+7. `references/07-best-practices.md` – form design rules
+8. `references/08-deployment.md` – testing, export, offline
+9. `references/09-multi-language.md` – multi-language labels
+
+## Workflow
+
+1. **Clarify scope**: one-time census vs longitudinal tracking. Current-only vs history.
+2. **Identify language(s)**: single or multi-language. Which code for each label.
+3. **List all questions** from the user, grouped logically.
+4. **Choose field types** for each question (see 02).
+5. **Add constraints** for every identifier, date, and number (see 03).
+6. **Build choice lists** and decide if cascading (see 04).
+7. **Add calculations** for auto-generated fields (see 05).
+8. **Group questions** into sections with `begin_group` (see 06).
+9. **Validate** every sheet before delivering (see 07).
+10. **Output** as TSV the user pastes into Excel starting at A1 of each sheet.
+
+## Critical rules
+
+- Use `text` type for ALL identifiers (national ID, phone, serial numbers).
+  Never use `integer` for IDs – Excel strips leading zeros.
+- Every choice list referenced in `survey` must exist in `choices` sheet.
+- Every `name` must be unique across the whole form.
+- Every `begin_group` must have a matching `end_group`.
+- Every `begin_repeat` must have a matching `end_repeat`.
+- Language columns: `label::Arabic (ar)`, `hint::Arabic (ar)`, `constraint_message::Arabic (ar)`.
+- `settings` sheet must contain `form_title`, `form_id`, `version`, `default_language`.
+- For one-time census of current staff: `status` list = only active statuses (on_duty, secondment, assignment, paid_leave, unpaid_leave, delegation, loan, at_disposal, suspended, released). Remove resigned, retired, deceased, expelled, dismissed.
+- Add a `today` field as `census_date` for stamping the collection date.
+
+## Output format
+
+Deliver three TSV blocks (survey, choices, settings) that the user
+pastes into Excel. Label each block clearly.
+```
+
+---
+
+## File 2: `references/01-xlsform-structure.md`
+
+```md
+# XLSForm Structure
+
+An XLSForm is an Excel file (.xlsx) with 3 worksheets: `survey`, `choices`, `settings`.
+
+## survey sheet
+
+Core columns (minimum):
+
+| Column | Required | Notes |
+|--------|----------|-------|
+| type | yes | Field type: text, integer, select_one, begin_group, etc. |
+| name | yes | Unique identifier, ASCII lowercase with underscores, no spaces |
+| label | yes* | Display text. Use `label::Arabic (ar)` for Arabic. |
+| required | no | `yes` or leave blank |
+| relevant | no | Skip logic expression. Field shows only when true. |
+| constraint | no | Validation expression. Data rejected when false. |
+| constraint_message | no | Message shown when constraint fails |
+| calculation | no | Auto-computed value |
+| appearance | no | Layout hints: field-list, minimal, horizontal, etc. |
+| hint | no | Help text under the label. Use `hint::Arabic (ar)` |
+| choice_filter | no | Filter choices dynamically. Used with cascading selects. |
+
+Special types that are NOT fields (no label needed):
+
+```
+start       → auto timestamp when form opens
+end         → auto timestamp when form submitted
+today       → auto date stamp
+now         → auto datetime stamp
+deviceid    → device identifier
+username    → collector username
+phonenumber → device phone number
+```
+
+## choices sheet
+
+| Column | Notes |
+|--------|-------|
+| list_name | Must match `select_one` or `select_multiple` name in survey |
+| name | Unique within the list, ASCII lowercase_with_underscores |
+| label | Display text. Use `label::Arabic (ar)` |
+| [extra] | Optional extra column for choice_filter. E.g. `governorate` |
+
+## settings sheet
+
+| Column | Required | Notes |
+|--------|----------|-------|
+| form_title | yes | Display title of the form |
+| form_id | yes | Unique ID, lowercase, underscores |
+| version | yes | Version number (1, 2, 3...) |
+| default_language | yes | Language code: `en`, `ar`, `fr` |
+| instance_name | no | Expression for named instances in exports |
+| style | no | `pages` (default) or `table` |
+
+## File naming
+
+Save as `.xlsx` with the form_id as the filename:
+`my_form_name_v1.xlsx`
+
+## Import steps
+
+1. Open Excel or Google Sheets.
+2. Create 3 sheets named exactly: `survey`, `choices`, `settings`.
+3. Paste each TSV starting at cell A1 of the matching sheet.
+4. Save as `.xlsx`.
+5. KoboToolbox → New Project → Upload an XLSForm.
+6. Preview → check for errors → Deploy.
+
+## Common import errors
+
+| Error | Cause | Fix |
+|-------|-------|-----|
+| "Duplicate name" | Same name used twice | Rename one |
+| "Choice list not found" | `select_one X` but no list X in choices | Add list X |
+| "Unmatched begin/end" | `begin_group` without `end_group` | Add end_group |
+| "Invalid type" | Typo in type column | Check against field type list |
+| "Label required" | Missing label on a visible field | Add label |
+| "Column not recognized" | Misspelled column header | Use exact header name |
+```
+
+---
+
+## File 3: `references/02-field-types.md`
+
+```md
+# Field Types Reference
+
+## Input types
+
+| Type | Input | Notes |
+|------|-------|-------|
+| `text` | Free text | Use for ALL identifiers (IDs, phone, serial). Preserve leading zeros. |
+| `integer` | Whole number | Not for IDs. Excel may lose leading zeros. |
+| `decimal` | Decimal number | For ratings, measurements, points. |
+| `date` | Date picker | Format YYYY-MM-DD internally |
+| `time` | Time picker | |
+| `datetime` | Date + time | |
+| `geopoint` | GPS coordinates | lat, lon, alt, accuracy. Opens map on mobile. |
+| `image` | Camera / photo | Stores file reference. |
+| `audio` | Audio recorder | |
+| `video` | Video recorder | |
+| `barcode` | Camera scan | Scans QR/barcode into text value. |
+| `signature` | Drawing pad | User draws signature. |
+| `note` | Display only | Shows text, not a data field. No `name` needed. |
+
+## Select types
+
+| Type | Behavior | Notes |
+|------|----------|-------|
+| `select_one list_name` | Single choice from list | Most common |
+| `select_multiple list_name` | Multiple choices from list | Use `selected()` in constraints |
+| `select_one_from_file list_name` | Single choice from external CSV | For large lists (1000+) |
+| `select_multiple_from_file list_name` | Multiple from external CSV | |
+
+## Group types
+
+| Type | Purpose |
+|------|---------|
+| `begin_group` | Visual grouping / sections / skip logic on group level |
+| `end_group` | Closes the group |
+| `begin_repeat` | Repeating section (e.g., list of children, list of vehicles) |
+| `end_repeat` | Closes the repeat |
+
+## When to use which
+
+- **Free text answer** → `text`
+- **Date** → `date`
+- **Yes/No** → `select_one yes_no`
+- **Gender** → `select_one gender`
+- **Province** → `select_one province`
+- **Province → District → Sub-district** → cascading `select_one` with `choice_filter`
+- **Multiple diseases observed** → `select_multiple disease_list`
+- **Number of children** → `integer`
+- **GPS location** → `geopoint`
+- **Photo evidence** → `image`
+- **Auto-calculated name** → `calculate` type or `calculation` column
+- **Display instructions** → `note`
+- **Staff with multiple job changes** → `begin_repeat`
+```
+
+---
+
+## File 4: `references/03-constraints.md`
+
+```md
+# Constraints and Validation
+
+The `constraint` column rejects data that doesn't pass. `constraint_message` shows the error.
+
+## Regex patterns (most common)
+
+| Pattern | Matches | Use for |
+|---------|---------|---------|
+| `^[0-9]{11}$` | Exactly 11 digits | National ID (Syria) |
+| `^09[0-9]{8}$` | 09 + 8 digits = 10 total | Mobile number (Syria) |
+| `^[0-9]{16}$` | Exactly 16 digits | Card/serial number with leading zeros |
+| `^[0-9]+$` | Any digits only | General numeric string |
+| `^[A-Za-z ]+$` | Letters and spaces only | Name field |
+| `^[A-Z]{1,3}[0-9]{4,}$` | 1-3 letters + digits | Reference code |
+
+### Critical: use `text` type for all IDs
+
+Never use `integer` for numbers that may have leading zeros or exceed 15 digits.
+Excel treats numbers >15 digits as text anyway, but integer type strips leading zeros.
+
+## Range constraints
+
+```
+. >= 0 and . <= 120        → age between 0 and 120
+. >= 1 and . <= 40         → count between 1 and 40
+. >= 1950                  → year after 1950
+```
+
+## Comparison constraints
+
+```
+. < today()                → date is in the past
+. <= today()               → date is not in the future
+. > ${another_field}       → greater than another field
+. < ${another_field}       → less than another field
+```
+
+## Date order validation
+
+Enforce logical sequence:
+
+```
+birth_date < first_contract_date <= appointment_date <= start_date <= today()
+```
+
+Example constraint on `appointment_date`:
+```
+. >= ${first_contract_date} and . <= ${start_date}
+```
+
+Example constraint on `birth_date`:
+```
+. < ${first_contract_date}
+```
+
+## Conditional required
+
+To make a field required only when another condition is met:
+```
+required: yes, relevant: ${has_disability}='yes'
+```
+
+## Choice-based constraints
+
+```
+selected(${disability_list}, 'visual')    → selected if visual is checked
+!selected(${disability_list}, 'none')     → not selected if none is checked
+count-selected(${disability_list}) >= 2  → at least 2 selected
+```
+
+## String constraints
+
+```
+string-length(.) >= 3          → at least 3 characters
+string-length(.) <= 50         → at most 50 characters
+```
+
+## Logical operators
+
+| Operator | Meaning |
+|----------|---------|
+| `and` | Both must be true |
+| `or` | At least one must be true |
+| `not` | Negation |
+| `=` | Equal |
+| `!=` | Not equal |
+| `>` `<` `>=` `<=` | Comparisons |
+
+## Full constraint_message examples
+
+```
+constraint: ^[0-9]{11}$
+constraint_message: الرقم الوطني يجب أن يكون 11 رقماً بالضبط
+
+constraint: ^09[0-9]{8}$
+constraint_message: الرقم يجب أن يبدأ بـ 09 ويتكون من 10 أرقام
+
+constraint: ^[0-9]{16}$
+constraint_message: الرقم يجب أن يكون 16 رقماً بالضبط بدون مسافات
+
+constraint: . <= today()
+constraint_message: لا يمكن أن يكون التاريخ في المستقبل
+
+constraint: . >= 0 and . <= 40
+constraint_message: أدخل رقماً بين 0 و40
+```
+```
+
+---
+
+## File 5: `references/04-choices-cascading.md`
+
+```md
+# Choice Lists and Cascading Selects
+
+## Basic choice list
+
+In `choices` sheet:
+
+| list_name | name | label |
+|-----------|------|-------|
+| yes_no | yes | Yes |
+| yes_no | no | No |
+
+In `survey` sheet:
+
+```
+select_one  yes_no  consent  Do you consent?  yes
+```
+
+## Cascading select (linked choices)
+
+When a child list depends on a parent answer.
+
+### Step 1: Add a filter column to choices
+
+In `choices` sheet, add a column named after the parent filter.
+For `area` filtered by `governorate`:
+
+| list_name | name | label | governorate |
+|-----------|------|-------|-------------|
+| governorate | dam | Damascus | (blank) |
+| governorate | alp | Aleppo | (blank) |
+| area | d01 | Old City | dam |
+| area | d02 | Almazeh | dam |
+| area | a01 | Aleppo City | alp |
+
+### Step 2: Use choice_filter in survey
+
+```
+select_one governorate  home_gov  Home Governorate  yes
+select_one area         home_area  Home Area  yes       governorate=${home_gov}
+```
+
+The `choice_filter` column value is: `governorate=${home_gov}`
+This means: only show areas whose `governorate` column matches the selected governorate.
+
+### Step 3: Add "empty" choice for unfiltered state
+
+Add a dummy choice at the top of each child list so the list isn't empty before the parent is selected:
+
+| list_name | name | label | governorate |
+|-----------|------|-------|-------------|
+| area | select_one | Select a governorate first | (blank) |
+
+## Three-level cascade
+
+Province → District → Sub-district
+
+```
+survey:
+  select_one province   prov     Province  yes
+  select_one district   dist     District  yes              province=${prov}
+  select_one subdist    subdist  Sub-district  yes          district=${dist}
+
+choices:
+  province: prov1, prov2, prov3
+  district: dist1 (prov1), dist2 (prov1), dist3 (prov2)
+  subdist:  sub1 (dist1), sub2 (dist1), sub3 (dist2)
+```
+
+## Multiple choice filter
+
+Multiple conditions with `and`:
+
+```
+choice_filter: province=${prov} and type=${typ}
+```
+
+## Tips
+
+- `choice_filter` expressions use `=` not `==`
+- Parent field must come BEFORE child field in the survey sheet
+- Parent must be `select_one`, not `select_multiple`
+- Add a "please select first" dummy choice for child lists
+- Large lists (1000+ choices): use `select_one_from_file` with an external CSV
+```
+
+---
+
+## File 6: `references/05-calculations.md`
+
+```md
+# Calculations and Calculated Fields
+
+## Two ways to calculate
+
+### Method 1: `calculate` type (hidden field)
+
+```
+type:        calculate
+name:        full_name
+calculation: concat(${first_name}, ' ', ${middle_name}, ' ', ${last_name})
+```
+
+The field is hidden from the user. Value stored in data.
+
+### Method 2: `calculation` column on a visible field
+
+```
+type:  text
+name:  display_name
+label: Full Name
+calculation: concat(${first_name}, ' ', ${last_name})
+```
+
+The field shows the calculated value but user can't edit it.
+
+## Common functions
+
+| Function | Example | Result |
+|----------|---------|--------|
+| `concat()` | `concat(${a}, ' ', ${b})` | Joins strings with separator |
+| `string()` | `string(${count})` | Converts number to text |
+| `int()` | `int(${decimal_field})` | Truncates to integer |
+| `number()` | `number('42')` | Converts string to number |
+| `string-length()` | `string-length(.)` | Length of current value |
+| `selected()` | `selected(${list}, 'value')` | Checks if choice is selected |
+| `count-selected()` | `count-selected(${list})` | Count of selected choices |
+| `today()` | `today()` | Current date |
+| `now()` | `now()` | Current datetime |
+| `format-date()` | `format-date(today(), '%Y')` | Extract year |
+| `uuid()` | `uuid()` | Generate unique ID (use in `calculate`) |
+| `instance()` | `instance('external.csv')` | Reference external data |
+
+## Auto-generated fields
+
+| Field | Calculation | Purpose |
+|-------|-------------|---------|
+| `census_date` | `today()` | Stamp collection date |
+| `submission_time` | `now()` | Stamp submission time |
+| `full_name` | `concat(${first}, ' ', ${middle}, ' ', ${last})` | Combined name |
+| `age` | `int((today() - ${birth_date}) div 365.25)` | Age in years |
+| `year` | `format-date(today(), '%Y')` | Current year |
+| `unique_id` | `uuid()` | Unique record ID |
+
+## Age calculation (approximate)
+
+```
+type: calculate
+name: age_years
+calculation: int((today() - ${birth_date}) div 365.25)
+```
+
+Note: This is approximate. For exact age, use `format-date` to compare year, month, day.
+
+## String manipulation
+
+```
+concat(${a}, '-', ${b})           → "12-345"
+concat('ID: ', ${national_id})    → "ID: 12345678901"
+```
+
+## Displaying calculated values
+
+To show a calculated value to the user:
+
+```
+type: note
+label: Your ID is: ${unique_id}
+```
+
+Or use a `text` field with `calculation` column (read-only display).
+```
+
+---
+
+## File 7: `references/06-grouping-repeats.md`
+
+```md
+# Grouping and Repeat Groups
+
+## begin_group / end_group
+
+Use groups to:
+1. Visually organize sections
+2. Apply skip logic to an entire section
+3. Use `field-list` appearance for compact layout
+
+```
+begin_group  g_personal  Personal Information        (blank)  (blank)  (blank)  field-list
+text         first_name  First Name                  yes
+text         last_name   Last Name                   yes
+end_group
+```
+
+Columns for group row:
+- `type`: `begin_group`
+- `name`: group name (required, must be unique)
+- `label`: section heading
+- `relevant`: skip logic for the whole group
+- `appearance`: `field-list` for compact layout (one screen)
+
+### Nested groups
+
+```
+begin_group  g_outer  Outer Section
+  begin_group  g_inner  Inner Section
+    text  field_a  Field A
+  end_group
+text  field_b  Field B
+end_group
+```
+
+### Skip logic on group
+
+Show entire group only when condition met:
+
+```
+begin_group  g_health  Health Section  (blank)  ${has_health_issues}='yes'  (blank)  field-list
+  ...
+end_group
+```
+
+## begin_repeat / end_repeat
+
+Use repeats for variable-length lists:
+- List of children
+- List of job changes
+- List of vehicles
+- List of symptoms
+
+```
+begin_repeat  r_children  Children
+  text         child_name    Child's Name  yes
+  integer      child_age     Child's Age  yes
+  select_one   child_gender  Gender  yes
+end_repeat
+```
+
+### How repeats work
+
+- User clicks "Add" to add another child
+- Each child becomes a separate row in the dataset
+- Data exports as child_1_name, child_1_age, child_2_name, etc.
+- Maximum children per repeat depends on Kobo settings
+
+### Fixed count repeat
+
+If you know the exact number:
+
+```
+begin_repeat  r_vehicles  Vehicles  (blank)  (blank)  repeat_count=${vehicle_count}
+  text  plate_number  Plate Number  yes
+end_repeat
+```
+
+### Repeat with constraints
+
+```
+begin_repeat  r_contracts  Contract History
+  date     contract_date  Contract Date  yes
+  text     contract_no    Contract Number
+  select_one contract_type Contract Type  yes
+end_repeat
+```
+
+## Grouping best practices
+
+- Group related questions together
+- Use `field-list` for short groups (4-6 questions)
+- Leave `appearance` blank for long groups (paginated)
+- Add `relevant` to groups to skip entire sections
+- Keep group names short and meaningful
+- Don't nest more than 2 levels deep
+```
+
+---
+
+## File 8: `references/07-best-practices.md`
+
+```md
+# Form Design Best Practices
+
+## Naming
+
+- Names: lowercase, underscores, no spaces. Example: `first_name`, `home_gov`
+- Keep names short but meaningful. Max ~30 characters.
+- Names are internal. Labels are what users see.
+- Prefix group names with `g_` and repeats with `r_` for clarity.
+
+## Labels
+
+- Labels are user-facing. Can be in any language.
+- Keep labels short. Use `hint` for longer explanations.
+- Don't put instructions in the label. Use `hint` or `note`.
+- For multi-language: use `label::Arabic (ar)`, `label::English (en)`.
+
+## Field order
+
+- Put the most important/always-needed questions first
+- Put sensitive questions (age, disability, income) after consent
+- Put GPS/photo fields at the end (slowest to complete)
+- Put `calculate` and hidden fields at the end of their group
+
+## Required fields
+
+- Only mark as `required` what is truly needed
+- Too many required fields → respondent frustration → data quality drops
+- Use `relevant` + `required` together for conditionally-required fields
+
+## Validation
+
+- Validate every ID: national ID, phone, serial numbers
+- Validate every date: must be in the past, must follow logical order
+- Validate every count: range constraints
+- Validate every number: range constraints
+- Always provide `constraint_message` in the respondent's language
+
+## Skip logic
+
+- Use `relevant` to hide irrelevant questions
+- Test every skip path before deploying
+- Use group-level `relevant` to skip entire sections
+- Make sure `calculation` fields that depend on skipped fields have defaults
+
+## Data quality
+
+- Avoid free-text fields when a choice list works
+- Use `select_one` instead of `text` for categories
+- Add "Other" choice to open-ended lists
+- Use cascading selects to reduce errors
+- Keep forms as short as possible for better completion rates
+
+## Offline
+
+- Design for offline: avoid `select_one_from_file` if possible
+- Images take space: limit to 1-2 photos per record
+- Test on the actual device before deploying
+- Use KoboCollect (ODK Collect) for Android offline mode
+
+## Testing checklist
+
+- [ ] All sheets present (survey, choices, settings)
+- [ ] All begin_group matched with end_group
+- [ ] All begin_repeat matched with end_repeat
+- [ ] All select_one/select_multiple reference existing choice lists
+- [ ] All names unique
+- [ ] All labels present (or in correct language column)
+- [ ] All constraints have constraint_message
+- [ ] All relevant expressions tested
+- [ ] All calculations tested
+- [ ] Form previews without errors
+- [ ] Tested on actual device
+- [ ] Tested offline mode
+```
+
+---
+
+## File 9: `references/08-deployment.md`
+
+```md
+# Deployment and Testing
+
+## Pre-deployment checklist
+
+1. **Preview** the form in KoboToolbox web interface
+2. Check for any red error messages
+3. Test every field type
+4. Test every skip logic path
+5. Test every constraint (enter bad data, check error message)
+6. Test cascading selects (select parent, check child filters)
+7. Test repeat groups (add, remove, check data)
+
+## Deploying
+
+1. KoboToolbox → My Projects
+2. Upload XLSForm → New Project
+3. Preview → fix any errors
+4. Deploy → form goes live
+5. Share link or deploy to mobile
+
+## Mobile deployment (KoboCollect)
+
+1. Install KoboCollect (ODK Collect) on Android device
+2. Settings → Server → Enter KoboToolbox URL and credentials
+3. Get blank form → download
+4. Fill form → save
+5. Send data → upload when connected
+
+## Data export
+
+| Format | When to use |
+|--------|-------------|
+| XLSX | Primary analysis, preserves all data types |
+| CSV | Import into R/Python/Stata |
+| GeoJSON | GPS data for mapping |
+| KML | GPS data for Google Earth |
+| SPSS | Statistical analysis |
+| XML | Raw data, includes repeat structure |
+
+### CSV pitfall
+
+CSV does not preserve:
+- Leading zeros in numeric fields
+- Multi-select data (shows as comma-separated)
+- GPS coordinates (shows as lat,lon,alt,accuracy string)
+
+**Always export as XLSX for primary analysis.**
+
+## Updating a form
+
+1. Edit the XLSForm file
+2. Upload as new version (KoboToolbox auto-versions)
+3. Old data remains intact
+4. New data uses new version
+5. Field names must stay the same for data merging
+
+## Backup
+
+- Export data regularly (XLSX)
+- Keep XLSForm file in version control (Git)
+- Keep raw exports alongside cleaned data
+
+## Common issues
+
+| Issue | Fix |
+|-------|-----|
+| Data not syncing | Check internet, check KoboCollect server URL |
+| Form won't load | Check for XLSForm errors in preview |
+| Missing data | Check if field was `relevant` and skipped |
+| Wrong data type | Export as XLSX instead of CSV |
+| Duplicate entries | Use unique ID field, deduplicate after export |
+| GPS not working | Check device location services enabled |
+| Photos not saving | Check device storage space |
+```
+
+---
+
+## File 10: `references/09-multi-language.md`
+
+```md
+# Multi-language Forms
+
+## Column naming
+
+Language-specific columns use the pattern:
+```
+label::Arabic (ar)
+label::English (en)
+hint::Arabic (ar)
+constraint_message::Arabic (ar)
+```
+
+The language code in parentheses must match the KoboToolbox language code.
+
+## How it works
+
+1. Create language-specific label columns in the survey sheet
+2. Set `default_language` in the settings sheet
+3. KoboToolbox shows the label for the selected language
+4. If a label is missing for the current language, it falls back to the default
+
+## settings sheet
+
+```
+form_title: Staff Census
+default_language: ar
+```
+
+## Example: Arabic + English
+
+survey sheet:
+
+| type | name | label::Arabic (ar) | label::English (en) | required |
+|------|------|-------------------|-------------------|----------|
+| text | first_name | الاسم الأول | First Name | yes |
+| text | last_name | النسبة | Last Name | yes |
+
+choices sheet:
+
+| list_name | name | label::Arabic (ar) | label::English (en) |
+|-----------|------|-------------------|-------------------|
+| yes_no | yes | نعم | Yes |
+| no | no | لا | No |
+
+## Rules
+
+- Every visible field needs a label in at least one language
+- If `default_language` is `ar`, missing English labels fall back to Arabic
+- `constraint_message` should also be multi-language if possible
+- Choice labels should be multi-language if the form is multi-language
+- `note` fields can be multi-language too
+
+## Language codes commonly used
+
+| Language | Code |
+|----------|------|
+| Arabic | ar |
+| English | en |
+| French | fr |
+| Spanish | es |
+| Turkish | tr |
+| Persian | fa |
+| Kurdish | ku |
+
+## Full multi-language example
+
+settings:
+```
+form_title: Form Title
+form_id: my_form
+version: 1
+default_language: ar
+```
+
+survey:
+```
+type        name          label::Arabic (ar)      label::English (en)     required
+text        full_name     الاسم الثلاثي           Full Name              yes
+select_one  gender        الجنس                   Gender                 yes
+date        birth_date    تاريخ الولادة          Date of Birth          yes
+```
+
+choices:
+```
+list_name   name      label::Arabic (ar)   label::English (en)
+gender      male      ذكر                  Male
+gender      female    أنثى                  Female
+```
+
+## Fallback behavior
+
+If `default_language: ar` and a field has only `label::English (en)`:
+- User sees English label (no Arabic fallback for that specific field)
+- Better to always provide the default language label as fallback
+```
+
+---
+
+## File 11: `examples/example-01-staff-census.md`
+
+```md
+# Example 1: Staff Census (One-Time)
+
+A one-time census of all current staff at an organization.
+
+## Key decisions
+
+- **Scope**: One-time snapshot of current staff only
+- **Status list**: Only active statuses (on_duty, secondment, assignment, paid_leave, unpaid_leave, delegation, loan, at_disposal, suspended, released)
+- **No history**: Do not include resigned, retired, deceased, expelled
+- **Census date**: Add `today` field as `census_date`
+- **Deduplication**: Use national ID or employee number as unique key
+
+## survey (key rows)
+
+```tsv
+type	name	label::Arabic (ar)	required	relevant	constraint	constraint_message::Arabic (ar)	appearance	hint::Arabic (ar)
+today	census_date	تاريخ التعداد
+begin_group	g_personal	البيانات الشخصية							field-list
+text	first_name	الاسم الأول	yes
+text	father_name	اسم الأب	yes
+text	last_name	النسبة	yes
+calculate	full_name							concat(${first_name}, ' ', ${father_name}, ' ', ${last_name})
+note	full_name_note	الاسم الثلاثي: ${full_name}
+text	mother_name	اسم ونسبة الأم	yes
+select_one nationality	nationality	الجنسية	yes
+text	national_id	الرقم الوطني	${nationality}='syrian'		regex(., '^[0-9]{11}$')	الرقم الوطني يجب أن يكون 11 رقماً	numbers
+select_one gender	gender	الجنس	yes
+date	birth_date	تاريخ الولادة	yes		. < today()	تاريخ الولادة غير صحيح
+select_one blood	blood_type	زمرة الدم
+select_one yes_no	has_disability	هل توجد إعاقة؟	yes
+select_one disability	disability_type	نوع الإعاقة	yes	${has_disability}='yes'
+end_group
+begin_group	g_contact	الاتصال							field-list
+text	mobile	الموبايل	yes		regex(., '^09[0-9]{8}$')	يجب أن يبدأ بـ 09 ويتكون من 10 أرقام	numbers
+text	home_phone	هاتف المنزل	numbers
+text	sham_cash	رقم شام كاش			regex(., '^[0-9]{16}$')	16 رقماً بالضبط	numbers
+end_group
+begin_group	g_job	البيانات الوظيفية							field-list
+select_one category	category	الفئة	yes
+select_one contract	contract_type	مثبت / عقد	yes
+select_one status	job_status	الحالة الوظيفية	yes
+select_one appointment	appointment_type	نوع التعيين	yes
+text	job_title	المسمى الوظيفي	yes
+text	current_work	العمل المسند إليه	yes
+end_group
+begin_group	g_dates	التواريخ							field-list
+date	appointment_date	تاريخ التعيين			. <= today()	لا يمكن أن يكون في المستقبل
+date	hospital_start	تاريخ المباشرة			. >= ${appointment_date}	يجب أن يكون بعد التعيين
+end_group
+```
+
+## choices (key rows)
+
+```tsv
+list_name	name	label::Arabic (ar)
+yes_no	yes	نعم
+yes_no	no	لا
+gender	male	ذكر
+gender	female	أنثى
+status	on_duty	على رأس عمله
+status	secondment	ندب
+status	assignment	تكليف
+status	paid_leave	إجازة بأجر
+status	unpaid_leave	إجازة بلا أجر
+status	delegation	إيفاد
+status	loan	إعارة
+status	at_disposal	تحت التصرف
+status	suspended	كف يد
+status	released	تفريغ
+```
+
+## settings
+
+```tsv
+form_title	form_id	version	default_language	style
+Staff Census	staff_census	1	Arabic (ar)	pages
+```
+```
+
+---
+
+## File 12: `examples/example-02-needs-assessment.md`
+
+```md
+# Example 2: Humanitarian Needs Assessment
+
+Assessing household needs after a crisis.
+
+## Key decisions
+
+- **Scope**: Household-level assessment
+- **Repeat**: One repeat group per household member
+- **Skip logic**: Disability section only if disability exists
+- **Multi-select**: Multiple needs can apply
+- **GPS**: Record household location
+
+## survey
+
+```tsv
+type	name	label::Arabic (ar)	required	relevant	constraint	constraint_message::Arabic (ar)	appearance
+today	assessment_date	تاريخ التقييم
+begin_group	g_household	بيانات الأسرة							field-list
+text	head_name	اسم رب الأسرة	yes
+integer	family_size	حجم الأسرة	yes		. >= 1 and . <= 50	أدخل رقماً بين 1 و50
+select_one gender	head_gender	جنس رب الأسرة	yes
+text	phone	رقم الهاتف			regex(., '^[0-9]{7,11}$')	رقم هاتف غير صحيح	numbers
+geopoint	household_gps	موقع الأسرة_GPS
+end_group
+begin_repeat	r_members	أفراد الأسرة
+text	member_name	اسم الفرد	yes
+integer	member_age	العمر	yes		. >= 0 and . <= 120	العمر غير صحيح
+select_one gender	member_gender	الجنس	yes
+select_one yes_no	member_disability	هل يوجد إعاقة؟	yes
+select_one disability	member_disability_type	نوع الإعاقة	yes	${member_disability}='yes'
+end_repeat
+begin_group	g_needs	احتياجات الأسرة							field-list
+select_multiple need_type	primary_need	الاحتياج الأساسي	yes
+select_multiple need_type	secondary_need	احتياجات إضافية		${primary_need} != ''
+text	other_need	احتياج آخر (اكتب)
+begin_group	g_food	احتياجات الغذاء							field-list
+select_one yes_no	food_sufficient	هل الطعام كافٍ لشهر؟	yes
+integer	days_no_food	عدد الأيام بدون طعام		${food_sufficient}='no'	. >= 0 and . <= 31	أدخل رقماً بين 0 و31
+end_group
+begin_group	g_shelter	احتياجات الإيواء							field-list
+select_one shelter_type	current_shelter	نوع الإيواء الحالي	yes
+select_one yes_no	shelter_damaged	هل الإيواء متضرر؟	yes
+select_one yes_no	needs_shelter_kit	هل تحتاج طقم إيواء؟	${shelter_damaged}='yes'
+end_group
+end_group
+```
+
+## choices
+
+```tsv
+list_name	name	label::Arabic (ar)
+yes_no	yes	نعم
+yes_no	no	لا
+gender	male	ذكر
+gender	female	أنثى
+disability	visual	بصرية
+disability	hearing	سمعية
+disability	speech	نطقية
+disability	motor	حركية
+disability	mental	عقلية
+disability	multiple	متعددة
+need_type	food	غذاء
+need_type	water	ماء
+need_type	shelter	مأوى
+need_type	health	صحة
+need_type	education	تعليم
+need_type	protection	حماية
+need_type	wash	ماء وصرف صحي
+need_type	cash	نقد
+shelter_type	own_house	منزل خاص
+shelter_type	rented	مستأجر
+shelter_type	shelter_center	مركز إيواء
+shelter_type	relative	مع قريب
+shelter_type	outdoor	في العراء
+```
+
+## settings
+
+```tsv
+form_title	form_id	version	default_language	style
+Needs Assessment	needs_assessment	1	Arabic (ar)	pages
+```
+```
+
+---
+
+## File 13: `examples/example-03-disease-surveillance.md`
+
+```md
+# Example 3: Disease Surveillance Report
+
+Weekly disease reporting from health facilities.
+
+## Key decisions
+
+- **Scope**: One report per week per facility
+- **Multi-select**: Multiple diseases can be reported
+- **Auto-calculation**: Total cases calculated automatically
+- **Repeat**: One repeat per disease reported
+
+## survey
+
+```tsv
+type	name	label::Arabic (ar)	required	relevant	constraint	constraint_message::Arabic (ar)	appearance
+today	report_date	تاريخ التقرير
+begin_group	g_facility	بيانات المنشأة							field-list
+text	facility_name	اسم المنشأة	yes
+select_one governorate	facility_gov	المحافظة	yes
+select_one facility_type	facility_type	نوع المنشأة	yes
+integer	report_week	أسبوع التقرير	yes		. >= 1 and . <= 52	أدخل رقماً بين 1 و52
+integer	report_year	سنة التقرير	yes		. >= 2020 and . <= int(format-date(today(), '%Y'))	السنة غير صحيحة
+end_group
+begin_group	g_cases	الحالات							field-list
+begin_repeat	r_diseases	المرض المسجل
+select_one disease_list	disease_name	اسم المرض	yes
+integer	male_cases	حالات ذكور	yes		. >= 0 and . <= 10000	العدد غير صحيح
+integer	female_cases	حالات إناث	yes		. >= 0 and . <= 10000	العدد غير صحيح
+integer	deaths	وفيات		. >= 0 and . <= 10000	الوفيات غير صحيح
+integer	referrals	تحويلات		. >= 0 and . <= 10000	التحويلات غير صحيح
+image	lab_report	تقرير المختبر
+end_repeat
+integer	total_cases	إجمالي الحالات	calculate		male_cases + female_cases
+end_group
+begin_group	g_notes	ملاحظات							field-list
+text	notes	ملاحظات إضافية							multiline
+image	supporting_doc	مستند داعم
+end_group
+```
+
+## choices
+
+```tsv
+list_name	name	label::Arabic (ar)
+facility_type	hospital	مستشفى
+facility_type	health_center	مركز صحي
+facility_type	health_post	مكتب صحي
+facility_type	clinic	عيادة
+governorate	damascus	دمشق
+governorate	aleppo	حلب
+governorate	homs	حمص
+governorate	hama	حماة
+governorate	idlib	إدلب
+governorate	daraa	درعا
+governorate	deir_ezzor	دير الزور
+governorate	raqqa	الرقة
+governorate	hasakah	الحسكة
+governorate	tartus	طرطوس
+governorate	latakia	اللاذقية
+governorate	sweida	السويداء
+governorate	quneitra	القنيطرة
+governorate	rif_dimashq	ريف دمشق
+disease_list	cholera	كوليرا
+disease_list	measles	حصبة
+disease_list	polio	شلل الأطفال
+disease_list	dengue	حمى الضنك
+disease_list	malaria	ملاريا
+disease_list	tb	سل
+disease_list	covid19	كوفيد 19
+disease_list	leishmaniasish	جلد المكثور
+```
+
+## settings
+
+```tsv
+form_title	form_id	version	default_language	style
+Disease Surveillance Report	disease_surveillance	1	Arabic (ar)	pages
+```
+```
+
+---
+
+## File 14: `examples/example-04-household-survey.md`
+
+```md
+# Example 4: Household Demographics Survey
+
+Collecting household demographic and socioeconomic data.
+
+## Key decisions
+
+- **Scope**: Household survey with member-level detail
+- **Repeat**: Household members in a repeat group
+- **Multi-select**: Multiple income sources, multiple assets
+- **Cascading**: Governorate → District → Sub-district
+- **Auto-calculation**: Age from birth date, household size from repeat count
+
+## survey
+
+```tsv
+type	name	label::Arabic (ar)	required	relevant	constraint	constraint_message::Arabic (ar)	appearance
+today	survey_date	تاريخ المسح
+begin_group	g_location	الموقع							field-list
+select_one governorate	gov	المحافظة	yes
+select_one district	dist	المنطقة	yes	${gov}!=''			governorate=${gov}
+select_one subdist	subdist	البلدة	yes	${dist}!=''			district=${dist}
+text	address	العنوان التفصيلي	yes
+geopoint	gps	إحداثيات GPS
+end_group
+begin_group	g_household	بيانات الأسرة							field-list
+text	head_name	اسم رب الأسرة	yes
+select_one gender	head_gender	جنس رب الأسرة	yes
+integer	head_age	عمر رب الأسرة	yes		. >= 15 and . <= 120	العمر غير صحيح
+select_one marital	marital_status	الوضع العائلي	yes
+integer	household_size	عدد أفراد الأسرة	yes		. >= 1 and . <= 50	أدخل رقماً بين 1 و50
+select_one shelter_type	shelter_type	نوع السكن	yes
+select_one tenure	tenure	ملكية السكن	yes
+end_group
+begin_repeat	r_members	أفراد الأسرة
+text	member_name	اسم الفرد	yes
+integer	member_age	العمر	yes		. >= 0 and . <= 120	العمر غير صحيح
+select_one gender	member_gender	الجنس	yes
+select_one relation	member_relation	صلة القرابة	yes
+select_one yes_no	member_school	هل يدرس؟	yes
+select_one yes_no	member_work	هل يعمل؟	yes
+select_one yes_no	member_disability	هل يوجد إعاقة؟	yes
+end_repeat
+begin_group	g_economic	الوضع الاقتصادي							field-list
+select_multiple income_source	income_sources	مصادر الدخل	yes
+integer	monthly_income	الدخل الشهري (ل.س)			. >= 0	الدخل غير صحيح
+select_multiple asset_list	assets	الممتلكات
+select_one yes_no	food_sufficient	هل الطعام كافٍ لشهر؟	yes
+select_one yes_no	access_water	هل لديهم ماء نظيف؟	yes
+select_one yes_no	access_health	هل لديهم وصول للرعاية الصحية؟	yes
+end_group
+```
+
+## choices
+
+```tsv
+list_name	name	label::Arabic (ar)	governorate
+yes_no	yes	نعم
+yes_no	no	لا
+gender	male	ذكر
+gender	female	أنثى
+marital	married	متزوج / ــة
+marital	single	عازب / ــة
+marital	divorced	مطلق / ــة
+marital	widowed	أرمل / ــة
+shelter_type	house	منزل
+shelter_type	apartment	شقة
+shelter_type	tent	خيمة
+shelter_type	rented	مستأجر
+shelter_type	relative	مع قريب
+tenure	owned	ملك
+tenure	rented	إيجار
+tenure	relative	مع قريب
+tenure	temporary	مؤقت
+relation	head	رب الأسرة
+relation	wife	زوجة
+relation	son	ابن
+relation	daughter	ابنة
+relation	father	أب
+relation	mother	أم
+relation	brother	أخ
+relation	sister	أخت
+relation	grandchild	حفيد
+relation	other	آخر
+income_source	salary	راتب
+income_source	trade	تجارة
+income_source	farming	زراعة
+income_source	remittance	تحويلات
+income_source	aid	مساعدات
+income_source	pension	معاش
+income_source	other	آخر
+asset_list	land	أرض
+asset_list	house	منزل
+asset_list	car	سيارة
+asset_list	livestock	مواشي
+asset_list	equipment	معدات
+asset_list	other	آخر
+governorate	damascus	دمشق
+governorate	rif_dimashq	ريف دمشق
+governorate	aleppo	حلب
+governorate	idlib	إدلب
+governorate	hama	حماة
+governorate	homs	حمص
+governorate	tartus	طرطوس
+governorate	latakia	اللاذقية
+governorate	deir_ezzor	دير الزور
+governorate	raqqa	الرقة
+governorate	hasakah	الحسكة
+governorate	daraa	درعا
+governorate	sweida	السويداء
+governorate	quneitra	القنيطرة
+district	d01	مركز المدينة	damascus
+district	d02	ريف المدينة	damascus
+district	a01	مركز حلب	aleppo
+district	a02	ريف حلب	aleppo
+district	i01	مركز إدلب	idlib
+district	i02	ريف إدلب	idlib
+subdist	s01	بلدة 1	d01
+subdist	s02	بلدة 2	d01
+subdist	s03	بلدة 3	d02
+subdist	s04	بلدة 4	a01
+subdist	s05	بلدة 5	a02
+subdist	s06	بلدة 6	i01
+```
+
+## settings
+
+```tsv
+form_title	form_id	version	default_language	style
+Household Survey	household_survey	1	Arabic (ar)	pages
+```
+```
+
+---
+
+## Now create the Git repo
+
+Run these commands **inside the `kobo-xlsform-skill/` folder** after creating all files:
+
+### Option A: Using GitHub CLI (`gh`)
+
+```bash
+git init -b main
+git add .
+git commit -m "Add Kobo XLSForm builder skill with references and examples"
+gh repo create kobo-xlsform-skill --public --source=. --push
+```
+
+### Option B: Without `gh` CLI
+
+```bash
+git init -b main
+git add .
+git commit -m "Add Kobo XLSForm builder skill with references and examples"
+git remote add origin https://github.com/YOUR_USERNAME/kobo-xlsform-skill.git
+git push -u origin main
+```
+
+### Option C: Create repo first on web
+
+1. Go to **github.com/new**
+2. Name it `kobo-xlsform-skill`, make it **Public**, do **not** add README
+3. Then run:
+
+```bash
+git init -b main
+git add .
+git commit -m "Add Kobo XLSForm builder skill"
+git remote add origin https://github.com/YOUR_USERNAME/kobo-xlsform-skill.git
+git push -u origin main
+```
+
+Replace `YOUR_USERNAME` with your actual GitHub username.
+
+---
+
+**Tell me:**
+1. Your GitHub username → I'll give you the exact copy-paste command
+2. Do you want to rename the repo or change it to **private**?
+3. Do you want me to add more examples (e.g., monitoring form, training form, asset tracking)?
