@@ -6,3 +6,5 @@
 - Keep the VS Code GitHub Actions picker guide at its existing root path. The retained version-specific installers validate that path as a regular file.
 - When consolidating guides, preserve unique examples and procedures and update affected indexes and references. Check local links, anchors, and whitespace. Record static checks and executed examples accurately.
 - Name folders and English guide files in lowercase with hyphens. Keep Arabic names in Arabic, and keep tool-defined names (`README.md`, `AGENTS.md`, `SKILL.md`, template filenames) as they are. Add each new guide to its folder `README.md`.
+- This repository is public. Before committing, check new and imported material for passwords, tokens, usernames and other personal identifiers.
+- Before deleting or replacing a file, confirm its current version is committed. If it isn’t, commit it first.
