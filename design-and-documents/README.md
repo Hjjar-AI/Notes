@@ -1,5 +1,16 @@
 # Design and document production
 
+## Cheat sheet
+
+| Need | Guide |
+| --- | --- |
+| Feature-selection review | [feature-selection-process](feature-selection-process.md) |
+| Visual review + accessibility | [visual-review](visual-review.md) |
+| Offline HTML → PDF / Arabic A5 | [arabic-and-offline-pdf](arabic-and-offline-pdf.md) · [arabic-a5-pdf-style](arabic-a5-pdf-style.md) |
+| Printable checklist | [checklist-booklet-from-pasted-text](checklist-booklet-from-pasted-text.md) |
+| Office (Excel / VBA / Word) | [office](office/README.md) |
+| Design toolkit (accessibility, handoff, critique) | [design-toolkit](design-toolkit/README.md) |
+
 - [Plan a feature selection review](feature-selection-process.md)
 - [Review visual design, accessibility and handoff](visual-review.md)
 - [Produce offline HTML and Arabic PDFs](arabic-and-offline-pdf.md)

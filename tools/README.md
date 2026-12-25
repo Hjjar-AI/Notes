@@ -4,6 +4,15 @@ title: Tools - Index
 
 # Tools
 
+## Cheat sheet
+
+| Need | Guide |
+| --- | --- |
+| Project-neutral scripts | [reference-scripts](reference-scripts.md) |
+| Copy-paste templates | [templates](templates/README.md) |
+| Link/snippet checkers | [maintenance](maintenance/README.md) |
+| Converters / launchers | [converters](converters/README.md) · [launchers](launchers/README.md) |
+
 Launchers, note migration and conversion utilities.
 
 [Library index](../README.md)

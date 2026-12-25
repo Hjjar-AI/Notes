@@ -310,3 +310,21 @@ Three new guides in `backend/security/`, linked from the web OWASP guide and roo
 | `api-security-top-10-2023-guide.md` | API Security Top 10 2023 (current edition; 2019→2023 mapping table; API1–API10 with what-goes-wrong/test/mitigation/web+ASVS cross-refs; 2019→2023 deltas; 8-step testing approach; web+ASVS mapping) | OWASP API Security Project page and 2023 edition TOC (api-security.owasp.org); unchanged — 2023 remains the latest |
 | `llm-top-10-2026-guide.md` | LLM Top 10 2026 v1.0 (August 2026; 7,714 incidents → 6,639 classified; 3/4 community + 1/4 incidents weighting; LLM01–LLM10 with meaning/test/mitigation/web cross-refs; ranking rationale; practical mapping to web controls) | OWASP GenAI Security Project official repo (`GenAI-LLM-Top10`, `2026/README.md`) and v1.0 release record |
 | `agentic-applications-top-10-2026-guide.md` | Agentic Applications Top 10 2026 (v2026, December 2025; ASI01–ASI10 with what-goes-wrong/first control/practical test; read-together framing with the LLM list; 8-step controls/verification loop; MCP Top 10 noted as beta; AIVSS noted) | OWASP GenAI Security Project release record (December 2025) and official resource page; expert review board context (NIST, European Commission, Alan Turing Institute) |
+
+## 2026-12-25 — Cheat sheet extension: quick-reference at top of every folder README
+
+No new files: cheat sheets now live at the very top of the folder README that covers each topic (per user instruction). Index rows added to library/cheat-sheets.md.
+
+| Folder | Sheet location |
+| --- | --- |
+| ai | ai/README.md §Cheat sheet — engines/UI/low-RAM//v1 caveat |
+| clinical-study | clinical-study/README.md §Cheat sheet — platform flow to case formulation |
+| design-and-documents | design-and-documents/README.md §Cheat sheet — design/PDF/office/toolkit |
+| hardware | hardware/README.md §Cheat sheet — CPU/SATA/echo |
+| projects | projects/README.md §Cheat sheet — project notes + reusable-rule rule |
+| verification-and-recovery | verification-and-recovery/README.md §Cheat sheet — evidence/recovery |
+| vibe-coding | vibe-coding/README.md §Cheat sheet — basics → review → self-assessment |
+| agent-workflows | agent-workflows/README.md §Cheat sheet — instructions/handoffs/prompts |
+| tools | tools/README.md §Cheat sheet — scripts/templates/converters |
+
+The Cheat Sheet Series index now covers every folder in the library (20 folders). Folders that already carried sheet rows unchanged: git, ide, systems, networking, backend, operations, android, software-design, frontend, learning, library.

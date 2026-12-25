@@ -1,5 +1,16 @@
 # Agent workflows
 
+## Cheat sheet
+
+| Need | Guide |
+| --- | --- |
+| Repository instructions + handoffs | [instructions-and-handoffs](instructions-and-handoffs.md) |
+| Working preferences for AI assistants | [working-preferences](working-preferences.md) |
+| Source packet for review | [source-review-packets](source-review-packets.md) |
+| GitHub workflow review | [github-workflow-review](github-workflow-review.md) |
+| Prompt library (24 files) | [prompts](prompts/README.md) |
+| Kobo XLSForm skills (25 files) | [kobo-xlsform](kobo-xlsform/README.md) |
+
 - [Write repository instructions and handoffs](instructions-and-handoffs.md)
 - [Prepare a source packet for review](source-review-packets.md)
 - [Review GitHub workflows](github-workflow-review.md)
