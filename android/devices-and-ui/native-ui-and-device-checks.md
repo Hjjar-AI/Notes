@@ -135,5 +135,6 @@ A full checklist and a component/token proposal set for consolidating an interfa
 - Make a whole row the switch target. Use chips for three or fewer choices.
 - HTML mockups can guide layout and hierarchy without becoming a WebView or a new dependency.
 - Record review decisions as applied or deferred, with the reason, so the next review does not reopen them.
+- Handle pasted values defensively: normalize Arabic/Persian digits, keep stored timestamps ISO/UTC, and reject ambiguous pasted dates or coordinates with a field-level message instead of a silent wrong value.
 
 *From project documents supplied on 23 December 2026; not re-tested here.*

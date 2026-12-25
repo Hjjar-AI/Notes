@@ -2,7 +2,7 @@
 
 Project-independent guidance for reviewing an Android app's hard paths: backups and recovery, version/schema compatibility, access revocation, single points of failure, build/APK hygiene, offline and error UX, localization, intents and sensitive-screen security. Distilled from a source-reading review of one Android Telegram-edition catalog app. Use it as a checklist before a real dataset exists and as a drill afterwards. The source review was source-based (no builds or tests), so confirm device behavior before acting.
 
-See also the [encrypted backup format and recovery design](../../verification-and-recovery/encrypted-backups-format-and-recovery-design.md), [durable writes and offline recovery](../../verification-and-recovery/durable-writes-and-offline-recovery.md), and [isolated demos and cross-client parity](../../verification-and-recovery/isolated-demos-and-client-parity.md). The [native UI and device checks](native-ui-and-device-checks.md) cover screen ownership and adaptive review.
+See also the [encrypted backup format and recovery design](../../verification-and-recovery/encrypted-backups-format-and-recovery-design.md), [durable writes and offline recovery](../../verification-and-recovery/durable-writes-and-offline-recovery.md), [isolated demos and cross-client parity](../../verification-and-recovery/isolated-demos-and-client-parity.md), and the related [encrypted-backend guide](../../networking/telegram/telegram-encrypted-backend.md) (setup diagnostics, error taxonomy, rotation/migration, acceptance). The [native UI and device checks](native-ui-and-device-checks.md) cover screen ownership and adaptive review.
 
 <!-- Original source metadata
 title: Native app resilience, recovery and edge-case review
@@ -83,7 +83,7 @@ source: distilled from a source-reading review of an Android Telegram-edition ap
 
 - **Open pins with a `geo:` URI first.** On de-Googled phones, Organic Maps and OsmAnd handle `geo:lat,lon?q=lat,lon(title)`. Fall back to the OSM/web link.
 - **Share and add-to-calendar need no Internet.** `ACTION_SEND` text (title, time, place, pin link) and a `CalendarContract` `ACTION_INSERT` intent (no permission) work offline; the demo is unaffected.
-- **Don't fail external intents silently.** A `startActivity` wrapped in `runCatching` with no feedback leaves the user confused. Show a "no app handles this" message (e.g. `R.string.no_handler`).
+- **Don't fail external intents silently — including phone-call intents.** A phone-call intent (`ACTION_DIAL`, no permission) deserves the same failure feedback as share and calendar. A `startActivity` wrapped in `runCatching` with no feedback leaves the user confused. Show a "no app handles this" message (e.g. `R.string.no_handler`).
 - **Unique, conflict-free filenames.** Exporting all invites under one filename invites collisions; use `<app>-invite-<name or reader>.json`.
 
 ## Sensitive-screen security

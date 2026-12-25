@@ -28,3 +28,5 @@ IP routing, home routers, network services and access control references.
 ## Extracted project guides
 
 - [Telegram Bots - IDs, Topics, and Permissions](telegram/bot-setup-ids-topics-and-permissions.md)
+- [Use a private Telegram group as a small shared store](telegram/telegram-as-a-shared-store.md)
+- [Telegram as a private encrypted backend](telegram/telegram-encrypted-backend.md)
