@@ -4,6 +4,16 @@ title: Hardware - Index
 
 # Hardware
 
+## Cheat sheet
+
+| Need | Guide |
+| --- | --- |
+| CPU naming + suffixes | [intel-cpu-names-and-suffixes](processors/intel-cpu-names-and-suffixes.md) |
+| Server CPUs | [server-cpus](processors/server-cpus.md) |
+| Legacy (pre-Core i) CPUs | [intel-processors-before-core-i](processors/intel-processors-before-core-i.md) |
+| SATA SSDs — compatibility | [sata-ssds](sata-ssds.md) |
+| Eliminating meeting echo | [eliminating-echo](eliminating-echo.md) |
+
 [Library index](../README.md)
 
 - [SATA SSDs - Compatibility and Storage Planning](sata-ssds.md)

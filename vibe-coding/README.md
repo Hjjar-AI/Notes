@@ -4,6 +4,16 @@ title: Vibe Coding - Index
 
 # Vibe coding
 
+## Cheat sheet
+
+| Need | Guide |
+| --- | --- |
+| What it is / trade-offs | [basics](basics.md) |
+| Design before the first prompt | [pre-project checklist](pre-project-checklist.md) — keep the short plan it produces |
+| Review an AI change | [review checklist](review-checklist.md) — after every AI change |
+| A test/app failure | [test-failure method](test-failure-method.md) — before re-prompting |
+| Honest read on habits | [self-assessment](self-assessment.md) — every few months |
+
 [Library index](../README.md)
 
 Guides for building software by describing what you want to an AI coding assistant, then checking what it produces. They cover what the practice is, how to review AI-generated changes, how to plan a project before the first prompt, how to handle failing tests, and how to judge your own habits.

@@ -4,6 +4,16 @@ title: Projects · مشاريع - Index
 
 # Project references · مشاريع
 
+## Cheat sheet
+
+| Need | Guide |
+| --- | --- |
+| Project notes (Quiz) | [quiz](quiz/README.md) |
+| Project notes (Vue Clinic) | [vue-clinic](vue-clinic/README.md) |
+| Project notes (Munassiq) | [munassiq](munassiq/README.md) |
+| Project notes (Aqaqeer) | [aqaqeer](aqaqeer/README.md) |
+| Reusable rule vs project note | Project notes stay project-specific; reusable rules and procedures live in the topic guides |
+
 [Library index](../README.md)
 
 Product material that belongs to one project: plans, feature ideas, data definitions and prompts. Reusable rules and procedures live in the topic guides, which name a project only as an example.

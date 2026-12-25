@@ -453,7 +453,7 @@ The Top 10 names the risks; the other OWASP documents define how to verify them.
 | Document | Edition / version | Use when you need… |
 | --- | --- | --- |
 | **OWASP Top 10** | **2025** (final) | Awareness: where attacks land as a top-level signal |
-| **ASVS** | **5.0.0** (May 2025; 5.0.1 is the next target) | Testable requirements at L1/L2/L3 — the acceptance-criteria baseline (see §9) |
+| **ASVS** | **5.0.0** (May 2025; 5.0.1 is the next target) | Testable requirements at L1/L2/L3 — the acceptance-criteria baseline (see §9 and the [ASVS 5.0.0 guide](asvs-5.0.0-guide.md)) |
 | **OWASP API Security Top 10** | **2023** (current; no newer edition) | API-specific risks beyond BOLA/BFLA depth; A01 now absorbs key SSRF patterns — see the [API Security Top 10 2023 guide](api-security-top-10-2023-guide.md) |
 | **OWASP LLM Top 10** | **2026** (v1.0, August 2026) | LLM features: prompt injection, sensitive disclosure, excessive agency, vector weaknesses, output handling — see §10 and the [LLM Top 10 2026 guide](llm-top-10-2026-guide.md) |
 | **OWASP Agentic Applications Top 10** | **2026** (Dec 2025) | Agents that plan, act, call tools and delegate — ASI01–ASI10 — see §10 and the [Agentic Applications Top 10 2026 guide](agentic-applications-top-10-2026-guide.md) |
@@ -468,6 +468,8 @@ Two gaps worth knowing:
 - The Cheat Sheet Series index still cross-references the **2021 Top 10**; when you cite a 2025 category, verify the mapping against the ASVS chapters or the category page rather than the sheet index.
 
 ## 9. ASVS 5.0.0 as acceptance criteria
+
+> **Full reference**: [ASVS 5.0.0 guide](asvs-5.0.0-guide.md) — the same material as this section, with the 17 chapters, acceptance-criteria verification method and full Top-10→ASVS map. This section is the quick version.
 
 The Top 10 cannot be directly tested — it says nothing about how much, or at what level. The OWASP Application Security Verification Standard turns the list into verifiable requirements. **ASVS 5.0.0** (May 2025) holds **345 requirements across 17 chapters**, each requirement tagged with a verification level; the **5.0.1 patch** is the next expected release. There are no alternate edition years — cite `v5.0.0-<chapter>.<section>.<requirement>` if you cite individual IDs (e.g. `v5.0.0-1.2.5`).
 

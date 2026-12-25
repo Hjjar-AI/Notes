@@ -76,6 +76,20 @@ Command and syntax lookups, grouped by what you are doing. Each links to the top
 | Copy a configuration file | [Templates](../tools/templates/README.md) |
 | Re-check links and code blocks | [Maintenance tools](../tools/maintenance/README.md), [review schedule](../tools/maintenance/review-schedule.md) |
 
+## Per-topic quick references (at the top of each folder README)
+
+| Need | Sheet |
+| --- | --- |
+| LLM engines, UI choice, memory defaults, /v1 caveat | [AI and Local Models](../ai/README.md#cheat-sheet) |
+| Study + assessment platform flow | [Clinical study and review methods](../clinical-study/README.md#cheat-sheet) |
+| Design and documents | [Design and document production](../design-and-documents/README.md#cheat-sheet) |
+| CPU/SATA/hardware quick facts | [Hardware](../hardware/README.md#cheat-sheet) |
+| Project notes | [Project references](../projects/README.md#cheat-sheet) |
+| Durability, evidence and recovery | [Verification and recovery](../verification-and-recovery/README.md#cheat-sheet) |
+| AI-assisted development, pre-project plan and review | [Vibe coding](../vibe-coding/README.md#cheat-sheet) |
+| Instructions, handoffs, workflow review, prompts | [Agent workflows](../agent-workflows/README.md#cheat-sheet) |
+| Scripts, templates, converters, maintenance | [Tools](../tools/README.md#cheat-sheet) |
+
 ## Saved miscellany
 
 [Tools quick references](../systems/windows/powershell-and-winget-cheat-sheet.md) holds older hardware and Windows network-reset notes.
