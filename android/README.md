@@ -15,6 +15,7 @@ Use the adopting repository's build instructions for its exact paths, versions, 
 
 ## Notes and guides
 
+- [Kotlin Android Development - Learning Roadmap and Project Plan](kotlin-android-learning-roadmap.md)
 - [Android - Device Diagnostics and Network Connections](devices-and-ui/device-diagnostics-and-network-connections.md)
 - [Android - Install on Your Phone](devices-and-ui/install-on-a-device.md)
 - [Java Setup for Android Projects on Linux](build-and-toolchains/java-setup-for-android-projects-on-linux.md)

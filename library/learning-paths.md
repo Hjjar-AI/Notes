@@ -66,6 +66,7 @@ Goal check: given a failure, you can say which layer broke and prove it with one
 
 ## Build and release an Android app
 
+0. [Kotlin Android development roadmap](../android/kotlin-android-learning-roadmap.md) if you are still learning Kotlin and Compose — it stages the language, UI and architecture learning before the build-and-release steps below.
 1. [Java setup for Android projects on Linux](../android/build-and-toolchains/java-setup-for-android-projects-on-linux.md).
 2. [Android toolchains and shared SDKs](../android/build-and-toolchains/android-toolchains-shared-sdks-and-gradle-caches.md).
 3. [ADB and Gradle cheat sheet](../android/build-and-toolchains/adb-and-gradle-cheat-sheet.md).

@@ -54,6 +54,7 @@ Frameworks, databases, deployment, security, and saved Nginx references.
 
 ## Security
 
+- [OWASP Top 10:2025 - Comprehensive Guide](security/owasp-top-10-2025-guide.md)
 - [Self-Signed Certificates](security/self-signed-certificates.md)
 - [Web Security - Django Hosts, CSRF, and SPA Cookies](security/web-security-django-hosts-csrf-and-spa-cookies.md)
 
