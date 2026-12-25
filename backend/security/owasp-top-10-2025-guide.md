@@ -345,7 +345,7 @@ Renamed from "Security Logging and Monitoring Failures" to **"Security Logging a
 - Verify alert rules fire end-to-end into a channel with a human owner and a response procedure.
 - Confirm logs are centralized/tamper-evident and retained per policy.
 
-**Prevention checklist: [ ]**
+**Prevention checklist:**
 
 - [ ] Log security-relevant events with sufficient context; define the event catalog per application.
 - [ ] Centralize logs off the app hosts; restrict and monitor access.

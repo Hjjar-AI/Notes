@@ -240,3 +240,15 @@ At the owner's request, two source-reading reviews were distilled into project-a
 | Android Telegram-edition review (Munassiq-style: critical C1–C6, quick wins Q1–Q14, smaller S1–S13, longer-term L1–L5, extended designs E1–E12, roadmap, verification drill) | [Native app resilience, recovery and edge-case review](../android/devices-and-ui/native-app-resilience-review.md) |
 
 The exact project file paths, package names, literal string keys and file names were kept out; the guides carry the generalizable lessons, the proposed component/token sets, phased plans, verification drills and open questions instead. No builds, tests or emulator runs were performed, and nothing was changed in the adopting projects.
+
+## 2026-12-25 — Open branch arena/2dd37fff-notes merged into the session branch
+
+At the owner's request, the open branch `arena/2dd37fff-notes` (PR #7, one commit adding three guides) was compared against the session branch and merged in. The branch also contained the three guides the owner had supplied as source conversations. All three guides were read in full on merge; one artifact (`Prevention checklist: [ ]` in the OWASP guide) was found and fixed.
+
+| Source material | Current home |
+| --- | --- |
+| Lightweight Linux local AI runners (engines: Ollama/llama.cpp/KoboldCpp; CPU builds; minimal UIs; low-RAM tuning; recipes) | [Lightweight Local AI Runners on Linux](../ai/local-models/lightweight-local-ai-runners-on-linux.md) |
+| Kotlin Android development learning roadmap (stages 0–7, milestone plan, release pointers) | [Kotlin Android Development: Learning Roadmap and Project Plan](../android/kotlin-android-learning-roadmap.md) |
+| OWASP Top 10:2025 comprehensive guide (program guidance, all ten categories, 30-60-90 plan, control mapping) | [OWASP Top 10:2025](../backend/security/owasp-top-10-2025-guide.md) |
+
+Verification: all three new files' relative links were checked on merge; the library-wide link check runs clean. The guides are project-neutral (exact model files, ports, package names and commands remain with the adopting project). No builds, tests or downloads were run. Note the clone is shallow (only the `92d8f87` merge commit is available), so per-file history beyond that merge and the `dcb1c84` PR commit was not available.
