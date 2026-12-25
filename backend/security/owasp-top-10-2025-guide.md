@@ -454,9 +454,9 @@ The Top 10 names the risks; the other OWASP documents define how to verify them.
 | --- | --- | --- |
 | **OWASP Top 10** | **2025** (final) | Awareness: where attacks land as a top-level signal |
 | **ASVS** | **5.0.0** (May 2025; 5.0.1 is the next target) | Testable requirements at L1/L2/L3 — the acceptance-criteria baseline (see §9) |
-| **OWASP API Security Top 10** | **2023** (current; no newer edition) | API-specific risks beyond BOLA/BFLA depth; A01 now absorbs key SSRF patterns |
-| **OWASP LLM Top 10** | **2026** (v1.0, August 2026) | LLM features: prompt injection, sensitive disclosure, excessive agency, vector weaknesses, output handling (see §10) |
-| **OWASP Agentic Applications Top 10** | **2026** (Dec 2025) | Agents that plan, act, call tools and delegate — ASI01–ASI10 (see §10) |
+| **OWASP API Security Top 10** | **2023** (current; no newer edition) | API-specific risks beyond BOLA/BFLA depth; A01 now absorbs key SSRF patterns — see the [API Security Top 10 2023 guide](api-security-top-10-2023-guide.md) |
+| **OWASP LLM Top 10** | **2026** (v1.0, August 2026) | LLM features: prompt injection, sensitive disclosure, excessive agency, vector weaknesses, output handling — see §10 and the [LLM Top 10 2026 guide](llm-top-10-2026-guide.md) |
+| **OWASP Agentic Applications Top 10** | **2026** (Dec 2025) | Agents that plan, act, call tools and delegate — ASI01–ASI10 — see §10 and the [Agentic Applications Top 10 2026 guide](agentic-applications-top-10-2026-guide.md) |
 | **Cheat Sheet Series** (~121 sheets) | current | Concise, sheet-level guidance per topic; **index maps to ASVS 5.0.x and the 2021 Top 10** — treat the Top 10 cross-map as advisory when the web edition changed |
 | **SAMM** (Software Assurance Maturity Model) | current | A maturity model to improve the program over quarters/years |
 | **CWE Top 20 / CWE catalog** | current | The precise weakness IDs behind each category for tracker tickets |
@@ -541,7 +541,7 @@ The web Top 10 2025 does not cover a model as an actor. Two sibling OWASP lists 
 
 **Do not cite an older edition by accident.** The web Top 10 2025 and the LLM Top 10 2026 use different naming (A01 vs LLM01) and different scope — never conflate the two or copy an LLM citation into a web checklist.
 
-**In-library companions**: the [lightweight local AI runners guide](../../ai/local-models/lightweight-local-ai-runners-on-linux.md) covers the local-serving side (Llama Chat, Ollama, KoboldCpp) relevant to LLM09/LLM10 when a model runs on your own hardware.
+**In-library companions**: the [lightweight local AI runners guide](../../ai/local-models/lightweight-local-ai-runners-on-linux.md) covers the local-serving side (Llama Chat, Ollama, KoboldCpp) relevant to LLM09/LLM10 when a model runs on your own hardware; the [LLM Top 10 2026 guide](llm-top-10-2026-guide.md) and [Agentic Applications Top 10 2026 guide](agentic-applications-top-10-2026-guide.md) carry the full per-risk tables.
 
 ## 11. Putting it into CI: a minimal gate example
 
@@ -598,4 +598,4 @@ Two rules:
 - OWASP Agentic Applications Top 10 2026 — `genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/`
 - OWASP API Security Top 10 2023 — `api-security.owasp.org` (current API edition)
 - OWASP Cheat Sheet Series — `owasp.org/projects/cheat-sheet-series` (~121 sheets; index cross-maps ASVS 5.0.x and the 2021 Top 10 — verify against ASVS for the current web edition)
-- In-library companions: [web security (hosts/CSRF/SPA)](web-security-django-hosts-csrf-and-spa-cookies.md), [server hardening checklist](../../operations/server-administration/server-hardening-checklist.md), [secrets management](../../operations/server-administration/secrets-management.md), [logging and monitoring](../../operations/server-administration/logging-and-monitoring-basics.md), [backup strategy](../../operations/server-administration/backup-strategy-and-restore.md)
+- In-library companions: [API Security Top 10 2023](api-security-top-10-2023-guide.md), [LLM Top 10 2026](llm-top-10-2026-guide.md), [Agentic Applications Top 10 2026](agentic-applications-top-10-2026-guide.md), [web security (hosts/CSRF/SPA)](web-security-django-hosts-csrf-and-spa-cookies.md), [server hardening checklist](../../operations/server-administration/server-hardening-checklist.md), [secrets management](../../operations/server-administration/secrets-management.md), [logging and monitoring](../../operations/server-administration/logging-and-monitoring-basics.md), [backup strategy](../../operations/server-administration/backup-strategy-and-restore.md)

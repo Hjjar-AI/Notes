@@ -300,3 +300,13 @@ Guides extended beyond the original 10 sections/flows, per an explicit "extend a
 | --- | --- | --- |
 | OWASP Top 10 guide | 10 → 12 sections | §8 relationship table rewritten with current versions (ASVS 5.0.0, API Top 10 2023, LLM Top 10 2026, Agentic 2026, Cheat Sheet Series + 2021-map gap, 2026 web RC1 blog-claim refutation); **new §9** ASVS 5.0.0 acceptance-criteria baseline (345 reqs, 17 chapters, L1/L2/L3 = 70/183/92, Top-10→ASVS chapter map); **new §10** LLM and agentic applications (LLM Top 10 2026 v1.0 table + Agentic 2026 ASI01–ASI10 + "read them together" guidance); CI gate renumbered to §11; References to §12 with ASVS/LLM/Agentic/API/Cheat-Sheet-Series citations |
 | Kotlin Android roadmap | Stage 2 gains "Compose is one moving target" paragraph | Kotlin 2.2+/compileSdk 37.1 floor, flexbox/grid stable, deprecation of value-based fields, Material 2 and ConstraintLayout/MotionLayout for Compose; "release notes, not codelabs" guidance |
+
+## 2026-12-25 — Sibling OWASP guides extracted into separate files
+
+Three new guides in `backend/security/`, linked from the web OWASP guide and root/folder READMEs (backend count 32 → 35). Each is a reference companion with frontmatter, TOC, per-risk tables, practical test guidance and in-library companion links.
+
+| New guide | Content | Verified against |
+| --- | --- | --- |
+| `api-security-top-10-2023-guide.md` | API Security Top 10 2023 (current edition; 2019→2023 mapping table; API1–API10 with what-goes-wrong/test/mitigation/web+ASVS cross-refs; 2019→2023 deltas; 8-step testing approach; web+ASVS mapping) | OWASP API Security Project page and 2023 edition TOC (api-security.owasp.org); unchanged — 2023 remains the latest |
+| `llm-top-10-2026-guide.md` | LLM Top 10 2026 v1.0 (August 2026; 7,714 incidents → 6,639 classified; 3/4 community + 1/4 incidents weighting; LLM01–LLM10 with meaning/test/mitigation/web cross-refs; ranking rationale; practical mapping to web controls) | OWASP GenAI Security Project official repo (`GenAI-LLM-Top10`, `2026/README.md`) and v1.0 release record |
+| `agentic-applications-top-10-2026-guide.md` | Agentic Applications Top 10 2026 (v2026, December 2025; ASI01–ASI10 with what-goes-wrong/first control/practical test; read-together framing with the LLM list; 8-step controls/verification loop; MCP Top 10 noted as beta; AIVSS noted) | OWASP GenAI Security Project release record (December 2025) and official resource page; expert review board context (NIST, European Commission, Alan Turing Institute) |
