@@ -31,7 +31,8 @@ This guide is project-neutral. Use it to prioritize controls and tests; keep eac
 - [6. Adoption plan (30-60-90)](#6-adoption-plan-30-60-90)
 - [7. Category-to-control mapping table](#7-category-to-control-mapping-table)
 - [8. Relationship to other OWASP documents](#8-relationship-to-other-owasp-documents)
-- [9. References](#9-references)
+- [9. Putting it into CI: a minimal gate example](#9-putting-it-into-ci-a-minimal-gate-example)
+- [10. References](#10-references)
 
 ---
 
@@ -452,10 +453,53 @@ A pragmatic sequence for a small team (adjust for context; record decisions with
 | **CWE Top 20 / CWE catalog** | The precise weakness IDs behind each category for tracker tickets |
 | **OWASP API Security Top 10** | API-specific risks beyond BOLA/BFLA depth (2023 edition; note A01 now absorbs key SSRF patterns) |
 | **OWASP LLM Top 10 / Agentic AI guidance** | Risks specific to LLM features (prompt injection, sensitive data disclosure, excessive agency) — orthogonal to this list |
-| **Mobile Top 10 (MASTG)** | Android/iOS-specific controls; pair with the [Android guides](../../android/README.md) in this library |
+| **Mobile Top 10 (MASTG)** | Android/iOS-specific controls; pair with the [Android guides](../../android/README.md) in this library — and the [native app resilience review](../../android/devices-and-ui/native-app-resilience-review.md) for Android-specific backup/schema/revocation failure modes |
 | **Dependency-Check / SBOM tooling** (SPDX, CycloneDX) | Operationalizing A03 |
 
-## 9. References
+## 9. Putting it into CI: a minimal gate example
+
+The controls in §7 become real when a merge cannot land without them. A minimal, readable gate for a small team:
+
+- **Two-account authz smoke test** (A01) — two API identities; one account reading another's object must be denied. Runs on every PR that touches handlers.
+- **Configuration baseline diff** (A02) — drift report and header/TLS scan against the hardened baseline on each deploy.
+- **SBOM and dependency audit** (A03/A08) — generate the SBOM every release; diff against the previous one; fail on a new transitive dependency without review.
+- **Fault-injection smoke tests** (A10) — kill, delay, malform or exhaust the top dependencies in a test run; the system must deny and degrade predictably.
+- **Detection smoke test** (A09) — simulate an auth-failure burst in a test environment and assert the alert fires into a channel with a human owner.
+
+Sketch (adapt action names and shell steps to the adopting project):
+
+```yaml
+name: Security gate
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        # Pin to a full commit SHA in a real workflow, per the library's
+        # action-pinning rule; a bare action reference here is only a placeholder.
+        uses: actions/checkout
+        with:
+          persist-credentials: false
+      - name: Install toolchain
+        run: echo "replace this step with the project's toolchain setup"
+      - name: Two-account authz smoke test (A01)
+        run: echo "run the two-account harness; fail on any cross-account read"
+      - name: SBOM and dependency audit (A03)
+        run: echo "generate the SBOM; diff against last main; review new transitive dependencies"
+      - name: Fault-injection smoke tests (A10)
+        run: echo "kill/delay/malform the top dependencies; fail closed"
+```
+
+Two rules:
+
+- **Gate on what matters, not on everything.** A 30-minute gate that blocks every PR trains people to bypass it. Keep gates fast and loud.
+- **Fail closed.** No "soft warning" mode that passes on error. A gate that passes when its check fails is worse than no gate, because it reports green.
+- **Keep the evidence.** The §7 table of "evidence to keep with the project" is the record a gate proves. Attach the SBOM diff and the authz scan output to the release, not just the exit code.
+
+## 10. References
 
 - OWASP Top 10:2025 project — `owasptopten.org` (2025 list, introduction and category pages)
 - Main project page and historical editions — `owasp.org/www-project-top-ten`

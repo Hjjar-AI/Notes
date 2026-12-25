@@ -20,6 +20,7 @@ Related: [Offline LLMs on Legacy PCs](offline-llms-on-legacy-pcs.md) (hardware a
 - [7. Decision matrix and recipes](#7-decision-matrix-and-recipes)
 - [8. Turning this into a small self-hosted project](#8-turning-this-into-a-small-self-hosted-project)
 - [9. Verification checklist](#9-verification-checklist)
+- [10. Troubleshooting: common failures](#10-troubleshooting-common-failures)
 
 ---
 
@@ -219,7 +220,7 @@ If the goal is more than a one-off chat, treat it as a service:
 - **Unit file:** wrap the engine in a systemd unit (pattern: [systemd services and timers](../../systems/linux/systemd-services-and-timers.md)) with `Restart=on-failure`, a dedicated unprivileged user, and `MemoryMax=` so an oversized model request cannot take down the box.
 - **Health check:** a timer or script that curls the engine's health endpoint and logs tokens/second for regressions.
 - **Model inventory:** a directory convention (`~/models/<family>/<quant>.gguf`) plus a one-line manifest of size, quant and intended language — mirrors the sideloading layout in the offline guide.
-- **Security:** localhost binding by default; see [server hardening checklist](../../operations/server-administration/server-hardening-checklist.md) before any LAN exposure; model files and chats may contain sensitive data — keep them out of backups you do not encrypt (see [secrets management](../../operations/server-administration/secrets-management.md)).
+- **Security:** localhost binding by default; see [server hardening checklist](../../operations/server-administration/server-hardening-checklist.md) before any LAN exposure; model files and chats may contain sensitive data — keep them out of backups you do not encrypt (see [secrets management](../../operations/server-administration/secrets-management.md)). If the engine is exposed beyond localhost, the [OWASP Top 10:2025 guide](../../backend/security/owasp-top-10-2025-guide.md) is the general control reference.
 - **Evidence:** keep first-run and post-change measurements (tok/s, peak RSS via `ps`/`/usr/bin/time -v`) with the project so tuning decisions remain auditable.
 
 ## 9. Verification checklist
@@ -232,6 +233,21 @@ If the goal is more than a one-off chat, treat it as a service:
 - [ ] UI is a single thin page or terminal; browser tab count kept to one on small machines
 - [ ] Engine bound to localhost; any LAN access goes through authenticated HTTPS
 - [ ] Exact model file, quant, flags and measured tok/s recorded in the adopting project
+
+## 10. Troubleshooting: common failures
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| `Illegal instruction` (SIGILL) at startup | Binary built for AVX2; CPU lacks it | Use the AVX-only / old-PC build tier or a baseline build; check §3 |
+| Crash or exit during load | GGUF incompatible with the build or a truncated download | Re-download the model; check the model card's compatibility note; verify file size against the registry |
+| Tokens crawl, generation stalls, OS swaps in | Model + KV cache + desktop exceed physical RAM | Lower `-c` (context), quantize the KV cache, close background apps; treat swapping as failure, not a mode |
+| Process OOM-killed under load | Peak RSS exceeds budget (desktop + browser + model too big) | Tighten §5; drop context to 2048; fall back to a Q4_K_M 1B–3B model |
+| Model loads but answers nothing / errors | Wrong family/quant for the engine, or a stale model path in a wrapper | Check the model card for the minimum build; use the exact filename; restart the wrapper |
+| Server starts but browser shows an error | Port already in use, or bound to the wrong interface | Change port (`--port`) / bind to 127.0.0.1; `ss -lntp` to find the squatter |
+| Ollama UI loads but says "model not found" | Model tag mismatch | `ollama list` to see the exact tag; use the same string in the UI |
+| Ollama keeps the model in RAM after use | Keep-alive too long | `OLLAMA_KEEP_ALIVE=5m` or shorter; restart `ollama serve` after the change |
+| Browser eats the RAM the model needs | Chromium with many tabs on a small machine | One dedicated tab, a lightweight browser, or a terminal UI (Ollama-TUI) |
+| First request after idle is slow, then fast | Keep-alive dropped the model; reload | Expected; raise keep-alive if latency matters more than RAM |
 
 ## References
 

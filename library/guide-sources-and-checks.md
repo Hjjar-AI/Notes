@@ -252,3 +252,13 @@ At the owner's request, the open branch `arena/2dd37fff-notes` (PR #7, one commi
 | OWASP Top 10:2025 comprehensive guide (program guidance, all ten categories, 30-60-90 plan, control mapping) | [OWASP Top 10:2025](../backend/security/owasp-top-10-2025-guide.md) |
 
 Verification: all three new files' relative links were checked on merge; the library-wide link check runs clean. The guides are project-neutral (exact model files, ports, package names and commands remain with the adopting project). No builds, tests or downloads were run. Note the clone is shallow (only the `92d8f87` merge commit is available), so per-file history beyond that merge and the `dcb1c84` PR commit was not available.
+
+## 2026-12-25 — Extensions to the three new guides
+
+At the owner's request, three small, expertise-grounded sections were added to the merged guides (no new files). All claims are qualitative guidance, not re-tested.
+
+| Guide | Extension |
+| --- | --- |
+| [Lightweight Local AI Runners on Linux](../ai/local-models/lightweight-local-ai-runners-on-linux.md) | New section 10: troubleshooting table (SIGILL/illegal instruction, SIGILL/load failures, swap thrash, OOM, UI/engine failures, keep-alive) + cross-link to the OWASP guide for LAN exposure |
+| [Kotlin Android Learning Roadmap](../android/kotlin-android-learning-roadmap.md) | New section 11: common pitfalls in the first milestones (premature DI, state in `remember`, I/O on the main thread, missing states, 40-parameter composables, hardcoded strings, missing previews, business state in the bundle, no migrations, DataStore, library sprawl, happy-path-only tests, skipped static checks, unverified adaptive layouts/RTL) + cross-links to the UI/resilience reviews |
+| [OWASP Top 10:2025](../backend/security/owasp-top-10-2025-guide.md) | New section 9: a concrete CI-gate sketch (two-account authz smoke test, config baseline diff, SBOM/dependency audit, fault-injection, detection smoke test) with three rules (gate on what matters, fail closed, keep evidence); section 8 now cross-links the resilience review |

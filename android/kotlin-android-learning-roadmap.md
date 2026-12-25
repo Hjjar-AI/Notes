@@ -7,7 +7,7 @@ created: 2026-12-25
 
 A structured path from zero to a released Android app, using the current official stack (Kotlin-first, Jetpack Compose), followed by a plan for turning the learning into a real project. Project-neutral: keep your app's exact package names, versions and release evidence in the adopting repository.
 
-Related: [Build and release an Android app](../library/learning-paths.md#build-and-release-an-android-app) (the release-focused path), [Java setup on Linux](build-and-toolchains/java-setup-for-android-projects-on-linux.md), [ADB and Gradle cheat sheet](build-and-toolchains/adb-and-gradle-cheat-sheet.md), [Android signing keys](signing-and-release/android-signing-keys-and-github-secrets.md).
+Related: [Build and release an Android app](../library/learning-paths.md#build-and-release-an-android-app) (the release-focused path), [Java setup on Linux](build-and-toolchains/java-setup-for-android-projects-on-linux.md), [ADB and Gradle cheat sheet](build-and-toolchains/adb-and-gradle-cheat-sheet.md), [Android signing keys](signing-and-release/android-signing-keys-and-github-secrets.md). For a finished screen set, the [UI consolidation review](devices-and-ui/android-ui-consolidation-review.md) and [resilience review](devices-and-ui/native-app-resilience-review.md) are the next steps.
 
 ## Contents
 
@@ -21,6 +21,7 @@ Related: [Build and release an Android app](../library/learning-paths.md#build-a
 - [8. Stage 7 - Release](#8-stage-7---release)
 - [9. Official resources](#9-official-resources)
 - [10. Stage goal checks](#10-stage-goal-checks)
+- [11. Common pitfalls in the first milestones](#11-common-pitfalls-in-the-first-milestones)
 
 ---
 
@@ -192,3 +193,22 @@ The release machinery already exists in this library — follow it rather than r
 - **Stage 5**: `gradlew test` covers your ViewModels and one Compose UI test exists.
 - **Stage 6**: milestone M1 is shipped with its proof recorded.
 - **Stage 7**: a tagged commit produces a signed artifact you have installed as an upgrade on a real device.
+
+## 11. Common pitfalls in the first milestones
+
+The mistakes that waste the most days in stages 0–6, and the fix for each:
+
+- **Premature injection.** Adding Hilt before the second screen exists shows "plumbing is ready" while hiding the actual dependency problem. Add Hilt when the second screen exists; before that, manual construction is clearer and cheaper.
+- **State in `remember`.** Anything that must survive rotation or language switch lives in the ViewModel; `remember` is for view-only state. If a screen keeps losing its input on rotation, that is the bug, not the ViewModel.
+- **I/O on the main thread.** Network and disk I/O freeze animations and can trip ANRs. Use `viewModelScope` with `Dispatchers.IO` for I/O; keep the main thread for rendering.
+- **Skipping error/empty/loading states.** Every list has three states; ship them with the screen, not in hardening. A failed load must never look like an empty list.
+- **One big composable with 40 parameters.** A composable that needs "too many parameters" is telling you its sub-composables own different state — split by concern, hoist state, pass callbacks.
+- **Hardcoded strings.** Every user-facing string in `strings.xml` from the first screen, then switch locales as a test. Hardcoded English is invisible until the second locale exists — and RTL flips layout direction silently.
+- **No `@Preview`.** One `@Preview` per screen, with theme and device variants, is the fastest way to catch layout problems before a device is even plugged in.
+- **Storing business state in the saved-state bundle.** The bundle is for navigation metadata; keep business data and anything sensitive in the ViewModel. The ViewModel survives recreation without serializing it.
+- **No migration strategy.** When adding a column or a table (M2), add a Room migration before shipping data. `fallbackToDestructiveMigration` in production loses user data silently.
+- **DataStore without reading it first.** DataStore's async suspend APIs are different in feel; read the official migration guide before porting from SharedPreferences.
+- **Too many libraries before M1.** Every dependency adds Gradle surface, build time and maintenance. Add a library when a milestone needs it, not when a tutorial suggests it.
+- **Testing the happy path only.** A ViewModel test for "loading → error → retry" is worth more than ten assertions for the happy path. Include the empty and slow states in every flow test.
+- **Skipping static checks before commit.** Lint/`detekt` in CI catches the issues that survive code review; a failed lint is cheaper to fix than a crash from an unguarded path.
+- **Claiming the UI is done without RTL and large-font checks.** Adaptive layouts, RTL and real-device evidence are part of "working" — the [native UI and device checks](devices-and-ui/native-ui-and-device-checks.md) cover the gate.
