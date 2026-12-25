@@ -291,3 +291,12 @@ Checked across the guides in this library so nothing carries a stale edition or 
 | Linux local AI tools | llama.cpp: **Llama Chat** UI (default port 9931, no login); Ollama: `/v1` ignores `num_ctx`; KoboldCpp: `--noavx2`/`--failsafe` verified | Already applied in d35be73 | No further change |
 
 No guide file is re-anchored to a specific edition year; editions in titles remain historical identifiers.
+
+## 2026-12-25 — Extension pass: OWASP sibling standards + Android 1.x deprecation notes
+
+Guides extended beyond the original 10 sections/flows, per an explicit "extend a lot" ask:
+
+| Guide | Extension | Detail |
+| --- | --- | --- |
+| OWASP Top 10 guide | 10 → 12 sections | §8 relationship table rewritten with current versions (ASVS 5.0.0, API Top 10 2023, LLM Top 10 2026, Agentic 2026, Cheat Sheet Series + 2021-map gap, 2026 web RC1 blog-claim refutation); **new §9** ASVS 5.0.0 acceptance-criteria baseline (345 reqs, 17 chapters, L1/L2/L3 = 70/183/92, Top-10→ASVS chapter map); **new §10** LLM and agentic applications (LLM Top 10 2026 v1.0 table + Agentic 2026 ASI01–ASI10 + "read them together" guidance); CI gate renumbered to §11; References to §12 with ASVS/LLM/Agentic/API/Cheat-Sheet-Series citations |
+| Kotlin Android roadmap | Stage 2 gains "Compose is one moving target" paragraph | Kotlin 2.2+/compileSdk 37.1 floor, flexbox/grid stable, deprecation of value-based fields, Material 2 and ConstraintLayout/MotionLayout for Compose; "release notes, not codelabs" guidance |

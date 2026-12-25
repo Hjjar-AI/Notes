@@ -31,8 +31,10 @@ This guide is project-neutral. Use it to prioritize controls and tests; keep eac
 - [6. Adoption plan (30-60-90)](#6-adoption-plan-30-60-90)
 - [7. Category-to-control mapping table](#7-category-to-control-mapping-table)
 - [8. Relationship to other OWASP documents](#8-relationship-to-other-owasp-documents)
-- [9. Putting it into CI: a minimal gate example](#9-putting-it-into-ci-a-minimal-gate-example)
-- [10. References](#10-references)
+- [9. ASVS 5.0.0 as acceptance criteria](#9-asvs-500-as-acceptance-criteria)
+- [10. LLM and agentic applications](#10-llm-and-agentic-applications)
+- [11. Putting it into CI: a minimal gate example](#11-putting-it-into-ci-a-minimal-gate-example)
+- [12. References](#12-references)
 
 ---
 
@@ -446,17 +448,102 @@ A pragmatic sequence for a small team (adjust for context; record decisions with
 
 ## 8. Relationship to other OWASP documents
 
-| Document | Use when you need… |
-| --- | --- |
-| **ASVS** (Application Security Verification Standard) | Testable requirements per level (L1/L2/L3) to write acceptance criteria against |
-| **SAMM** (Software Assurance Maturity Model) | A maturity model to improve the program over quarters/years |
-| **CWE Top 20 / CWE catalog** | The precise weakness IDs behind each category for tracker tickets |
-| **OWASP API Security Top 10** | API-specific risks beyond BOLA/BFLA depth (2023 edition; note A01 now absorbs key SSRF patterns) |
-| **OWASP LLM Top 10 / Agentic AI guidance** | Risks specific to LLM features (prompt injection, sensitive data disclosure, excessive agency) — orthogonal to this list |
-| **Mobile Top 10 (MASTG)** | Android/iOS-specific controls; pair with the [Android guides](../../android/README.md) in this library — and the [native app resilience review](../../android/devices-and-ui/native-app-resilience-review.md) for Android-specific backup/schema/revocation failure modes |
-| **Dependency-Check / SBOM tooling** (SPDX, CycloneDX) | Operationalizing A03 |
+The Top 10 names the risks; the other OWASP documents define how to verify them. A confusing part of the landscape is that the editions are out of sync — this table pins each to its current version:
 
-## 9. Putting it into CI: a minimal gate example
+| Document | Edition / version | Use when you need… |
+| --- | --- | --- |
+| **OWASP Top 10** | **2025** (final) | Awareness: where attacks land as a top-level signal |
+| **ASVS** | **5.0.0** (May 2025; 5.0.1 is the next target) | Testable requirements at L1/L2/L3 — the acceptance-criteria baseline (see §9) |
+| **OWASP API Security Top 10** | **2023** (current; no newer edition) | API-specific risks beyond BOLA/BFLA depth; A01 now absorbs key SSRF patterns |
+| **OWASP LLM Top 10** | **2026** (v1.0, August 2026) | LLM features: prompt injection, sensitive disclosure, excessive agency, vector weaknesses, output handling (see §10) |
+| **OWASP Agentic Applications Top 10** | **2026** (Dec 2025) | Agents that plan, act, call tools and delegate — ASI01–ASI10 (see §10) |
+| **Cheat Sheet Series** (~121 sheets) | current | Concise, sheet-level guidance per topic; **index maps to ASVS 5.0.x and the 2021 Top 10** — treat the Top 10 cross-map as advisory when the web edition changed |
+| **SAMM** (Software Assurance Maturity Model) | current | A maturity model to improve the program over quarters/years |
+| **CWE Top 20 / CWE catalog** | current | The precise weakness IDs behind each category for tracker tickets |
+| **Mobile Top 10 (MASTG)** | current | Android/iOS-specific controls; pair with the [Android guides](../../android/README.md) in this library — and the [native app resilience review](../../android/devices-and-ui/native-app-resilience-review.md) for Android-specific backup/schema/revocation failure modes |
+| **Dependency-Check / SBOM tooling** (SPDX, CycloneDX) | current | Operationalizing A03 (full SBOM + SCA + drift diff) |
+
+Two gaps worth knowing:
+- OWASP's Top 10 repository confirms the 2025 edition as final (`2025/` folder; no 2026 edition); blog posts claiming a "2026 RC1" for the web Top 10 are **not** corroborated by official sources and should not be cited.
+- The Cheat Sheet Series index still cross-references the **2021 Top 10**; when you cite a 2025 category, verify the mapping against the ASVS chapters or the category page rather than the sheet index.
+
+## 9. ASVS 5.0.0 as acceptance criteria
+
+The Top 10 cannot be directly tested — it says nothing about how much, or at what level. The OWASP Application Security Verification Standard turns the list into verifiable requirements. **ASVS 5.0.0** (May 2025) holds **345 requirements across 17 chapters**, each requirement tagged with a verification level; the **5.0.1 patch** is the next expected release. There are no alternate edition years — cite `v5.0.0-<chapter>.<section>.<requirement>` if you cite individual IDs (e.g. `v5.0.0-1.2.5`).
+
+| Level | Requirements | What it means |
+| --- | --- | --- |
+| **Level 1** | 70 (~20%) | First-layer controls that need no other weakness to succeed — the standard floor |
+| **Level 2** | 183 more (253 of 345, ~70%) | **The default target** — most applications should aim for this |
+| **Level 3** | 92 more (100%, high assurance) | Defense in depth for systems whose loss would be severe |
+
+Current chapter set (v5.0.0):
+
+| Chapter | Covers |
+| --- | --- |
+| **V1** | Encoding and Sanitization — injection prevention, output encoding, safe deserialization |
+| **V2** | Validation and Business Logic — input validation, business rules, anti-automation |
+| **V3** | Web Frontend Security — cookies, security headers, origin separation (CSRF/CORS) |
+| **V4** | API and Web Service — generic web-service security, HTTP message structure, GraphQL, WebSocket |
+| **V5** | File Handling — upload/storage/download, size and type limits, safe filenames |
+| **V6** | Authentication — passwords, brute force, recovery, MFA, identity providers (47 reqs) |
+| **V7** | Session Management — unique, non-guessable, expiring, invalidated sessions |
+| **V8** | Authorization — general + operation-level + object-level access control |
+| **V9** | Self-contained Tokens — token source, integrity, content |
+| **V10** | OAuth and OIDC — clients, servers, consent |
+| **V11** | Cryptography — inventory, approved algorithms, hashing, random values |
+| **V12** | Secure Communication — TLS, current protocol versions, trusted certificates |
+| **V13** | Configuration — secure defaults, secrets management, info-leakage controls |
+| **V14** | Data Protection — identification, classification, protection incl. client devices |
+| **V15** | Secure Coding and Architecture — dependency/component risk, defensive coding, safe concurrency |
+| **V16** | Security Logging and Error Handling — events, protection, errors (note: L1 = 0) |
+| **V17** | WebRTC — TURN servers, media, signaling |
+
+**Mapping the Top 10 to ASVS chapters** (for acceptance-criteria checklists):
+
+| Top 10 category | Primary ASVS chapters |
+| --- | --- |
+| A01 Broken Access Control | V8, V10, V7 (session integrity) |
+| A02 Security Misconfiguration | V13, V3, V12 |
+| A03 Supply Chain Failures | V15, V13 (+ SBOM/SCA tooling — see §11) |
+| A04 Cryptographic Failures | V11, V12, V14 |
+| A05 Injection | V1, V2 |
+| A06 Insecure Design | V2, V15 |
+| A07 Authentication Failures | V6, V7, V10, V9 |
+| A08 Software or Data Integrity | V13, V15, V12 |
+| A09 Logging and Alerting Failures | V16 (with V13 for log-integrity) |
+| A10 Exceptional Conditions | V16, V2 |
+
+**Adoption path**: write acceptance criteria at Level 2 for each category in §7; verify that the code actually satisfies them (design and code review, not just tests); treat Level 3 as a per-project decision, not a blanket upgrade. Keep the requirement set current — an ASVS 5.0.0 requirement will not survive a major ASVS revision.
+
+## 10. LLM and agentic applications
+
+The web Top 10 2025 does not cover a model as an actor. Two sibling OWASP lists exist, both version-aligned:
+
+**OWASP Top 10 for LLM Applications 2026 (v1.0, August 2026)** — from OWASP GenAI Security Project (CC BY-SA 4.0). Ranked from 7,714 real incidents across vulnerability and AI-harm databases (6,639 with enough detail to sort), weighted a quarter incident data to three quarters community vote:
+
+| ID | Risk | One-line meaning |
+| --- | --- | --- |
+| LLM01 | Prompt Injection | Instructions smuggled into ordinary content (documents, tool outputs) steer the model past its safeguards |
+| LLM02 | Sensitive Information Disclosure | The model leaks data it was not meant to reveal — via prompt, training data, or context |
+| LLM03 | Excessive Agency | The model is granted more authority than the task needs — tools, data, autonomy |
+| LLM04 | Supply Chain | Model, prompt, dataset, or tool components arrive compromised or unvetted |
+| LLM05 | Data and Model Poisoning | Training, fine-tuning, or in-context data deliberately corrupted to plant behavior |
+| LLM06 | Unbounded Consumption | Uncontrolled inference — denial of service, runaway cost, service degradation |
+| LLM07 | Misinformation | Model output presented as fact that is false, out of date, or ungrounded |
+| LLM08 | Hidden Context Exposure | Secrets or system prompts embedded in context are surfaced to the model or the user |
+| LLM09 | Vector and Embedding Weaknesses | Retrieval pipelines leak or surface poisoned context — embeddings and indices are attack surfaces |
+| LLM10 | Improper Output Handling | Model output is consumed without validation — XSS, SSRF, RCE downstream |
+
+**OWASP Top 10 for Agentic Applications 2026** (December 2025) — ten risks specific to autonomous, tool-using agents (ASI01–ASI10): Agent Goal Hijack (ASI01), Tool Misuse and Exploitation (ASI02), Identity and Privilege Abuse (ASI03), Agentic Supply Chain Vulnerabilities (ASI04), Unexpected Code Execution / RCE (ASI05), Memory and Context Poisoning (ASI06), Insecure Inter-Agent Communication (ASI07), Cascading Failures (ASI08), Human-Agent Trust Exploitation (ASI09), Rogue Agents (ASI10).
+
+**Read them together.** The LLM list describes risk at the model-as-component stage; the agentic list describes risk once the model becomes an actor — planning, acting, and delegating across agents and tools. A team shipping an LLM feature is typically in scope for LLM01–LLM10; a team shipping a tool-using agent is in scope for **both**. The agentic list entries map back to the web Top 10 in obvious ways (LLM03 Excessive Agency ≈ A01/A03 territory; ASI05 ≈ A08; LLM10 ≈ A05/A10), and it cross-references the web Top 10 and the session/identity-related chapters of ASVS.
+
+**Do not cite an older edition by accident.** The web Top 10 2025 and the LLM Top 10 2026 use different naming (A01 vs LLM01) and different scope — never conflate the two or copy an LLM citation into a web checklist.
+
+**In-library companions**: the [lightweight local AI runners guide](../../ai/local-models/lightweight-local-ai-runners-on-linux.md) covers the local-serving side (Llama Chat, Ollama, KoboldCpp) relevant to LLM09/LLM10 when a model runs on your own hardware.
+
+## 11. Putting it into CI: a minimal gate example
 
 The controls in §7 become real when a merge cannot land without them. A minimal, readable gate for a small team:
 
@@ -499,12 +586,16 @@ Two rules:
 - **Fail closed.** No "soft warning" mode that passes on error. A gate that passes when its check fails is worse than no gate, because it reports green.
 - **Keep the evidence.** The §7 table of "evidence to keep with the project" is the record a gate proves. Attach the SBOM diff and the authz scan output to the release, not just the exit code.
 
-## 10. References
+## 12. References
 
 - OWASP Top 10:2025 project — `owasptopten.org` (2025 list, introduction and category pages)
 - Main project page and historical editions — `owasp.org/www-project-top-ten`
 - Qualys: "What Changed in OWASP Top 10 2025? Full Breakdown & Recommendations"
 - Parasoft: "OWASP Top 10 2025: What Changed & New Vulnerabilities"
 - SecureCodeWarrior on A10 ("Expecting the Unexpected")
-- OWASP ASVS — `owasp.org/www-project-application-security-verification-standard`
+- OWASP ASVS — `owasp.org/www-project-application-security-verification-standard` (v5.0.0, 345 reqs, 17 chapters)
+- OWASP LLM Top 10 2026 — `genai.owasp.org/resource/owasp-top-10-for-llm-applications-2026/` (v1.0, CC BY-SA 4.0, Zenodo DOI 10.5281/zenodo.22109015)
+- OWASP Agentic Applications Top 10 2026 — `genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/`
+- OWASP API Security Top 10 2023 — `api-security.owasp.org` (current API edition)
+- OWASP Cheat Sheet Series — `owasp.org/projects/cheat-sheet-series` (~121 sheets; index cross-maps ASVS 5.0.x and the 2021 Top 10 — verify against ASVS for the current web edition)
 - In-library companions: [web security (hosts/CSRF/SPA)](web-security-django-hosts-csrf-and-spa-cookies.md), [server hardening checklist](../../operations/server-administration/server-hardening-checklist.md), [secrets management](../../operations/server-administration/secrets-management.md), [logging and monitoring](../../operations/server-administration/logging-and-monitoring-basics.md), [backup strategy](../../operations/server-administration/backup-strategy-and-restore.md)

@@ -54,6 +54,8 @@ Resources: the official Kotlin docs (`kotlinlang.org/docs/home.html`), the Kotli
 
 **Choose Jetpack Compose, not XML layouts.** Compose is Google's declarative UI toolkit: UI is Kotlin functions driven by state, with no XML files and no `findViewById`-style wiring. XML Views remain in older codebases — learn to *read* them later, but do not start a new project on them.
 
+**Compose is one moving target — pin the BOM and read the release notes.** Compose ships through the BOM on a rolling cadence. The current stable baseline requires **Kotlin 2.2+ and compileSdk 37.1** and makes the flexbox and grid layouts stable for the first time. As of the latest stable release, the **Value-based field APIs** (the Material 2 text field and value-based `BasicTextField`), **Material 2** as a whole, and **ConstraintLayout/MotionLayout for Compose** are deprecated — learn state-backed fields (`TextFieldState`) and current Material 3 patterns instead of patterns from older tutorials. The official release notes, not blog walkthroughs or codelab videos that lag the library, are the source of truth for what is stable today.
+
 Start with the official first codelab: **"Create your first Android app"** (`developer.android.google.cn/codelabs/basic-android-kotlin-compose-first-app` or the equivalent `developer.android.com` URL) — it walks through creating a project from a template, the Compose Preview, and state-driven UI in a greeting-card app.
 
 Then continue through the course structure:
