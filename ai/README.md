@@ -19,6 +19,7 @@ Local models, context preparation, access notes, and saved configuration guides.
 ## Local Models
 
 - [Offline LLMs on Legacy PCs](local-models/offline-llms-on-legacy-pcs.md)
+- [Lightweight Local AI Runners on Linux](local-models/lightweight-local-ai-runners-on-linux.md)
 - [Qwen2.5-3B on Low-Spec Hardware](local-models/qwen2.5-3b-on-low-spec-hardware.md)
 
 ## Prompting
