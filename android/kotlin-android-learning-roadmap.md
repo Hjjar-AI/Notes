@@ -28,7 +28,7 @@ Related: [Build and release an Android app](../library/learning-paths.md#build-a
 ## 1. Stage 0 - Environment
 
 1. **Install Android Studio** (official IDE, bundles the SDK, emulator and Gradle integration) from `developer.android.com/studio`. Check the system-requirements page first — the emulator is the hungriest part; on modest Linux boxes you will mostly test on a real device over ADB anyway.
-2. **JDK**: Android Studio ships a compatible JetBrains Runtime; command-line builds need a JDK 17+ (AGP requirement for current versions). On Linux, pin it explicitly — see [Java setup for Android projects on Linux](build-and-toolchains/java-setup-for-android-projects-on-linux.md).
+2. **JDK**: Android Studio ships a compatible JetBrains Runtime; command-line builds need a JDK 17+ (AGP requirement for current versions — AGP 9.x as of late 2026 still requires JDK 17, and pairs with Gradle 9.x). On Linux, pin it explicitly — see [Java setup for Android projects on Linux](build-and-toolchains/java-setup-for-android-projects-on-linux.md).
 3. **Understand what the toolchain is doing**: [toolchain and build preflight](build-and-toolchains/android-toolchains-shared-sdks-and-gradle-caches.md) explains how a build picks its JDK, SDK and wrapper — read it once so later build errors are diagnosable.
 4. **First commands**: `adb devices`, `./gradlew tasks`, `./gradlew assembleDebug` — drill them in the [ADB and Gradle cheat sheet](build-and-toolchains/adb-and-gradle-cheat-sheet.md).
 5. Optional but valuable: a working [VS Code](../ide/README.md) or terminal setup for reading code alongside Android Studio.

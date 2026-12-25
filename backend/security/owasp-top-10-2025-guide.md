@@ -68,7 +68,7 @@ Incidence rates reported for 2025 (share of tested applications with at least on
 
 | Category | Incidence | Direction vs 2021 |
 | --- | --- | --- |
-| A03 Software Supply Chain Failures | 5.19% | New (highest on list) |
+| A03 Software Supply Chain Failures | 5.19% avg incidence | New (highest avg incidence rate; fewest CVEs mapped) |
 | A04 Cryptographic Failures | 3.80% | Down from #2 |
 | A01 Broken Access Control | 3.73% | Still #1 |
 | A02 Security Misconfiguration | 3.00% | Up from #5 |
@@ -164,7 +164,7 @@ The rise signals a deeper problem: **continuous deployment without continuous co
 
 A03 is the most consequential addition to the 2025 list. It expands the 2021 category "Vulnerable and Outdated Components" into the entire software ecosystem: **third-party dependencies, build systems, CI/CD pipelines, package registries, update mechanisms, and even developer workstations.**
 
-The data is striking: A03 has the **highest incidence rate on the list (5.19%)**, but very low CVE coverage — attacks are happening in production while scanners lack the signatures to flag them. OWASP lead author Tanya Janca summarized the shift: *"It is no longer a problem of including a library that has a questionable dependency."* There are now active attacks against the IDE, the build process, and the delivery pipeline itself.
+The data is striking: A03 has the **highest average incidence rate on the list (5.19%)**, but only ~11 CVEs map to its CWEs — attacks are happening in production while scanners lack the signatures to flag them. OWASP lead author Tanya Janca summarized the shift: *"It is no longer a problem of including a library that has a questionable dependency."* There are now active attacks against the IDE, the build process, and the delivery pipeline itself.
 
 The category was voted overwhelmingly as a top community concern in the OWASP survey, even though contributed data underrepresents it because testing supply chains at scale remains difficult.
 

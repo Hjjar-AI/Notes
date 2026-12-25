@@ -262,3 +262,15 @@ At the owner's request, three small, expertise-grounded sections were added to t
 | [Lightweight Local AI Runners on Linux](../ai/local-models/lightweight-local-ai-runners-on-linux.md) | New section 10: troubleshooting table (SIGILL/illegal instruction, SIGILL/load failures, swap thrash, OOM, UI/engine failures, keep-alive) + cross-link to the OWASP guide for LAN exposure |
 | [Kotlin Android Learning Roadmap](../android/kotlin-android-learning-roadmap.md) | New section 11: common pitfalls in the first milestones (premature DI, state in `remember`, I/O on the main thread, missing states, 40-parameter composables, hardcoded strings, missing previews, business state in the bundle, no migrations, DataStore, library sprawl, happy-path-only tests, skipped static checks, unverified adaptive layouts/RTL) + cross-links to the UI/resilience reviews |
 | [OWASP Top 10:2025](../backend/security/owasp-top-10-2025-guide.md) | New section 9: a concrete CI-gate sketch (two-account authz smoke test, config baseline diff, SBOM/dependency audit, fault-injection, detection smoke test) with three rules (gate on what matters, fail closed, keep evidence); section 8 now cross-links the resilience review |
+
+## 2026-12-25 — Outdated-information verification (web-checked against Nov–Dec 2026 sources)
+
+| Guide | Stale item found | Status / fix applied |
+| --- | --- | --- |
+| AI runners | Llama Chat naming; llama-server default port is now **9931** (older 8080); `--no-ui` flag name; built-in UI has no login → localhost only | Updated (§1, §6 recipe) |
+| AI runners | Ollama **`/v1` endpoint ignores `num_ctx`** (issue #16814 open, fix PR #16825 unmerged as of late 2026); default window is VRAM-derived (4K <24 GiB / 32K 24–48 GiB / 256K ≥48 GiB) | Added troubleshooting row + `OLLAMA_CONTEXT_LENGTH`/Modelfile guidance (§10) |
+| AI runners | KoboldCpp AVX/AVX2 tier wording; `--noavx2`/`--failsafe` (oldpc: AVX1 + CUDA 11, renamed v1.94) | Updated compatibility table + worked-example note (§3) |
+| AI runners | 2026 additions not in the table: Alpaca (Flathub/GTK), ollux (GitHub), Mallama (Python/Flask); Ollama-TUI/lmux/Valinor marked unverified in the source notes | Added Alpaca/ollux rows + unverified note (§5, §9) |
+| Kotlin roadmap | AGP 9.x confirmed current (JDK 17, Gradle 9.x, API 37; AGP 10 will mandate the Variant API) | Added version note (§2); JDK 17+ claim unchanged |
+| OWASP Top 10:2025 | A03 highest average incidence claim verified (5.19%; ~11 CVEs; 248 CWEs total across categories) | Wording sharpened in §2/§4 (as documented share + avg-incidence); no stale numbers found |
+| Kotlin roadmap | `developer.android.google.cn/codelabs/basic-android-kotlin-compose-first-app` — **still never verified** (host unreachable/unconfirmed; never fetched) | **Left unchanged as unverified** — do NOT treat as validated; needs a working URL before finalizing |

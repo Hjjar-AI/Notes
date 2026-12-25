@@ -47,13 +47,13 @@ The trade-off is never really "GUI vs no GUI" — it is how much RAM the GUI its
 - Background service, terminal-first, no GUI of its own. Probably the lightest *managed* option: it only runs the model plus a small daemon.
 - `ollama run <model>` for chat, `ollama serve` for the HTTP API on `localhost:11434`.
 - Handles model download, tagging and Modelfiles (`FROM ./model.gguf`) so you can import any local GGUF.
-- Overhead: the daemon itself is modest, but it keeps models warm in RAM by default — set `OLLAMA_KEEP_ALIVE` (e.g. `5m`) so idle models unload on a small machine.
+- Overhead: the daemon itself is modest, but a loaded model stays in RAM for 5 minutes after the last request by default — on a RAM-tight machine, set `OLLAMA_KEEP_ALIVE` shorter (e.g. `30s`) or restart the server so idle models unload.
 - Best when you want an API for other apps (open-webui, scripts, IDE plugins) to share.
 
 ### llama.cpp (bare engine)
 
 - The underlying engine most other tools wrap. Lowest possible overhead: one binary, no daemon, flags for everything.
-- `llama-server -m model.gguf -c 2048 --port 8080` starts an HTTP server with a built-in web UI (now a lightweight SvelteKit front end — memory-efficient by design).
+- `llama-server -m model.gguf -c 2048 --port 8080` starts an HTTP server with a built-in chat interface (**Llama Chat**, SvelteKit/Svelte 5, embedded in the binary — memory-efficient by design). It is on by default; turn it off with `--no-ui`. The current default port is **9931**; older builds used 8080. The built-in UI has no login system, so it is safe only on localhost — bind it beyond the box only behind a proxy (see §8).
 - Full flag control is the point: context size, KV-cache quantization, thread count, mmap, offload layers, batch size (see §5).
 - Cost: you manage the process yourself (systemd unit, model path, restarts).
 
@@ -98,12 +98,12 @@ grep -o 'avx2\|avx \|sse4_2' /proc/cpuinfo | sort -u
 | CPU signal | Use |
 | --- | --- |
 | `avx2` present | Standard build is fine (any runner) |
-| Only `avx` (no `avx2`) | "AVX-only" / legacy build — e.g. KoboldCpp oldpc-style builds, llama.cpp compiled without AVX2 |
-| Neither `avx` nor `sse4_2` | Very old; build llama.cpp from source with `-DGGML_NATIVE=OFF` or use the most conservative binary available |
+| Only `avx` (no `avx2`) | "AVX-only" / old-CPU mode — e.g. KoboldCpp `--noavx2` (or an `-oldpc` build for AVX1 + older CUDA), llama.cpp compiled without AVX2 |
+| Neither `avx` nor `sse4_2` | Very old; KoboldCpp `--failsafe` (any x86-64 CPU), llama.cpp from source with `-DGGML_NATIVE=OFF`, or the most conservative binary available |
 
 Rules of thumb:
 
-1. **If the standard build crashes on start with SIGILL, go down one build tier** (AVX2 → AVX → baseline). KoboldCpp publishes these tiers explicitly; llama.cpp users rebuild from source with the appropriate `GGML_*` options.
+1. **If the standard build crashes on start with SIGILL, go down one build tier** (AVX2 → AVX → baseline). KoboldCpp's x64 builds all include compatibility modes — `--noavx2` for AVX1 CPUs, `--failsafe` for no-AVX CPUs — with `oldpc` builds reserved for AVX1 + older NVIDIA cards (CUDA 11). llama.cpp users rebuild from source with the appropriate `GGML_*` options.
 2. **GPU builds are a separate axis.** `nocuda`/CPU-only builds avoid NVIDIA library dependencies entirely; an old GPU with broken drivers is best ignored in favor of pure CPU (see the hardware profile in [Offline LLMs on Legacy PCs](offline-llms-on-legacy-pcs.md) — integrated GPUs without compute runtimes give zero acceleration anyway).
 3. **RAM and instructions are independent budgets.** Fixing SIGILL gets the binary running; you still need §5's memory budget to keep it from swapping.
 
@@ -121,9 +121,10 @@ When the engine is headless, add the thinnest UI that meets your need. All of th
 | **LLamaStudio** | Desktop app for llama.cpp | Memory footprint of a few megabytes; manages the server for you |
 | **lmux** | Web UI + model manager for llama.cpp | Auto-detects hardware, creates optimized launch profiles |
 | **go-llama** | Self-hosted chat UI | Targets low-end hardware, roughly ~50 MB RAM class |
-| **Valinor** | Native GTK4 app | True Linux desktop app, light, native look |
+| **Valinor** | Native GTK4 app | Light, native look — unverified in this guide; listed in the source notes, confirm the release before committing |
 | **KAIChat** | Native KDE client | Negligible idle RAM consumption on KDE |
 | **LocalLightChat** | Lightweight UI | Very small download, sub-second cold start |
+| **Alpaca** (GNOME/Flathub) and **ollux** (GitHub) | Native GTK desktop clients for Ollama | Newest 2026 additions to the list; lightweight native look |
 
 **Light/white theme:** most of these are configurable — KoboldAI Lite has theme settings, browser-based UIs follow simple CSS that is usually light by default or one toggle away, and native GTK/KDE apps follow the system theme (set a light GTK/KDE theme and they inherit it). If a bright interface is a hard requirement, browser UIs and GTK apps satisfy it trivially; check dark-only themes in LLamaStudio-type tools before committing.
 
@@ -195,8 +196,8 @@ General rules (details and measurements in [Qwen2.5-3B on Low-Spec Hardware](qwe
 ```bash
 # engine: llama.cpp llama-server, or Ollama if you want the API
 llama-server -m ~/models/qwen2.5-3b-instruct-q4_k_m.gguf \
-  -c 2048 -ctk q8_0 -ctv q8_0 -t 2 --port 8080
-# open the built-in UI at http://localhost:8080 — no other software needed
+  -c 2048 -ctk q8_0 -ctv q8_0 -t 2
+# open the built-in UI at http://127.0.0.1:9931 (current default port) — no other software needed
 ```
 
 ### Recipe B — one-file app (no terminal after launch)
@@ -244,6 +245,7 @@ If the goal is more than a one-off chat, treat it as a service:
 | Process OOM-killed under load | Peak RSS exceeds budget (desktop + browser + model too big) | Tighten §5; drop context to 2048; fall back to a Q4_K_M 1B–3B model |
 | Model loads but answers nothing / errors | Wrong family/quant for the engine, or a stale model path in a wrapper | Check the model card for the minimum build; use the exact filename; restart the wrapper |
 | Server starts but browser shows an error | Port already in use, or bound to the wrong interface | Change port (`--port`) / bind to 127.0.0.1; `ss -lntp` to find the squatter |
+| Ollama ignores your context-length setting | You are using the OpenAI-compatible `/v1` endpoint, which silently drops `num_ctx` | Set `OLLAMA_CONTEXT_LENGTH` on the server, bake `num_ctx` into a Modelfile, or use the native `/api/chat` endpoint; confirm with the `ollama ps` CONTEXT column |
 | Ollama UI loads but says "model not found" | Model tag mismatch | `ollama list` to see the exact tag; use the same string in the UI |
 | Ollama keeps the model in RAM after use | Keep-alive too long | `OLLAMA_KEEP_ALIVE=5m` or shorter; restart `ollama serve` after the change |
 | Browser eats the RAM the model needs | Chromium with many tabs on a small machine | One dedicated tab, a lightweight browser, or a terminal UI (Ollama-TUI) |
@@ -254,5 +256,5 @@ If the goal is more than a one-off chat, treat it as a service:
 - llama.cpp project and server documentation — `github.com/ggml-org/llama.cpp`
 - Ollama — `ollama.com` (API docs under `github.com/ollama/ollama`)
 - KoboldCpp releases (build variants incl. old-PC/CPU builds) — `github.com/LostRuins/koboldcpp`
-- Lightweight UIs discussed: smOllama and Mallama (GitHub), LLamaStudio, lmux, go-llama (GitHub), Valinor (Snap Store), KAIChat, LocalLightChat
+- Lightweight UIs discussed: smOllama, Mallama and LLamaStudio (GitHub/PyPI), go-llama (GitHub), KAIChat (KDE), LocalLightChat (install-free download), Alpaca (Flathub) and ollux (GitHub). Ollama-TUI (text-mode), lmux and Valinor are listed as named in the source notes and are not independently verified — confirm before committing.
 - Model quantization background: the [quantization section of the offline legacy PC guide](offline-llms-on-legacy-pcs.md#3-mathematical-fundamentals-of-quantization-gguf-bit-precision)
