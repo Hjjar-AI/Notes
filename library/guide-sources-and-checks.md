@@ -274,3 +274,20 @@ At the owner's request, three small, expertise-grounded sections were added to t
 | Kotlin roadmap | AGP 9.x confirmed current (JDK 17, Gradle 9.x, API 37; AGP 10 will mandate the Variant API) | Added version note (§2); JDK 17+ claim unchanged |
 | OWASP Top 10:2025 | A03 highest average incidence claim verified (5.19%; ~11 CVEs; 248 CWEs total across categories) | Wording sharpened in §2/§4 (as documented share + avg-incidence); no stale numbers found |
 | Kotlin roadmap | `developer.android.google.cn/codelabs/basic-android-kotlin-compose-first-app` — **still never verified** (host unreachable/unconfirmed; never fetched) | **Left unchanged as unverified** — do NOT treat as validated; needs a working URL before finalizing |
+
+## 2026-12-25 — Current standards landscape (verified against official OWASP/Android sources, not pinned to one edition year)
+
+Checked across the guides in this library so nothing carries a stale edition or missed standard. Where a newer edition exists, the guide names the newer one; where the older one is still current, it stays.
+
+| Area | Current edition / standard | What changed since last rewrite | Guide action |
+| --- | --- | --- | --- |
+| OWASP Top 10 (web) | **2025 final** (2021 superseded); 589 CWEs examined → 248 mapped; A03/A10 new; SSRF folded into A01; A02 at #2 | Repo confirms `2025/` folder, no 2026 edition; blog claims of a "2026 RC1" (Nov 2026) are **not** corroborated by the official project page or repository | OWASP guide unchanged (it is correctly grounded in the 2025 edition) |
+| OWASP ASVS | **5.0.0** (30 May 2025): 345 requirements, 17 chapters, L1 70 / L2 183 / L3 92; 5.0.1 patch is the next target | Unchanged since prior check | OWASP guide already cites ASVS; 5.0.0 remains the citation |
+| OWASP API Security Top 10 | **2023** — latest edition; OWASP has published only 2019 and 2023 | Unchanged | No API-specific guide in this library; noted as the API companion standard |
+| OWASP LLM Top 10 | **2026 (v1.0), published August 2026** — LLM01 Prompt Injection … LLM10 Improper Output Handling (7,714 incidents → 6,639 classified) | **Newer edition than the guide set knew** | Guided out-of-scope: no LLM/GenAI guide exists in this library; flagged for a follow-up |
+| OWASP Agentic Applications Top 10 | **2026 (version 2026, December 2025)** — ASI01 Agent Goal Hijack … ASI10 Rogue Agents | Newer edition | Same flag; no agents guide in this library |
+| OWASP Cheat Sheet Series | ~121 published sheets; actively updated (MCP/RAG/AI-Agent sheets added 2026); index maps to ASVS 5.0.x and Top 10 (2021 mapping) | Unchanged | Guardrail already in the OWASP guide; 2021 cross-map noted as a known gap |
+| Android / Kotlin / Compose | AGP **9.5.x stable** (9.6 line in RC; 9.7-alpha); JDK 17 floor holds; Compose **1.13 / BOM 2026.11.01** stable (needs Kotlin 2.2+, compileSdk 37.1); Material 3 **1.5** stable; M2 / value-based text fields / ConstraintLayout deprecated; Android 17 stable in testing, Studio 2026.2.3 stable | Kotlin roadmap said "AGP 9.x" — 9.6-rc/9.7-alpha now visible | Kotlin roadmap §2 note already covers 9.x as late-2026; Compose 1.13 deprecations noted as a follow-up |
+| Linux local AI tools | llama.cpp: **Llama Chat** UI (default port 9931, no login); Ollama: `/v1` ignores `num_ctx`; KoboldCpp: `--noavx2`/`--failsafe` verified | Already applied in d35be73 | No further change |
+
+No guide file is re-anchored to a specific edition year; editions in titles remain historical identifiers.
