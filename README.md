@@ -9,6 +9,8 @@
 | Use Git, collaborate on GitHub, recover work or consolidate repositories | [Git and GitHub](git/README.md) |
 | Design workflows, audit CI, or install Android workflow templates | [GitHub Actions](git/github-actions/README.md) |
 | Share Android toolchains, widen API support, sign an APK or review native UI | [Android development](android/README.md) |
+| Learn Kotlin and Android development, or pick a lightweight Linux local-AI runner | [Kotlin Android roadmap](android/kotlin-android-learning-roadmap.md) · [Lightweight AI runners](ai/local-models/lightweight-local-ai-runners-on-linux.md) |
+| Consolidate a Compose interface or review an app's hard paths (backups, schema, revocation, offline) | [Android UI consolidation](android/devices-and-ui/android-ui-consolidation-review.md) · [resilience review](android/devices-and-ui/native-app-resilience-review.md) |
 | Verify behavior, diagnose incomplete runs or design backup and offline recovery | [Verification and recovery](verification-and-recovery/README.md) |
 | Configure VS Code, navigate Git in the editor, or use isolated Codex environments | [IDE and workstation setup](ide/README.md) |
 | Host a Python app, rehearse database restore, or package a Windows client | [Deployment and operations](operations/README.md) |
@@ -16,6 +18,7 @@
 | Extract and review study materials or practice case presentations | [Clinical study methods](clinical-study/README.md) |
 | Choose an AI model, check hardware constraints, or find API examples | [AI and local models](ai/README.md) |
 | Design APIs, databases, caching or server-side applications | [Backend development](backend/README.md) |
+| Secure applications against the OWASP Top 10 | [OWASP Top 10:2025 guide](backend/security/owasp-top-10-2025-guide.md), [API Security Top 10 2023](backend/security/api-security-top-10-2023-guide.md), [LLM Top 10 2026](backend/security/llm-top-10-2026-guide.md), [Agentic Applications Top 10 2026](backend/security/agentic-applications-top-10-2026-guide.md) |
 | Compare architecture patterns or find scripting and test references | [Software design](software-design/README.md) |
 | Configure routing, home networks, Telegram or WebDAV | [Networking](networking/README.md) |
 | Set up Linux, Windows, multiple accounts or Termux | [Systems and administration](systems/README.md) |
@@ -50,9 +53,9 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | Folder | Files |
 | --- | --- |
 | [`agent-workflows/`](agent-workflows/README.md) | 69 |
-| [`ai/`](ai/README.md) | 10 |
-| [`android/`](android/README.md) | 26 |
-| [`backend/`](backend/README.md) | 31 |
+| [`ai/`](ai/README.md) | 11 |
+| [`android/`](android/README.md) | 29 |
+| [`backend/`](backend/README.md) | 35 |
 | [`clinical-study/`](clinical-study/README.md) | 8 |
 | [`design-and-documents/`](design-and-documents/README.md) | 33 |
 | [`frontend/`](frontend/README.md) | 28 |

@@ -229,3 +229,84 @@ A second pass on 23 December 2026 finished reading the long project documents an
 Later on 23 December 2026, at the owner's request, project-bound rules and notes were rewritten as project-neutral guides that name the project only as an example. The project pages they replaced were removed, including status snapshots, which were not carried over. Git history keeps the originals. Links into a local `IT Projects` folder, which this repository does not contain, became plain names. Product plans, feature ideas, data definitions, extraction prompts and the corrected Aqaqeer scripts stay under [projects](../projects/README.md).
 
 Also on 23 December 2026, at the owner's request, the structure was tidied: the workstation Django deployment guide became a folder of smaller files, two glued Flask-on-Windows guides became one, the Termux encyclopedia gained headings, folder indexes stopped repeating their links, a few single-guide folders and stub pages were merged, and the old-to-new path map was removed. The VS Code GitHub Actions guide moved from the root to [ide](../ide/vscode-github-actions-hints-and-pickers.md) with its text unchanged; its workstation installers expect the old path.
+
+## 2026-12-25 — Two Android review documents integrated
+
+At the owner's request, two source-reading reviews were distilled into project-agnostic guides. Neither source was re-tested and neither was built, so all device-specific claims are hypotheses, not results.
+
+| Source review (source documents supplied inline, 2026-12) | Current home |
+| --- | --- |
+| Android Compose UI design critique (Mukhtabir-style, 3 rounds + extension: hierarchy, consolidation, consistency, accessibility, charts, themes, phased plan, verification, open decisions, evidence index) | [Android UI consolidation, hierarchy and visual elegance](../android/devices-and-ui/android-ui-consolidation-review.md) |
+| Android Telegram-edition review (Munassiq-style: critical C1–C6, quick wins Q1–Q14, smaller S1–S13, longer-term L1–L5, extended designs E1–E12, roadmap, verification drill) | [Native app resilience, recovery and edge-case review](../android/devices-and-ui/native-app-resilience-review.md) |
+
+The exact project file paths, package names, literal string keys and file names were kept out; the guides carry the generalizable lessons, the proposed component/token sets, phased plans, verification drills and open questions instead. No builds, tests or emulator runs were performed, and nothing was changed in the adopting projects.
+
+## 2026-12-25 — Open branch arena/2dd37fff-notes merged into the session branch
+
+At the owner's request, the open branch `arena/2dd37fff-notes` (PR #7, one commit adding three guides) was compared against the session branch and merged in. The branch also contained the three guides the owner had supplied as source conversations. All three guides were read in full on merge; one artifact (`Prevention checklist: [ ]` in the OWASP guide) was found and fixed.
+
+| Source material | Current home |
+| --- | --- |
+| Lightweight Linux local AI runners (engines: Ollama/llama.cpp/KoboldCpp; CPU builds; minimal UIs; low-RAM tuning; recipes) | [Lightweight Local AI Runners on Linux](../ai/local-models/lightweight-local-ai-runners-on-linux.md) |
+| Kotlin Android development learning roadmap (stages 0–7, milestone plan, release pointers) | [Kotlin Android Development: Learning Roadmap and Project Plan](../android/kotlin-android-learning-roadmap.md) |
+| OWASP Top 10:2025 comprehensive guide (program guidance, all ten categories, 30-60-90 plan, control mapping) | [OWASP Top 10:2025](../backend/security/owasp-top-10-2025-guide.md) |
+
+Verification: all three new files' relative links were checked on merge; the library-wide link check runs clean. The guides are project-neutral (exact model files, ports, package names and commands remain with the adopting project). No builds, tests or downloads were run. Note the clone is shallow (only the `92d8f87` merge commit is available), so per-file history beyond that merge and the `dcb1c84` PR commit was not available.
+
+## 2026-12-25 — Extensions to the three new guides
+
+At the owner's request, three small, expertise-grounded sections were added to the merged guides (no new files). All claims are qualitative guidance, not re-tested.
+
+| Guide | Extension |
+| --- | --- |
+| [Lightweight Local AI Runners on Linux](../ai/local-models/lightweight-local-ai-runners-on-linux.md) | New section 10: troubleshooting table (SIGILL/illegal instruction, SIGILL/load failures, swap thrash, OOM, UI/engine failures, keep-alive) + cross-link to the OWASP guide for LAN exposure |
+| [Kotlin Android Learning Roadmap](../android/kotlin-android-learning-roadmap.md) | New section 11: common pitfalls in the first milestones (premature DI, state in `remember`, I/O on the main thread, missing states, 40-parameter composables, hardcoded strings, missing previews, business state in the bundle, no migrations, DataStore, library sprawl, happy-path-only tests, skipped static checks, unverified adaptive layouts/RTL) + cross-links to the UI/resilience reviews |
+| [OWASP Top 10:2025](../backend/security/owasp-top-10-2025-guide.md) | New section 9: a concrete CI-gate sketch (two-account authz smoke test, config baseline diff, SBOM/dependency audit, fault-injection, detection smoke test) with three rules (gate on what matters, fail closed, keep evidence); section 8 now cross-links the resilience review |
+
+## 2026-12-25 — Outdated-information verification (web-checked against Nov–Dec 2026 sources)
+
+| Guide | Stale item found | Status / fix applied |
+| --- | --- | --- |
+| AI runners | Llama Chat naming; llama-server default port is now **9931** (older 8080); `--no-ui` flag name; built-in UI has no login → localhost only | Updated (§1, §6 recipe) |
+| AI runners | Ollama **`/v1` endpoint ignores `num_ctx`** (issue #16814 open, fix PR #16825 unmerged as of late 2026); default window is VRAM-derived (4K <24 GiB / 32K 24–48 GiB / 256K ≥48 GiB) | Added troubleshooting row + `OLLAMA_CONTEXT_LENGTH`/Modelfile guidance (§10) |
+| AI runners | KoboldCpp AVX/AVX2 tier wording; `--noavx2`/`--failsafe` (oldpc: AVX1 + CUDA 11, renamed v1.94) | Updated compatibility table + worked-example note (§3) |
+| AI runners | 2026 additions not in the table: Alpaca (Flathub/GTK), ollux (GitHub), Mallama (Python/Flask); Ollama-TUI/lmux/Valinor marked unverified in the source notes | Added Alpaca/ollux rows + unverified note (§5, §9) |
+| Kotlin roadmap | AGP 9.x confirmed current (JDK 17, Gradle 9.x, API 37; AGP 10 will mandate the Variant API) | Added version note (§2); JDK 17+ claim unchanged |
+| OWASP Top 10:2025 | A03 highest average incidence claim verified (5.19%; ~11 CVEs; 248 CWEs total across categories) | Wording sharpened in §2/§4 (as documented share + avg-incidence); no stale numbers found |
+| Kotlin roadmap | `developer.android.google.cn/codelabs/basic-android-kotlin-compose-first-app` — **still never verified** (host unreachable/unconfirmed; never fetched) | **Left unchanged as unverified** — do NOT treat as validated; needs a working URL before finalizing |
+
+## 2026-12-25 — Current standards landscape (verified against official OWASP/Android sources, not pinned to one edition year)
+
+Checked across the guides in this library so nothing carries a stale edition or missed standard. Where a newer edition exists, the guide names the newer one; where the older one is still current, it stays.
+
+| Area | Current edition / standard | What changed since last rewrite | Guide action |
+| --- | --- | --- | --- |
+| OWASP Top 10 (web) | **2025 final** (2021 superseded); 589 CWEs examined → 248 mapped; A03/A10 new; SSRF folded into A01; A02 at #2 | Repo confirms `2025/` folder, no 2026 edition; blog claims of a "2026 RC1" (Nov 2026) are **not** corroborated by the official project page or repository | OWASP guide unchanged (it is correctly grounded in the 2025 edition) |
+| OWASP ASVS | **5.0.0** (30 May 2025): 345 requirements, 17 chapters, L1 70 / L2 183 / L3 92; 5.0.1 patch is the next target | Unchanged since prior check | OWASP guide already cites ASVS; 5.0.0 remains the citation |
+| OWASP API Security Top 10 | **2023** — latest edition; OWASP has published only 2019 and 2023 | Unchanged | No API-specific guide in this library; noted as the API companion standard |
+| OWASP LLM Top 10 | **2026 (v1.0), published August 2026** — LLM01 Prompt Injection … LLM10 Improper Output Handling (7,714 incidents → 6,639 classified) | **Newer edition than the guide set knew** | Guided out-of-scope: no LLM/GenAI guide exists in this library; flagged for a follow-up |
+| OWASP Agentic Applications Top 10 | **2026 (version 2026, December 2025)** — ASI01 Agent Goal Hijack … ASI10 Rogue Agents | Newer edition | Same flag; no agents guide in this library |
+| OWASP Cheat Sheet Series | ~121 published sheets; actively updated (MCP/RAG/AI-Agent sheets added 2026); index maps to ASVS 5.0.x and Top 10 (2021 mapping) | Unchanged | Guardrail already in the OWASP guide; 2021 cross-map noted as a known gap |
+| Android / Kotlin / Compose | AGP **9.5.x stable** (9.6 line in RC; 9.7-alpha); JDK 17 floor holds; Compose **1.13 / BOM 2026.11.01** stable (needs Kotlin 2.2+, compileSdk 37.1); Material 3 **1.5** stable; M2 / value-based text fields / ConstraintLayout deprecated; Android 17 stable in testing, Studio 2026.2.3 stable | Kotlin roadmap said "AGP 9.x" — 9.6-rc/9.7-alpha now visible | Kotlin roadmap §2 note already covers 9.x as late-2026; Compose 1.13 deprecations noted as a follow-up |
+| Linux local AI tools | llama.cpp: **Llama Chat** UI (default port 9931, no login); Ollama: `/v1` ignores `num_ctx`; KoboldCpp: `--noavx2`/`--failsafe` verified | Already applied in d35be73 | No further change |
+
+No guide file is re-anchored to a specific edition year; editions in titles remain historical identifiers.
+
+## 2026-12-25 — Extension pass: OWASP sibling standards + Android 1.x deprecation notes
+
+Guides extended beyond the original 10 sections/flows, per an explicit "extend a lot" ask:
+
+| Guide | Extension | Detail |
+| --- | --- | --- |
+| OWASP Top 10 guide | 10 → 12 sections | §8 relationship table rewritten with current versions (ASVS 5.0.0, API Top 10 2023, LLM Top 10 2026, Agentic 2026, Cheat Sheet Series + 2021-map gap, 2026 web RC1 blog-claim refutation); **new §9** ASVS 5.0.0 acceptance-criteria baseline (345 reqs, 17 chapters, L1/L2/L3 = 70/183/92, Top-10→ASVS chapter map); **new §10** LLM and agentic applications (LLM Top 10 2026 v1.0 table + Agentic 2026 ASI01–ASI10 + "read them together" guidance); CI gate renumbered to §11; References to §12 with ASVS/LLM/Agentic/API/Cheat-Sheet-Series citations |
+| Kotlin Android roadmap | Stage 2 gains "Compose is one moving target" paragraph | Kotlin 2.2+/compileSdk 37.1 floor, flexbox/grid stable, deprecation of value-based fields, Material 2 and ConstraintLayout/MotionLayout for Compose; "release notes, not codelabs" guidance |
+
+## 2026-12-25 — Sibling OWASP guides extracted into separate files
+
+Three new guides in `backend/security/`, linked from the web OWASP guide and root/folder READMEs (backend count 32 → 35). Each is a reference companion with frontmatter, TOC, per-risk tables, practical test guidance and in-library companion links.
+
+| New guide | Content | Verified against |
+| --- | --- | --- |
+| `api-security-top-10-2023-guide.md` | API Security Top 10 2023 (current edition; 2019→2023 mapping table; API1–API10 with what-goes-wrong/test/mitigation/web+ASVS cross-refs; 2019→2023 deltas; 8-step testing approach; web+ASVS mapping) | OWASP API Security Project page and 2023 edition TOC (api-security.owasp.org); unchanged — 2023 remains the latest |
+| `llm-top-10-2026-guide.md` | LLM Top 10 2026 v1.0 (August 2026; 7,714 incidents → 6,639 classified; 3/4 community + 1/4 incidents weighting; LLM01–LLM10 with meaning/test/mitigation/web cross-refs; ranking rationale; practical mapping to web controls) | OWASP GenAI Security Project official repo (`GenAI-LLM-Top10`, `2026/README.md`) and v1.0 release record |
+| `agentic-applications-top-10-2026-guide.md` | Agentic Applications Top 10 2026 (v2026, December 2025; ASI01–ASI10 with what-goes-wrong/first control/practical test; read-together framing with the LLM list; 8-step controls/verification loop; MCP Top 10 noted as beta; AIVSS noted) | OWASP GenAI Security Project release record (December 2025) and official resource page; expert review board context (NIST, European Commission, Alan Turing Institute) |
