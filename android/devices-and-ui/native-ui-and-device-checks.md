@@ -122,6 +122,8 @@ Carried over from notes exported on 30 November 2026.
 
 ## Patterns from recent Compose reviews
 
+A full checklist and a component/token proposal set for consolidating an interface lives in the [UI consolidation review](android-ui-consolidation-review.md). The failure-mode and hard-path lessons (backup verification, schema versions, access revocation, export/migration, offline/error states) live in the [resilience review](native-app-resilience-review.md).
+
 - Use one component for loading, error with Retry, and content. A failed load must never look like an empty list.
 - Show one notice at a time, keep progress indicators from shifting the layout and keep the main action in reach.
 - Say why an action is unavailable instead of hiding it or ignoring taps.

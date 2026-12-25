@@ -9,6 +9,7 @@
 | Use Git, collaborate on GitHub, recover work or consolidate repositories | [Git and GitHub](git/README.md) |
 | Design workflows, audit CI, or install Android workflow templates | [GitHub Actions](git/github-actions/README.md) |
 | Share Android toolchains, widen API support, sign an APK or review native UI | [Android development](android/README.md) |
+| Consolidate a Compose interface or review an app's hard paths (backups, schema, revocation, offline) | [Android UI consolidation](android/devices-and-ui/android-ui-consolidation-review.md) · [resilience review](android/devices-and-ui/native-app-resilience-review.md) |
 | Verify behavior, diagnose incomplete runs or design backup and offline recovery | [Verification and recovery](verification-and-recovery/README.md) |
 | Configure VS Code, navigate Git in the editor, or use isolated Codex environments | [IDE and workstation setup](ide/README.md) |
 | Host a Python app, rehearse database restore, or package a Windows client | [Deployment and operations](operations/README.md) |
@@ -51,7 +52,7 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | --- | --- |
 | [`agent-workflows/`](agent-workflows/README.md) | 69 |
 | [`ai/`](ai/README.md) | 10 |
-| [`android/`](android/README.md) | 26 |
+| [`android/`](android/README.md) | 28 |
 | [`backend/`](backend/README.md) | 31 |
 | [`clinical-study/`](clinical-study/README.md) | 8 |
 | [`design-and-documents/`](design-and-documents/README.md) | 33 |

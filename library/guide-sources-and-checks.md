@@ -229,3 +229,14 @@ A second pass on 23 December 2026 finished reading the long project documents an
 Later on 23 December 2026, at the owner's request, project-bound rules and notes were rewritten as project-neutral guides that name the project only as an example. The project pages they replaced were removed, including status snapshots, which were not carried over. Git history keeps the originals. Links into a local `IT Projects` folder, which this repository does not contain, became plain names. Product plans, feature ideas, data definitions, extraction prompts and the corrected Aqaqeer scripts stay under [projects](../projects/README.md).
 
 Also on 23 December 2026, at the owner's request, the structure was tidied: the workstation Django deployment guide became a folder of smaller files, two glued Flask-on-Windows guides became one, the Termux encyclopedia gained headings, folder indexes stopped repeating their links, a few single-guide folders and stub pages were merged, and the old-to-new path map was removed. The VS Code GitHub Actions guide moved from the root to [ide](../ide/vscode-github-actions-hints-and-pickers.md) with its text unchanged; its workstation installers expect the old path.
+
+## 2026-12-25 — Two Android review documents integrated
+
+At the owner's request, two source-reading reviews were distilled into project-agnostic guides. Neither source was re-tested and neither was built, so all device-specific claims are hypotheses, not results.
+
+| Source review (source documents supplied inline, 2026-12) | Current home |
+| --- | --- |
+| Android Compose UI design critique (Mukhtabir-style, 3 rounds + extension: hierarchy, consolidation, consistency, accessibility, charts, themes, phased plan, verification, open decisions, evidence index) | [Android UI consolidation, hierarchy and visual elegance](../android/devices-and-ui/android-ui-consolidation-review.md) |
+| Android Telegram-edition review (Munassiq-style: critical C1–C6, quick wins Q1–Q14, smaller S1–S13, longer-term L1–L5, extended designs E1–E12, roadmap, verification drill) | [Native app resilience, recovery and edge-case review](../android/devices-and-ui/native-app-resilience-review.md) |
+
+The exact project file paths, package names, literal string keys and file names were kept out; the guides carry the generalizable lessons, the proposed component/token sets, phased plans, verification drills and open questions instead. No builds, tests or emulator runs were performed, and nothing was changed in the adopting projects.
