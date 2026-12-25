@@ -23,7 +23,7 @@ Use a dedicated bot and a private supergroup with no public username or existing
 
 Encrypt invite files and send the password by a separate route. Make the owner save a backup and verify it by reopening it. Also offer a readable export without credentials, so the data can move if the bot or group is lost. Keep an offline demo mode with fictional data for practice and testing.
 
-Related: [bot setup, IDs and permissions](bot-setup-ids-topics-and-permissions.md) and [reviewed snapshot publication](../../operations/data-and-reliability/reviewed-snapshot-publication.md).
+Related: [bot setup, IDs and permissions](bot-setup-ids-topics-and-permissions.md), [reviewed snapshot publication](../../operations/data-and-reliability/reviewed-snapshot-publication.md) and the concrete [encrypted-backend guide](telegram-encrypted-backend.md) — setup diagnostics, error taxonomy, export/import, rotation/migration and the acceptance checklist.
 
 *From project documents supplied on 23 December 2026; not re-tested here.*
 
