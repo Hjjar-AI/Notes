@@ -18,7 +18,7 @@
 | Extract and review study materials or practice case presentations | [Clinical study methods](clinical-study/README.md) |
 | Choose an AI model, check hardware constraints, or find API examples | [AI and local models](ai/README.md) |
 | Design APIs, databases, caching or server-side applications | [Backend development](backend/README.md) |
-| Secure applications against the OWASP Top 10 | [OWASP Top 10:2025 guide](backend/security/owasp-top-10-2025-guide.md), [API Security Top 10 2023](backend/security/api-security-top-10-2023-guide.md), [LLM Top 10 2026](backend/security/llm-top-10-2026-guide.md), [Agentic Applications Top 10 2026](backend/security/agentic-applications-top-10-2026-guide.md) |
+| Secure applications against the OWASP Top 10 | [OWASP Top 10:2025 guide](backend/security/owasp-top-10-2025-guide.md), [ASVS 5.0.0](backend/security/asvs-5.0.0-guide.md), [API Security Top 10 2023](backend/security/api-security-top-10-2023-guide.md), [LLM Top 10 2026](backend/security/llm-top-10-2026-guide.md), [Agentic Applications Top 10 2026](backend/security/agentic-applications-top-10-2026-guide.md) |
 | Compare architecture patterns or find scripting and test references | [Software design](software-design/README.md) |
 | Configure routing, home networks, Telegram or WebDAV | [Networking](networking/README.md) |
 | Set up Linux, Windows, multiple accounts or Termux | [Systems and administration](systems/README.md) |
@@ -55,7 +55,7 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | [`agent-workflows/`](agent-workflows/README.md) | 69 |
 | [`ai/`](ai/README.md) | 11 |
 | [`android/`](android/README.md) | 29 |
-| [`backend/`](backend/README.md) | 35 |
+| [`backend/`](backend/README.md) | 36 |
 | [`clinical-study/`](clinical-study/README.md) | 8 |
 | [`design-and-documents/`](design-and-documents/README.md) | 33 |
 | [`frontend/`](frontend/README.md) | 28 |

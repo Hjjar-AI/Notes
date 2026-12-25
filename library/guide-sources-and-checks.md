@@ -273,7 +273,7 @@ At the owner's request, three small, expertise-grounded sections were added to t
 | AI runners | 2026 additions not in the table: Alpaca (Flathub/GTK), ollux (GitHub), Mallama (Python/Flask); Ollama-TUI/lmux/Valinor marked unverified in the source notes | Added Alpaca/ollux rows + unverified note (§5, §9) |
 | Kotlin roadmap | AGP 9.x confirmed current (JDK 17, Gradle 9.x, API 37; AGP 10 will mandate the Variant API) | Added version note (§2); JDK 17+ claim unchanged |
 | OWASP Top 10:2025 | A03 highest average incidence claim verified (5.19%; ~11 CVEs; 248 CWEs total across categories) | Wording sharpened in §2/§4 (as documented share + avg-incidence); no stale numbers found |
-| Kotlin roadmap | `developer.android.google.cn/codelabs/basic-android-kotlin-compose-first-app` — **still never verified** (host unreachable/unconfirmed; never fetched) | **Left unchanged as unverified** — do NOT treat as validated; needs a working URL before finalizing |
+| Kotlin roadmap | `developer.android.google.cn/codelabs/basic-android-kotlin-compose-first-app` — Chinese mirror, unreachable from the session; official URL [developer.android.com/codelabs/basic-android-kotlin-compose-first-app](https://developer.android.com/codelabs/basic-android-kotlin-compose-first-app) verified current (page live, Nov 2026) | **Fixed** — .cn link replaced with the official URL in the Kotlin roadmap |
 
 ## 2026-12-25 — Current standards landscape (verified against official OWASP/Android sources, not pinned to one edition year)
 
@@ -328,3 +328,12 @@ No new files: cheat sheets now live at the very top of the folder README that co
 | tools | tools/README.md §Cheat sheet — scripts/templates/converters |
 
 The Cheat Sheet Series index now covers every folder in the library (20 folders). Folders that already carried sheet rows unchanged: git, ide, systems, networking, backend, operations, android, software-design, frontend, learning, library.
+
+## 2026-12-25 — ASVS 5.0.0 extracted into a standalone guide + .cn codelab link fix
+
+| Change | Detail |
+| --- | --- |
+| New file `backend/security/asvs-5.0.0-guide.md` (backend 35 → 36) | ASVS 5.0.0 full reference: version history (5.0.1 next target), L1 70 / L2 183 / L3 92 levels, 17 chapters, Top-10→ASVS mapping, acceptance criteria + verification method, CI usage. The web guide §9 is now the quick version with a pointer. |
+| Kotlin roadmap | `developer.android.google.cn/codelabs/…` (unreachable) replaced with `developer.android.com/codelabs/basic-android-kotlin-compose-first-app` (official URL verified, page live) |
+| OWASP web guide | §8 ASVS row + §9 pointer sentence now link the ASVS standalone guide |
+| READMEs | Root README OWASP row + library map count 35 → 36; backend README + security README rows added |
