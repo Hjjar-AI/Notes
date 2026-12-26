@@ -42,13 +42,11 @@ select_one area         home_area  Home Area  yes       governorate=${home_gov}
 The `choice_filter` column value is: `governorate=${home_gov}`
 This means: only show areas whose `governorate` column matches the selected governorate.
 
-### Step 3: Add "empty" choice for unfiltered state
+### Step 3: Show the child after the parent is selected
 
-Add a dummy choice at the top of each child list so the list isn't empty before the parent is selected:
+Set the child row's `relevant` expression to `${home_gov} != ''`. Put instructions in a hint. Test changing the parent after choosing a child.
 
-| list_name | name | label | governorate |
-|-----------|------|-------|-------------|
-| area | select_one | Select a governorate first | (blank) |
+When manual entry is approved, append an `other` row to the child list and include it deliberately in the filter, for example `governorate = ${home_gov} or name = 'other'`. Use a separate text field relevant when `${home_area} = 'other'`, and tell users that this option appears last. Keep this value distinct from approved codes.
 
 ## Three-level cascade
 
@@ -79,5 +77,4 @@ choice_filter: province=${prov} and type=${typ}
 - `choice_filter` expressions use `=` not `==`
 - Parent field must come BEFORE child field in the survey sheet
 - Parent must be `select_one`, not `select_multiple`
-- Add a "please select first" dummy choice for child lists
 - Large lists (1000+ choices): use `select_one_from_file` with an external CSV

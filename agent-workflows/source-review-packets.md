@@ -2,6 +2,8 @@
 
 Choose the smallest set of files needed to answer the review question. Start with the repository instructions, the actual entry point, and the source or tests that establish the relevant behavior. Include the revision, what triggered the review, how to reproduce the behavior safely, and which details are synthetic. Keep uncommitted changes explicit in a separate reviewed patch when they matter.
 
+For workbooks, screenshots, or mixed inputs, also record the role and coverage of each artifact. The [iterative artifact review](iterative-artifact-review.md#review-the-whole-input-at-the-requested-depth) describes what to inventory in each format.
+
 ## Collect a narrow snapshot
 
 Use the [source packet helper](tools/source-packet.py) with Git and Python 3. Pass exact file paths relative to the selected repository's root. Without `--output` it prints the resolved commit and selected paths. With `--output` it creates a new local JSON file containing that revision and the requested UTF-8 blobs.

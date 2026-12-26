@@ -6,6 +6,8 @@ Two complete skill packages for building KoboToolbox / XLSForm survey forms, fil
 
 **Verify before trusting:** items flagged **(verify)** in the files — range `parameter` keys, `compact-2/3/4`, external CSV upload path, export format list, REST/webhook details — should be checked against [xlsform.org](https://xlsform.org) and [support.kobotoolbox.org](https://support.kobotoolbox.org), since they were compiled from memory rather than live docs.
 
+For an existing form, start with [Revise a form from workbooks, screenshots, and feedback](kobo-xlsform-skill/references/10-revising-existing-forms.md). Use the [iterative artifact review](../iterative-artifact-review.md) for intake and approval tracking that also applies outside Kobo.
+
 ## 1. [`kobo-agent/`](kobo-agent/AGENTS.md) — multi-skill agent repo
 
 A master agent ([`AGENTS.md`](kobo-agent/AGENTS.md)) plus nine focused skills. The draft notes to rename `AGENTS.md` to `CLAUDE.md` for Claude Code.
@@ -40,7 +42,7 @@ gh repo create kobo-agent --private --source=. --remote=origin --push
 
 ## 2. [`kobo-xlsform-skill/`](kobo-xlsform-skill/SKILL.md) — single skill package
 
-One entry-point skill ([`SKILL.md`](kobo-xlsform-skill/SKILL.md)) with nine references and four worked examples.
+One entry-point skill ([`SKILL.md`](kobo-xlsform-skill/SKILL.md)) with ten references and four worked examples.
 
 **What's included (project-agnostic, no hospital name):**
 
@@ -56,7 +58,8 @@ kobo-xlsform-skill/
 │   ├── 06-grouping-repeats.md        ← begin_group, begin_repeat
 │   ├── 07-best-practices.md          ← form design rules
 │   ├── 08-deployment.md              ← testing, export, offline
-│   └── 09-multi-language.md          ← labels in multiple languages
+│   ├── 09-multi-language.md          ← labels in multiple languages
+│   └── 10-revising-existing-forms.md ← source audit, optional history, and export
 └── examples/
     ├── example-01-staff-census.md    ← one-time personnel census
     ├── example-02-needs-assessment.md← humanitarian needs

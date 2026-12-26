@@ -61,9 +61,8 @@ end_repeat
 ### How repeats work
 
 - User clicks "Add" to add another child
-- Each child becomes a separate row in the dataset
-- Data exports as child_1_name, child_1_age, child_2_name, etc.
-- Maximum children per repeat depends on Kobo settings
+- Kobo's spreadsheet export places each repeat group on its own sheet. Each repeat instance has a row linked to its parent submission.
+- If the output needs a wide table, define and test that transformation separately. [Kobo repeat data](https://support.kobotoolbox.org/managing_repeat_groups.html)
 
 ### Fixed count repeat
 

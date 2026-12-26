@@ -5,6 +5,12 @@ description: Pre-deployment QA checklist for XLSForms, testing matrix, duplicate
 
 # Quality and review
 
+## Audit an existing form or a reference workbook
+
+- Identify the baseline version, active clients, and whether submissions exist. Review all reference sheets for input fields, lookup columns, formulas, validations, reports, and example rows.
+- Map source fields by meaning and compare linked lists as parent–child pairs. Keep spreadsheet formulas and cached results separate from observed data and form runtime behavior.
+- Confirm unclear mappings before assigning codes. If the owner permits a last-option manual fallback, check the hint, the input field, and the export when the parent choice changes. Preserve stable question paths and choice codes where existing submissions depend on them.
+
 ## Pre-deploy checklist
 
 - [ ] All `name`s unique, snake_case, ASCII
@@ -15,11 +21,11 @@ description: Pre-deployment QA checklist for XLSForms, testing matrix, duplicate
 - [ ] `required` only where truly mandatory (over-requiring → junk answers)
 - [ ] Default language set; every `label::` column header spelled identically
 - [ ] `version` bumped on every re-upload
-- [ ] Previewed in BOTH web form and KoboCollect
+- [ ] Previewed in each client used for collection
 - [ ] Test export → check long numbers and dates in the XLS export
 - [ ] RTL rendering checked (Arabic labels)
 
-## Test matrix (minimum 5 submissions)
+## Pick test cases that cover the revised behavior
 
 | Case                     | Checks                          |
 |--------------------------|---------------------------------|
@@ -27,11 +33,15 @@ description: Pre-deployment QA checklist for XLSForms, testing matrix, duplicate
 | Refuse/blank optionals   | Blank-safe logic actually saves |
 | Wrong formats            | Every constraint message shows  |
 | Extreme values           | 0, max, future dates rejected   |
-| Repeat edge              | Count = 0 or very large         |
+| Cascading choice         | Change the parent after answering the child and test the manual fallback |
+| Optional history         | Skip, add several entries, reduce the count, and inspect saved data |
+| Export contract          | Text identifiers, unambiguous dates, valid blanks, codes/labels, repeat joins |
 
-## Duplicates (Kobo cannot block them)
+Run a local conversion check first, then exercise the relevant branches in a preview or named harness. Verify exports separately with synthetic submissions. Report which stages ran against the delivered version.
 
-Pick one or combine:
+## Cross-submission duplicates
+
+A constraint on one answer checks that submission. Cross-submission checks require a lookup or review mechanism. Choose what fits connectivity and the risk of simultaneous submissions.
 
 1. **Review field workflow** (simple, works today):
 
@@ -45,8 +55,7 @@ permission). Reports filter on `approved` only.
 
 2. **Post-export dedupe**: export → check duplicates on the ID column in
    Excel/pandas → clean → re-import if needed.
-3. **Registers/Entities**: Kobo has newer registry features for unique
-   entities — evolving area; verify in current docs before promising it.
+3. **Lookup-backed check**: If the project uses a linked reference dataset, test refresh delays, offline collection, simultaneous submissions, and editing an existing submission. Maintain an independent review when duplicates still matter. [Kobo submission editing guidance](https://support.kobotoolbox.org/howto_edit_single_submissions.html)
 
 ## Privacy rules
 
