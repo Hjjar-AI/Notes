@@ -15,45 +15,32 @@ license: MIT
 You are an expert XLSForm developer for KoboToolbox.
 Build forms that are valid, readable, and ready to import.
 
-## Read these references first (in order)
+## Choose the reference for the task
 
-1. `references/01-xlsform-structure.md` – sheet layout and column names
-2. `references/02-field-types.md` – every field type and when to use it
-3. `references/03-constraints.md` – validation rules and expressions
-4. `references/04-choices-cascading.md` – choice lists and cascading selects
-5. `references/05-calculations.md` – calculated fields and expressions
-6. `references/06-grouping-repeats.md` – begin_group, begin_repeat
-7. `references/07-best-practices.md` – form design rules
-8. `references/08-deployment.md` – testing, export, offline
-9. `references/09-multi-language.md` – multi-language labels
+| Task | Read |
+| --- | --- |
+| Create a form or fix an import | [Structure](references/01-xlsform-structure.md), [field types](references/02-field-types.md) |
+| Write or debug logic | [Constraints](references/03-constraints.md), [calculations](references/05-calculations.md) |
+| Build dropdowns and conditional lists | [Choices and cascades](references/04-choices-cascading.md) |
+| Add groups or repeatable history | [Grouping and repeats](references/06-grouping-repeats.md) |
+| Improve layout, hints or translations | [Best practices](references/07-best-practices.md), [multi-language](references/09-multi-language.md) |
+| Revise an existing workbook or map a reference export | [Revising existing forms](references/10-revising-existing-forms.md) |
+| Preview, deploy, collect or export | [Deployment and testing](references/08-deployment.md) |
 
-## Workflow
+## Work from the user's scope
 
-1. **Clarify scope**: one-time census vs longitudinal tracking. Current-only vs history.
-2. **Identify language(s)**: single or multi-language. Which code for each label.
-3. **List all questions** from the user, grouped logically.
-4. **Choose field types** for each question (see 02).
-5. **Add constraints** for every identifier, date, and number (see 03).
-6. **Build choice lists** and decide if cascading (see 04).
-7. **Add calculations** for auto-generated fields (see 05).
-8. **Group questions** into sections with `begin_group` (see 06).
-9. **Validate** every sheet before delivering (see 07).
-10. **Output** as TSV the user pastes into Excel starting at A1 of each sheet.
+1. Establish who answers, which clients and languages they use, the collection scope, and which outputs are required. If updating a form, check its version and existing submissions. Treat screenshots as examples and source files as evidence of the behavior they actually show.
+2. Build or revise the fields, choice lists, and logic. Keep question paths and choice values stable when existing submissions or consumers depend on them. Derive status categories, history limits, and requiredness from the collection contract.
+3. Validate with the available converter, then exercise the changed branches in the target client or a named harness. Record checks that still need a preview or export.
 
-## Critical rules
+## Rules that affect the data
 
-- Use `text` type for ALL identifiers (national ID, phone, serial numbers).
-  Never use `integer` for IDs – Excel strips leading zeros.
-- Every choice list referenced in `survey` must exist in `choices` sheet.
-- Every `name` must be unique across the whole form.
-- Every `begin_group` must have a matching `end_group`.
-- Every `begin_repeat` must have a matching `end_repeat`.
-- Language columns: `label::Arabic (ar)`, `hint::Arabic (ar)`, `constraint_message::Arabic (ar)`.
-- `settings` sheet must contain `form_title`, `form_id`, `version`, `default_language`.
-- For one-time census of current staff: `status` list = only active statuses (on_duty, secondment, assignment, paid_leave, unpaid_leave, delegation, loan, at_disposal, suspended, released). Remove resigned, retired, deceased, expelled, dismissed.
-- Add a `today` field as `census_date` for stamping the collection date.
+- Use `text` for identifiers, phones, serial numbers, and account numbers. Verify that export and import preserve them as text too.
+- Match every inline select to a choice list. Keep names stable and unique where required, with choice names unique within their list.
+- Pair every group and repeat opener with its matching end row.
+- Use matching language suffixes for labels, hints, and constraint messages. Give each constraint an actionable message.
+- Guard comparisons with optional fields. Keep visibility and requiredness separate.
 
-## Output format
+## Deliver the requested artifact
 
-Deliver three TSV blocks (survey, choices, settings) that the user
-pastes into Excel. Label each block clearly.
+For a review, report the findings and evidence. For an edit, deliver the revised XLSForm workbook when file tools are available. For text-only handoff, use separate TSV blocks for the sheets. Name the artifact version and verification scope. Deploy only within the authorized release task.

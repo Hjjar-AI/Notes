@@ -19,6 +19,8 @@ Where access or execution depends on current authorization, describe the boundar
 
 ## Leave a checkable handoff
 
+For work that changes across rounds of files, examples, and owner comments, use the [iterative artifact review](iterative-artifact-review.md) to track the baseline and approved edits.
+
 Record starting and current revision, working changes, evidence path and scope, blocking prerequisite, and the smallest next action. Tie each pass to the artifact and environment actually inspected. For a mixed failure, preserve the earliest failing step, completed results and the missing cases. Mention separately if the fix was only written, the retry ran, or the next acceptance step requires a person.
 
 Example using synthetic values.

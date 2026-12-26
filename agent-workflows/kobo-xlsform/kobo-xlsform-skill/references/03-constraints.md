@@ -15,8 +15,7 @@ The `constraint` column rejects data that doesn't pass. `constraint_message` sho
 
 ### Critical: use `text` type for all IDs
 
-Never use `integer` for numbers that may have leading zeros or exceed 15 digits.
-Excel treats numbers >15 digits as text anyway, but integer type strips leading zeros.
+Use text for identifiers that may contain leading zeros or more than 15 digits. Verify that the spreadsheet import keeps the column as text. Numeric conversion can strip leading zeros and lose significant digits.
 
 ## Range constraints
 
@@ -37,20 +36,10 @@ Excel treats numbers >15 digits as text anyway, but integer type strips leading 
 
 ## Date order validation
 
-Enforce logical sequence:
+Apply the ordering required by the process. For example, if an inspection must follow delivery when both dates are known, a constraint on `inspection_date` can accept a blank delivery date:
 
 ```
-birth_date < first_contract_date <= appointment_date <= start_date <= today()
-```
-
-Example constraint on `appointment_date`:
-```
-. >= ${first_contract_date} and . <= ${start_date}
-```
-
-Example constraint on `birth_date`:
-```
-. < ${first_contract_date}
+. <= today() and (${delivery_date} = '' or . >= ${delivery_date})
 ```
 
 ## Conditional required
@@ -89,13 +78,13 @@ string-length(.) <= 50         → at most 50 characters
 ## Full constraint_message examples
 
 ```
-constraint: ^[0-9]{11}$
+constraint: regex(., '^[0-9]{11}$')
 constraint_message: الرقم الوطني يجب أن يكون 11 رقماً بالضبط
 
-constraint: ^09[0-9]{8}$
+constraint: regex(., '^09[0-9]{8}$')
 constraint_message: الرقم يجب أن يبدأ بـ 09 ويتكون من 10 أرقام
 
-constraint: ^[0-9]{16}$
+constraint: regex(., '^[0-9]{16}$')
 constraint_message: الرقم يجب أن يكون 16 رقماً بالضبط بدون مسافات
 
 constraint: . <= today()
