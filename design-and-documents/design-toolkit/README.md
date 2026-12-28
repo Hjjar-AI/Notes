@@ -36,6 +36,9 @@ Domain knowledge Claude uses automatically when relevant:
 | `accessibility-review` | Audit designs and code for WCAG 2.1 AA compliance |
 | `user-research` | Plan, conduct, and synthesize user research — interviews, surveys, usability testing |
 | `design-handoff` | Create comprehensive developer handoff documentation from designs |
+| [miyaar-visual-identity](skills/miyaar-visual-identity/SKILL.md) | Apply the specific Syrian MIYAAR visual identity with extracted tokens, RTL/LTR guidance, and an offline token builder |
+
+The [MIYAAR package](skills/miyaar-visual-identity/README.md) is a source-specific preset, not a generic or government-endorsed design standard. Its README and source reference carry the attribution, extraction limits, and license caveat.
 
 ## Example Workflows
 

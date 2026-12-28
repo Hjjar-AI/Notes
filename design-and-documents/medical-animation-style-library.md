@@ -4,11 +4,11 @@ title: Medical video style library
 
 # Medical video style library
 
-Supplied on 23 December 2026. Timings describe that project's edits. The pharmacology was checked against the linked sources on the same day; see [Pharmacology check](#pharmacology-check). [Design and documents](README.md)
+Supplied on 23 December 2026. Timings describe that project's edits. The pharmacology was checked against the linked sources on the same day; see [Pharmacology check](#pharmacology-check). The modern-design suggestions below are synthetic starting points added on 28 December 2026, not source-verified medical claims. [Design and documents](README.md)
 
 Use this guide to choose the look, motion, and format for your next video. Pick an option for the decisions you care about. The suggested starting points reflect the preferences established in the mirtazapine project and can be adapted to a new topic.
 
-[Choose a direction](#choose-a-direction) · [Plan the scene](#plan-the-scene) · [Art direction](#art-direction) · [Movement and timing](#movement-and-timing) · [On-screen text](#on-screen-text) · [Sound and export](#sound-and-export) · [Fill-in brief](#fill-in-brief) · [Previous videos](#previous-videos)
+[Choose a direction](#choose-a-direction) · [Modern design directions](#modern-design-directions) · [Plan the scene](#plan-the-scene) · [Art direction](#art-direction) · [Movement and timing](#movement-and-timing) · [On-screen text](#on-screen-text) · [Sound and export](#sound-and-export) · [Fill-in brief](#fill-in-brief) · [Previous videos](#previous-videos)
 
 ## Choose a direction
 
@@ -23,6 +23,32 @@ Pick a visual direction, then choose individual details from the sections below.
 | The look of the supplied reference | **Matte side-on** | Horizontal framing, muted shades, soft backgrounds, and gentle docking cues. Reference (`IMG_4546.mp4`) · Matte side-on example (`mirtazapine-alpha2-matte-ar.mp4`) |
 
 **Suggested starting direction for this series.** Responsive cutaway with navy atmosphere, clearly curved membranes, rounded receptor lobes, recognizable molecular scaffolds, and a stable camera. Keep the 1.5× action timing and pace the Arabic captions independently.
+
+## Modern design directions
+
+These optional directions are for a new visual treatment, not a replacement for the anatomy, causal order, evidence, or accessibility rules in this guide. Choose one coherent direction and keep the same visual language across scenes.
+
+| Direction | Visual recipe | Motion recipe | Best for | Watch for |
+| --- | --- | --- | --- | --- |
+| **Soft editorial glass** | A restrained gradient background, frosted caption panels, fine borders, and soft shadows. Keep the diagram itself sharp and the text on a solid panel. | Use short opacity fades and a slow, single camera drift. Avoid bouncing cards or repeated pulsing. | A polished introduction where a few structures need clear separation. | Blur and transparency can reduce contrast; test the actual caption background and smallest text. |
+| **Clean schematic** | Crisp outlines, a quiet grid, generous spacing, and one accent color. Use rounded but not excessive corners. | Animate only the active pathway or state change; use straight cuts between labeled views. | Mechanism explainers where precision matters more than cinematic depth. | Do not let decorative grids or shadows compete with leader lines and molecule shapes. |
+| **Cinematic depth** | Soft background haze, a cool rim light, and two or three depth cues. Keep the binding pocket and labels in focus. | Use a slow push-in for an establishing shot and lock the camera during the key interaction. | A wide anatomical view that benefits from atmosphere. | Avoid shallow focus on the structure being explained and avoid motion that hides the causal sequence. |
+| **Light editorial** | A light neutral background, dark text, muted surface cards, and a single saturated accent for the active element. | Use gentle fades and short highlights; keep the ending on a readable summary card. | Presentations and lighter-brand contexts. | Check contrast in both the illustration and caption areas; a light palette is not automatically accessible. |
+
+### Synthetic modern preset
+
+Use these values only as a starting point for a new design; they are not the source project's palette or a medical standard.
+
+| Role | Synthetic value | Application |
+| --- | --- | --- |
+| Background | `#0B1220` | Deep neutral backdrop with a restrained gradient |
+| Surface | `#111C2E` | Caption panel or card, kept opaque enough for readable text |
+| Primary | `#67E8F9` | Active pathway or key structure |
+| Accent | `#FBBF24` | One secondary emphasis, used sparingly |
+| Primary text | `#F8FAFC` | Titles and captions on the surface |
+| Muted text | `#94A3B8` | Secondary labels, never the only status cue |
+
+A coherent starting system uses an 8 px spacing grid, 20–28 px corner radii, fine borders, and one accent. Use roughly 200–350 ms opacity changes and 400–700 ms camera moves with ease-in-out timing. Avoid rapid flashes, continuous spinning, and decorative movement that does not explain an event. Provide a static summary card or storyboard alternative when reduced motion is needed.
 
 ## Plan the scene
 

@@ -337,3 +337,25 @@ The Cheat Sheet Series index now covers every folder in the library (20 folders)
 | Kotlin roadmap | `developer.android.google.cn/codelabs/…` (unreachable) replaced with `developer.android.com/codelabs/basic-android-kotlin-compose-first-app` (official URL verified, page live) |
 | OWASP web guide | §8 ASVS row + §9 pointer sentence now link the ASVS standalone guide |
 | READMEs | Root README OWASP row + library map count 35 → 36; backend README + security README rows added |
+
+## 2026-12-28 — Reusable agent and skill kit integration
+
+Integrated the supplied reusable agent and skill material into the [agent workflow index](../agent-workflows/README.md) and [document research toolkit](../agent-workflows/document-research-toolkit.md). Generalized business, client, authority, and local-installation wording; split the larger workflows into focused references; added the archiving, cleanup, restructuring, sourcing, balancing, lossless-editing, and safe-delivery skills plus focused roles. Linked the standard-library helpers from [reference scripts](../tools/reference-scripts.md).
+
+Updated the root and agent-workflow indexes and the library file count. Repository link and snippet checks passed. The helper commands were exercised on synthetic fixtures; no live document task or external service was used.
+
+Source: supplied reusable kit; guidance was generalized without a live document task.
+
+## 2026-12-28 — MIYAAR visual identity preset integration
+
+Integrated the supplied Syrian MIYAAR visual identity as the source-specific [MIYAAR skill](../design-and-documents/design-toolkit/skills/miyaar-visual-identity/SKILL.md), with separate token, component, bilingual, source, and verification references. Preserved the raw token, style, component, and button-geometry extracts; regenerated CSS and resolved JSON with an improved offline builder; retained the optional manifest with a marked placeholder icon rather than an invented official logo. Updated the design toolkit, design-and-documents, visual-review, tools, and root indexes.
+
+The builder validated 750 variables across six theme/device combinations and passed synthetic checks for repeatability, missing aliases, cyclic aliases, invalid colors, expected counts, and input-overwrite protection. The raw extract was not modified. Repository link and snippet checks passed; no live Figma inspection, interface rendering, font, device, or assistive-technology test was performed.
+
+Source: MIYAAR by obeida amin, extracted 2026-10-18. The supplied source record's attribution and license discrepancy are preserved in the package; “free” is not treated as a verified legal clearance.
+
+## 2026-12-28 — Medical video style attachment review
+
+Compared the supplied `MED-VIDEO-STYLES.md` with the existing [medical video style library](../design-and-documents/medical-animation-style-library.md). The attachment duplicated the reusable content but reintroduced local video links and omitted the existing metadata and pharmacology check. Kept the library's safer version and added an optional modern-design section with synthetic palette values, restrained motion recipes, and accessibility guidance. Updated the design and visual-review indexes and this source record.
+
+No video files were added and no medical claim or pharmacology source was rechecked. The new visual suggestions are synthetic design starting points, not source-verified medical claims.

@@ -15,6 +15,7 @@
 | Configure VS Code, navigate Git in the editor, or use isolated Codex environments | [IDE and workstation setup](ide/README.md) |
 | Host a Python app, rehearse database restore, or package a Windows client | [Deployment and operations](operations/README.md) |
 | Write agent instructions, revise an artifact, review a workflow, or leave a handoff | [Agent workflows](agent-workflows/README.md) |
+| Organize, restructure, source, verify, or deliver a document set | [Agent workflows](agent-workflows/README.md) · [Document research toolkit](agent-workflows/document-research-toolkit.md) |
 | Extract and review study materials or practice case presentations | [Clinical study methods](clinical-study/README.md) |
 | Choose an AI model, check hardware constraints, or find API examples | [AI and local models](ai/README.md) |
 | Design APIs, databases, caching or server-side applications | [Backend development](backend/README.md) |
@@ -52,12 +53,12 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 
 | Folder | Files |
 | --- | --- |
-| [`agent-workflows/`](agent-workflows/README.md) | 71 |
+| [`agent-workflows/`](agent-workflows/README.md) | 120 |
 | [`ai/`](ai/README.md) | 11 |
 | [`android/`](android/README.md) | 29 |
 | [`backend/`](backend/README.md) | 36 |
 | [`clinical-study/`](clinical-study/README.md) | 8 |
-| [`design-and-documents/`](design-and-documents/README.md) | 33 |
+| [`design-and-documents/`](design-and-documents/README.md) | 49 |
 | [`frontend/`](frontend/README.md) | 28 |
 | [`git/`](git/README.md) | 65 |
 | [`hardware/`](hardware/README.md) | 7 |

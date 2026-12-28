@@ -24,6 +24,8 @@ Project sources include ShiftReport design catalog, Mukhtabir theme guidelines a
 | --- | --- |
 | Review the hierarchy and interactions of a screen | [Design critique](design-toolkit/skills/design-critique/SKILL.md) and [accessibility review](design-toolkit/skills/accessibility-review/SKILL.md) |
 | Specify tokens, variants, states and acceptance details | [Design system](design-toolkit/skills/design-system/SKILL.md) and [developer handoff](design-toolkit/skills/design-handoff/SKILL.md) |
+| Apply the specific Syrian MIYAAR identity to Arabic RTL or English LTR interfaces | [MIYAAR visual identity](design-toolkit/skills/miyaar-visual-identity/SKILL.md) |
+| Review medical or scientific motion, captions, and export | [Medical video style library](medical-animation-style-library.md) |
 | Produce labels, instructions and recovery messages | [UX copy](design-toolkit/skills/ux-copy/SKILL.md) |
 | Plan interviews or turn observations into findings | [User research](design-toolkit/skills/user-research/SKILL.md) and [research synthesis](design-toolkit/skills/research-synthesis/SKILL.md) |
 

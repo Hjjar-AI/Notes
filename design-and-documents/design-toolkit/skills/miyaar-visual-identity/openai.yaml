@@ -1,0 +1,14 @@
+interface:
+  display_name: معيار — الهوية البصرية
+  short_description: تطبيق نظام معيار على الواجهات العربية والإنجليزية
+  default_prompt: أنشئ واجهة وفق نظام معيار باستخدام القيم والمكونات المستخرجة من
+    ملف Figma.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
