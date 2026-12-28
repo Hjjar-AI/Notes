@@ -1,0 +1,2370 @@
+[
+  {
+    "page": "->  Media",
+    "id": "284:1337",
+    "top": [
+      {
+        "id": "284:1918",
+        "name": "Media / Flags",
+        "type": "COMPONENT_SET"
+      },
+      {
+        "id": "284:4499",
+        "name": "Media / Payments",
+        "type": "COMPONENT_SET"
+      },
+      {
+        "id": "398:760",
+        "name": "Avatar",
+        "type": "FRAME"
+      }
+    ],
+    "sets": [
+      {
+        "id": "284:1918",
+        "name": "Media / Flags",
+        "description": "Country flags (ISO 3166-1 alpha-2 codes) plus continent/world markers (CAF, CAS, CEU, CNA, COC, CSA, WW). 24×24 rounded.",
+        "properties": {
+          "Country": {
+            "type": "VARIANT",
+            "defaultValue": "RO",
+            "variantOptions": [
+              "AD",
+              "AE",
+              "AF",
+              "AG",
+              "AI",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "AW",
+              "AX",
+              "AZ",
+              "BA",
+              "BB",
+              "BD",
+              "BE",
+              "BF",
+              "BG",
+              "BH",
+              "BI",
+              "BM",
+              "BN",
+              "BR",
+              "BS",
+              "BT",
+              "BW",
+              "BY",
+              "BZ",
+              "CAF",
+              "CAS",
+              "CD",
+              "CEU",
+              "CF",
+              "CG",
+              "CH",
+              "CI",
+              "CL",
+              "CM",
+              "CN",
+              "CNA",
+              "CO",
+              "COC",
+              "CR",
+              "CSA",
+              "CU",
+              "CV",
+              "CY",
+              "CZ",
+              "DE",
+              "DJ",
+              "DK",
+              "DM",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ER",
+              "ES",
+              "ET",
+              "EU",
+              "FI",
+              "FJ",
+              "FK",
+              "FR",
+              "GA",
+              "GB",
+              "GD",
+              "GE",
+              "GG",
+              "GH",
+              "GI",
+              "GM",
+              "GN",
+              "GR",
+              "GT",
+              "GW",
+              "GY",
+              "HK",
+              "HN",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IM",
+              "IN",
+              "IQ",
+              "IR",
+              "IS",
+              "IT",
+              "JE",
+              "JM",
+              "JO",
+              "JP",
+              "KE",
+              "KG",
+              "KH",
+              "KM",
+              "KN",
+              "KP",
+              "KR",
+              "KW",
+              "KY",
+              "KZ",
+              "LA",
+              "LB",
+              "LC",
+              "LI",
+              "LK",
+              "LR",
+              "LS",
+              "LT",
+              "LU",
+              "LV",
+              "LY",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MG",
+              "MK",
+              "ML",
+              "MM",
+              "MN",
+              "MO",
+              "MR",
+              "MS",
+              "MT",
+              "MU",
+              "MV",
+              "MW",
+              "MX",
+              "MY",
+              "MZ",
+              "NA",
+              "NE",
+              "NG",
+              "NI",
+              "NL",
+              "NO",
+              "NP",
+              "NZ",
+              "OM",
+              "PA",
+              "PE",
+              "PF",
+              "PG",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "PW",
+              "PY",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "RW",
+              "SA",
+              "SB",
+              "SC",
+              "SD",
+              "SE",
+              "SG",
+              "SH",
+              "SI",
+              "SK",
+              "SL",
+              "SM",
+              "SN",
+              "SO",
+              "SR",
+              "ST",
+              "SV",
+              "SY",
+              "SZ",
+              "TC",
+              "TD",
+              "TG",
+              "TH",
+              "TJ",
+              "TL",
+              "TN",
+              "TO",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "UG",
+              "US",
+              "UY",
+              "UZ",
+              "VC",
+              "VE",
+              "VG",
+              "VN",
+              "VU",
+              "WS",
+              "WW",
+              "YE",
+              "ZA",
+              "ZM",
+              "ZW",
+              "TZ",
+              "GQ",
+              "AN",
+              "CA",
+              "TM",
+              "BJ",
+              "HT",
+              "FM",
+              "BO"
+            ]
+          }
+        },
+        "count": 215,
+        "samples": [
+          {
+            "id": "284:1919",
+            "name": "Country=MG",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "id": "284:1929",
+            "name": "Country=RO",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "id": "284:1936",
+            "name": "Country=TZ",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "284:4499",
+        "name": "Media / Payments",
+        "description": "Payment method logos (cards and wallets) for checkout and billing UI.",
+        "properties": {
+          "Size": {
+            "type": "VARIANT",
+            "defaultValue": "sm",
+            "variantOptions": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "Payment method": {
+            "type": "VARIANT",
+            "defaultValue": "Visa",
+            "variantOptions": [
+              "Amazon",
+              "ApplePay",
+              "Bitcoin",
+              "Etherium",
+              "GooglePay",
+              "JCB",
+              "Mastercard",
+              "PayPal",
+              "Payoneer",
+              "Shop Pay",
+              "Skrill",
+              "Stripe",
+              "Visa",
+              "shamcash",
+              "syriatel cash",
+              "MTN Cash"
+            ]
+          }
+        },
+        "count": 48,
+        "samples": [
+          {
+            "id": "284:4500",
+            "name": "Size=sm, Payment method=JCB",
+            "w": 34,
+            "h": 24
+          },
+          {
+            "id": "284:4505",
+            "name": "Size=md, Payment method=JCB",
+            "w": 46,
+            "h": 32
+          },
+          {
+            "id": "284:4510",
+            "name": "Size=lg, Payment method=JCB",
+            "w": 58,
+            "h": 40
+          }
+        ]
+      }
+    ],
+    "single": [],
+    "singleCount": 0,
+    "notes": []
+  },
+  {
+    "page": "-> Card",
+    "id": "337:969",
+    "top": [
+      {
+        "id": "337:970",
+        "name": "header",
+        "type": "INSTANCE"
+      },
+      {
+        "id": "357:1610",
+        "name": "Card",
+        "type": "COMPONENT_SET"
+      },
+      {
+        "id": "2034:1265",
+        "name": "Service Card",
+        "type": "COMPONENT_SET"
+      },
+      {
+        "id": "2040:17826",
+        "name": "Documentation",
+        "type": "FRAME"
+      },
+      {
+        "id": "2093:2424",
+        "name": "Documentation",
+        "type": "FRAME"
+      }
+    ],
+    "sets": [
+      {
+        "id": "357:1610",
+        "name": "Card",
+        "description": "Content container with optional image, icon, tags, title, description, information row, link and two buttons. Vertical or horizontal; Default/Hover/Focused/Disabled; RTL.",
+        "properties": {
+          "Image#357:0": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Icon#357:1": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Tags#357:2": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Link#357:3": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Two Buttons#358:3": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Title#543:0": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Description#543:17": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Information#573:0": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "RTL": {
+            "type": "VARIANT",
+            "defaultValue": "True",
+            "variantOptions": [
+              "False",
+              "True"
+            ]
+          },
+          "Orientation": {
+            "type": "VARIANT",
+            "defaultValue": "Vertical",
+            "variantOptions": [
+              "Horizontal",
+              "Vertical"
+            ]
+          },
+          "State": {
+            "type": "VARIANT",
+            "defaultValue": "Disabled",
+            "variantOptions": [
+              "Default",
+              "Hover",
+              "Focused",
+              "Disabled"
+            ]
+          }
+        },
+        "count": 16,
+        "samples": [
+          {
+            "id": "358:3182",
+            "name": "RTL=False, Orientation=Horizontal, State=Default",
+            "w": 675,
+            "h": 348
+          },
+          {
+            "id": "543:3909",
+            "name": "RTL=False, Orientation=Horizontal, State=Focused",
+            "w": 675,
+            "h": 348
+          },
+          {
+            "id": "543:4001",
+            "name": "RTL=False, Orientation=Horizontal, State=Hover",
+            "w": 675,
+            "h": 348
+          }
+        ]
+      },
+      {
+        "id": "2034:1265",
+        "name": "Service Card",
+        "description": "Card for an e-service in a services catalogue: icon, category tag, title, description, duration · fee · channel, details link and &quot;Start service&quot; button. States: Default, Hover. Supports RTL.",
+        "properties": {
+          "Tag#2034:5": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Meta#2034:10": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Description#2034:15": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "State": {
+            "type": "VARIANT",
+            "defaultValue": "Default",
+            "variantOptions": [
+              "Default",
+              "Hover",
+              "Focused",
+              "Disabled"
+            ]
+          },
+          "RTL": {
+            "type": "VARIANT",
+            "defaultValue": "False",
+            "variantOptions": [
+              "False",
+              "True"
+            ]
+          }
+        },
+        "count": 8,
+        "samples": [
+          {
+            "id": "2034:1135",
+            "name": "State=Default, RTL=False",
+            "w": 360,
+            "h": 289
+          },
+          {
+            "id": "2040:18215",
+            "name": "State=Hover, RTL=False",
+            "w": 360,
+            "h": 289
+          },
+          {
+            "id": "2034:1177",
+            "name": "State=Focused, RTL=False",
+            "w": 360,
+            "h": 289
+          }
+        ]
+      }
+    ],
+    "single": [],
+    "singleCount": 0,
+    "notes": [
+      "ارشادات",
+      "استخدم بطاقة الخدمة في دليل الخدمات وصفحات الجهات لعرض المعلومات الأساسية التي يحتاجها المواطن قبل البدء.",
+      "الأحوال المدنية",
+      "إصدار شهادة ميلاد",
+      "اطلب شهادة ميلاد رسمية إلكترونياً واستلمها من أقرب مكتب للأحوال المدنية.",
+      "إلكترونية",
+      "5,000 ل.س",
+      "في نفس اليوم",
+      "ابدأ الخدمة",
+      "تفاصيل الخدمة",
+      "تطبيقات صحيحة",
+      "المعلومات الأساسية",
+      "اعرض مدة إنجاز الخدمة والرسوم وطريقة التقديم بشكل واضح.",
+      "زر واحد",
+      "زر رئيسي واحد \"ابدأ الخدمة\" ورابط ثانوي للتفاصيل.",
+      "الشبكة",
+      "اعرض البطاقات في شبكة من 3 أعمدة على الشاشات الكبيرة وعمود واحد على الموبايل.",
+      "تجنّب",
+      "لا تكتب وصفاً طويلاً؛ جملة أو جملتان كافيتان.",
+      "استخدم",
+      "اعرض الخدمات الأكثر طلباً في الصفحة الرئيسية.",
+      "ارشادات",
+      "تجمع البطاقة محتوى مترابطاً حول موضوع واحد , خبر أو خدمة أو إجراء , وتتيح الانتقال إلى التفاصيل.",
+      "النص هنا",
+      "هنا فقرة توضع لتوضيح النص البطاقة استبدله حسب المطلوب ",
+      "8 ديسمبر , 2024",
+      "حمزة الخطيب",
+      "الاسم",
+      "الاسم",
+      "الاسم",
+      "الاسم",
+      "الاســم",
+      "الاســم",
+      "تطبيقات صحيحة",
+      "موضوع واحد",
+      "كل بطاقة تعرض موضوعاً واحداً بعنوان واضح ووصف قصير وإجراء رئيسي واحد.",
+      "منطقة النقر",
+      "إذا كانت البطاقة قابلة للنقر فاجعل مساحتها كاملة منطقة نقر، ولا تضع داخلها أكثر من رابطين.",
+      "الحد أو الظل",
+      "حسب مبادئ معيار استخدم حداً بلون Border/subtle للبطاقات الثابتة، والظل shadow-300 للبطاقات القابلة للنقر فقط.",
+      "الشبكة",
+      "رتّب البطاقات في شبكة متساوية الارتفاع، وبنفس ترتيب العناصر داخل كل بطاقة.",
+      "الصور",
+      "استخدم صوراً بنفس النسبة في جميع البطاقات، وأضف لها نصاً بديلاً.",
+      "تجنّب",
+      "لا تملأ البطاقة بنص طويل؛ انقل التفاصيل إلى صفحة مستقلة.",
+      "استخدم",
+      "اجعل العنوان أول ما يُقرأ في البطاقة."
+    ]
+  },
+  {
+    "page": "-> Input",
+    "id": "258:1001",
+    "top": [
+      {
+        "id": "267:2220",
+        "name": ".Input / Base",
+        "type": "COMPONENT_SET"
+      },
+      {
+        "id": "272:11808",
+        "name": "Input",
+        "type": "COMPONENT_SET"
+      },
+      {
+        "id": "294:4803",
+        "name": "header",
+        "type": "INSTANCE"
+      },
+      {
+        "id": "293:4293",
+        "name": "Documentation",
+        "type": "FRAME"
+      },
+      {
+        "id": "434:4587",
+        "name": "Input / Label",
+        "type": "COMPONENT_SET"
+      }
+    ],
+    "sets": [
+      {
+        "id": "267:2220",
+        "name": ".Input / Base",
+        "description": "Private base layout used to build every Input type. Edit here to change all inputs; do not use directly.",
+        "properties": {
+          "Primary Icon#290:0": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Secondary Icon#290:9": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Secondary Icon List#290:18": {
+            "type": "INSTANCE_SWAP",
+            "defaultValue": "48:2699",
+            "preferredValues": [
+              {
+                "type": "COMPONENT_SET",
+                "key": "4e28a72bf5a2c89864ea88497325a9be28033edc"
+              }
+            ]
+          },
+          "Primary Icon List#290:27": {
+            "type": "INSTANCE_SWAP",
+            "defaultValue": "49:8289",
+            "preferredValues": [
+              {
+                "type": "COMPONENT_SET",
+                "key": "aa0fc746709c4a780d782516a323a5c34ff99e6b"
+              }
+            ]
+          },
+          "Flag#290:36": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Flag Icon#290:45": {
+            "type": "INSTANCE_SWAP",
+            "defaultValue": "284:3355",
+            "preferredValues": [
+              {
+                "type": "COMPONENT_SET",
+                "key": "fe7db3c00062f5542a74303e798387ceb7503641"
+              }
+            ]
+          },
+          "Secondary Text#290:54": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Placeholder#290:63": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Helper#290:72": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Cursor#290:81": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Label#290:90": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Media#290:99": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Media List#290:108": {
+            "type": "INSTANCE_SWAP",
+            "defaultValue": "284:5508",
+            "preferredValues": [
+              {
+                "type": "COMPONENT_SET",
+                "key": "435946214ce79b88d48fb8cf4b9b8d4ddc4ade52"
+              }
+            ]
+          },
+          "Type": {
+            "type": "VARIANT",
+            "defaultValue": "Input 1",
+            "variantOptions": [
+              "Input 1",
+              "Input 1 RTL",
+              "Input 2",
+              "Input 2 RTL",
+              "Input 3",
+              "Input 3 RTL",
+              "Input 4",
+              "Input 4 RTL"
+            ]
+          }
+        },
+        "count": 8,
+        "samples": [
+          {
+            "id": "262:24256",
+            "name": "Type=Input 1",
+            "w": 375,
+            "h": 96
+          },
+          {
+            "id": "267:2221",
+            "name": "Type=Input 1 RTL",
+            "w": 375,
+            "h": 94
+          },
+          {
+            "id": "286:3927",
+            "name": "Type=Input 2",
+            "w": 375,
+            "h": 96
+          }
+        ]
+      },
+      {
+        "id": "272:11808",
+        "name": "Input",
+        "description": "Text field with 10 types (Password, Card, Copy, Link, Money, Name, Phone, Date, Textarea, Search) and 6 states (Default, Focused, Typing, Active, Disabled, Destructive). Supports RTL.",
+        "properties": {
+          "Status": {
+            "type": "VARIANT",
+            "defaultValue": "Default",
+            "variantOptions": [
+              "Default",
+              "Focused",
+              "Typing",
+              "Active",
+              "Disabled",
+              "Destructive"
+            ]
+          },
+          "Type": {
+            "type": "VARIANT",
+            "defaultValue": "Name",
+            "variantOptions": [
+              "Password",
+              "Card",
+              "Copy",
+              "Link",
+              "Money",
+              "Name",
+              "Phone",
+              "Date",
+              "Textarea",
+              "Search"
+            ]
+          },
+          "RTL": {
+            "type": "VARIANT",
+            "defaultValue": "False",
+            "variantOptions": [
+              "False",
+              "True"
+            ]
+          }
+        },
+        "count": 120,
+        "samples": [
+          {
+            "id": "272:11807",
+            "name": "Status=Destructive, Type=Name, RTL=False",
+            "w": 375,
+            "h": 96
+          },
+          {
+            "id": "294:6030",
+            "name": "Status=Destructive, Type=Search, RTL=False",
+            "w": 375,
+            "h": 44
+          },
+          {
+            "id": "289:4610",
+            "name": "Status=Destructive, Type=Money, RTL=False",
+            "w": 375,
+            "h": 96
+          }
+        ]
+      },
+      {
+        "id": "434:4587",
+        "name": "Input / Label",
+        "description": "Form field label with optional required star (*). Supports RTL.",
+        "properties": {
+          "RTL": {
+            "type": "VARIANT",
+            "defaultValue": "False",
+            "variantOptions": [
+              "False",
+              "True"
+            ]
+          },
+          "Star": {
+            "type": "VARIANT",
+            "defaultValue": "True",
+            "variantOptions": [
+              "True",
+              "False"
+            ]
+          }
+        },
+        "count": 4,
+        "samples": [
+          {
+            "id": "434:4586",
+            "name": "RTL=False, Star=True",
+            "w": 42,
+            "h": 20
+          },
+          {
+            "id": "434:4588",
+            "name": "RTL=False, Star=False",
+            "w": 32,
+            "h": 20
+          },
+          {
+            "id": "434:4585",
+            "name": "RTL=True, Star=True",
+            "w": 74,
+            "h": 20
+          }
+        ]
+      }
+    ],
+    "single": [],
+    "singleCount": 0,
+    "notes": [
+      "ارشادات",
+      "تستخدم حقول الإدخال من اجل إدخال النص للحصول على البيانات من المستخدمين.\r",
+      "تطبيقات صحيحة",
+      "تتيح حقول الإدخال للمستخدمين إدخال نص في واجهة المستخدم. تظهر عادةً في نماذج تسجيل الدخول وغيرها...",
+      "استخدم التسميات للحقول",
+      "استخدم “اسم الحقل” في جميع الحقول التي تطلب معلومات دقيقة حتي يتمكن المستخدم من فهم المغزة من هذا الحقل",
+      "*",
+      "ادخل الاسم",
+      "اكتب الاسم والكنية ",
+      "الاسم الكامل",
+      "اجعل التسميات قصيرة وواضحة, لا ينبغي أن تمتد على عدة أسطر.\r",
+      "*",
+      "رقم الهاتف",
+      "+963",
+      "اكتب هنا...",
+      "*",
+      " ادخل رقم هاتفك المكون من 10 ارقام",
+      "+963",
+      "اكتب هنا...",
+      "استخدم النص المساعد",
+      "استخدم النص المساعد في حال وجود خطاء ما, او من اجل توضيح اكثر لما هوا مطلوب من هذا الحقل ",
+      "*",
+      "كلمة المرور",
+      "اكتب الاسم والكنية ",
+      "يجب ان تتكون كلمة السر من 8 محارف او اكثر",
+      "*",
+      "كلمة المرور",
+      "الاسم الكامل",
+      "*",
+      "كلمة المرور",
+      "اكتب الاسم والكنية ",
+      "يجب ان تتكون كلمة السر من 8 محارف او اكثر",
+      "الاسم الكامل",
+      "ايقونات",
+      "اجعل الايقونات معبرة عن المغزى من الحقل وتوصل المعنى بمجرد النظر للايقونة",
+      "هل تبحث عن شيء...",
+      "هل تبحث عن شيء..."
+    ]
+  },
+  {
+    "page": "-> Tabs",
+    "id": "2029:2",
+    "top": [
+      {
+        "id": "2029:388",
+        "name": "Tabs",
+        "type": "COMPONENT_SET"
+      },
+      {
+        "id": "2029:389",
+        "name": "Master frame",
+        "type": "FRAME"
+      },
+      {
+        "id": "2029:390",
+        "name": "header",
+        "type": "INSTANCE"
+      },
+      {
+        "id": "2029:432",
+        "name": "Documentation",
+        "type": "FRAME"
+      }
+    ],
+    "sets": [
+      {
+        "id": "2029:388",
+        "name": "Tabs",
+        "description": "Switches between related views on the same page. Styles: Line and Pill. First tab active by default; swap any tab state on the instance. Supports RTL (tabs start from the right).",
+        "properties": {
+          "Style": {
+            "type": "VARIANT",
+            "defaultValue": "Line",
+            "variantOptions": [
+              "Line",
+              "Pill"
+            ]
+          },
+          "RTL": {
+            "type": "VARIANT",
+            "defaultValue": "False",
+            "variantOptions": [
+              "False",
+              "True"
+            ]
+          }
+        },
+        "count": 4,
+        "samples": [
+          {
+            "id": "2029:325",
+            "name": "Style=Line, RTL=False",
+            "w": 560,
+            "h": 47
+          },
+          {
+            "id": "2029:343",
+            "name": "Style=Pill, RTL=False",
+            "w": 375,
+            "h": 48
+          },
+          {
+            "id": "2029:369",
+            "name": "Style=Line, RTL=True",
+            "w": 560,
+            "h": 47
+          }
+        ]
+      },
+      {
+        "id": "2029:199",
+        "name": ".Tabs / Item",
+        "description": "Private tab used inside Tabs. Styles: Line (underline indicator) and Pill (segmented). States: Default, Hover, Active, Disabled. Optional icon and count badge.",
+        "properties": {
+          "Icon#2029:0": {
+            "type": "BOOLEAN",
+            "defaultValue": false
+          },
+          "Badge#2029:17": {
+            "type": "BOOLEAN",
+            "defaultValue": false
+          },
+          "Icon Swap#2029:34": {
+            "type": "INSTANCE_SWAP",
+            "defaultValue": "49:4746",
+            "preferredValues": []
+          },
+          "Style": {
+            "type": "VARIANT",
+            "defaultValue": "Line",
+            "variantOptions": [
+              "Line",
+              "Pill"
+            ]
+          },
+          "State": {
+            "type": "VARIANT",
+            "defaultValue": "Default",
+            "variantOptions": [
+              "Default",
+              "Hover",
+              "Active",
+              "Disabled"
+            ]
+          },
+          "RTL": {
+            "type": "VARIANT",
+            "defaultValue": "False",
+            "variantOptions": [
+              "False",
+              "True"
+            ]
+          }
+        },
+        "count": 16,
+        "samples": [
+          {
+            "id": "2029:79",
+            "name": "Style=Line, State=Default, RTL=False",
+            "w": 33,
+            "h": 46
+          },
+          {
+            "id": "2029:88",
+            "name": "Style=Line, State=Hover, RTL=False",
+            "w": 33,
+            "h": 46
+          },
+          {
+            "id": "2029:97",
+            "name": "Style=Line, State=Active, RTL=False",
+            "w": 33,
+            "h": 46
+          }
+        ]
+      }
+    ],
+    "single": [],
+    "singleCount": 0,
+    "notes": [
+      "ارشادات",
+      "استخدم التبويبات لتنظيم محتوى مترابط في صفحة واحدة، مثل تفاصيل الخدمة: نظرة عامة، المتطلبات، الرسوم، الأسئلة الشائعة.",
+      "الأسئلة الشائعة",
+      "الوثائق",
+      "الخدمات",
+      "نظرة عامة",
+      "تطبيقات صحيحة",
+      "عناوين قصيرة",
+      "استخدم كلمة أو كلمتين لكل تبويب، وتجنّب تكرار الكلمات بين التبويبات.",
+      "عدد محدود",
+      "من 2 إلى 6 تبويبات؛ إذا زاد العدد استخدم القائمة الجانبية أو Select.",
+      "الاتجاه",
+      "في الواجهة العربية يبدأ التبويب الأول من اليمين.",
+      "تجنّب",
+      "لا تستخدم التبويبات لخطوات متسلسلة يجب إكمالها بالترتيب؛ استخدم Stepper.",
+      "استخدم",
+      "قسّم صفحة تفاصيل الخدمة إلى تبويبات بدل صفحة طويلة جداً."
+    ]
+  },
+  {
+    "page": "-> Tag",
+    "id": "316:4566",
+    "top": [
+      {
+        "id": "316:4938",
+        "name": "header",
+        "type": "INSTANCE"
+      },
+      {
+        "id": "316:4939",
+        "name": "Documentation",
+        "type": "FRAME"
+      },
+      {
+        "id": "316:8802",
+        "name": "ROW",
+        "type": "FRAME"
+      },
+      {
+        "id": "316:22335",
+        "name": "Tag",
+        "type": "COMPONENT_SET"
+      }
+    ],
+    "sets": [
+      {
+        "id": "316:22335",
+        "name": "Tag",
+        "description": "Status/category label. Hierarchy: Filled, Secondary, Outlined × 7 colors × 3 sizes.",
+        "properties": {
+          "Hierarchy": {
+            "type": "VARIANT",
+            "defaultValue": "Filled",
+            "variantOptions": [
+              "Filled",
+              "Secondary",
+              "Outlined"
+            ]
+          },
+          "Color": {
+            "type": "VARIANT",
+            "defaultValue": "Primary",
+            "variantOptions": [
+              "Gray",
+              "Green",
+              "Primary",
+              "Red",
+              "Yellow",
+              "Gold",
+              "Blue"
+            ]
+          },
+          "Size": {
+            "type": "VARIANT",
+            "defaultValue": "Large",
+            "variantOptions": [
+              "Large",
+              "Medium",
+              "Small"
+            ]
+          }
+        },
+        "count": 63,
+        "samples": [
+          {
+            "id": "316:8827",
+            "name": "Hierarchy=Filled, Color=Primary, Size=Large",
+            "w": 103,
+            "h": 28
+          },
+          {
+            "id": "316:8829",
+            "name": "Hierarchy=Filled, Color=Primary, Size=Medium",
+            "w": 88,
+            "h": 24
+          },
+          {
+            "id": "316:8831",
+            "name": "Hierarchy=Filled, Color=Primary, Size=Small",
+            "w": 80,
+            "h": 20
+          }
+        ]
+      }
+    ],
+    "single": [
+      {
+        "id": "316:8803",
+        "name": ".Tag / Style / Large",
+        "description": "Private size master for Tag — do not use directly."
+      },
+      {
+        "id": "316:8808",
+        "name": ".Tag / Style / Medium",
+        "description": "Private size master for Tag — do not use directly."
+      },
+      {
+        "id": "316:8813",
+        "name": ".Tag / Style / Small",
+        "description": "Private size master for Tag — do not use directly."
+      }
+    ],
+    "singleCount": 3,
+    "notes": [
+      "ارشادات",
+      "استخدم التسميات التوضيحية  لوضع علامات على العناصر أو تصنيفها كفئات أو تنظيمها.",
+      "تطبيقات صحيحة",
+      "استخدم كلميتن او اقل",
+      "في التسميات التوصيحية يكتب كلميتن او اقل وذلك توضيح وتسليط الضوء على شيئ مهم",
+      "ابحث عن شيئ",
+      "الكتب",
+      "العلوم",
+      "الموسيقى",
+      "اضف هنا",
+      "ابحث عن شيئ",
+      "علوم الادراة والمحاسبة",
+      "الموسيقى المميزة"
+    ]
+  },
+  {
+    "page": "-> Toast",
+    "id": "2033:2",
+    "top": [
+      {
+        "id": "2033:161",
+        "name": "Toast",
+        "type": "COMPONENT_SET"
+      },
+      {
+        "id": "2033:238",
+        "name": "header",
+        "type": "INSTANCE"
+      },
+      {
+        "id": "2033:265",
+        "name": "Documentation",
+        "type": "FRAME"
+      }
+    ],
+    "sets": [
+      {
+        "id": "2033:161",
+        "name": "Toast",
+        "description": "Temporary notification that appears after an action and disappears automatically. Types: Success, Error, Warning, Info. Optional description, action link and close button. Supports RTL.",
+        "properties": {
+          "Description#2033:0": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Action#2033:9": {
+            "type": "BOOLEAN",
+            "defaultValue": false
+          },
+          "Close#2033:18": {
+            "type": "BOOLEAN",
+            "defaultValue": true
+          },
+          "Type": {
+            "type": "VARIANT",
+            "defaultValue": "Success",
+            "variantOptions": [
+              "Success",
+              "Error",
+              "Warning",
+              "Info"
+            ]
+          },
+          "RTL": {
+            "type": "VARIANT",
+            "defaultValue": "False",
+            "variantOptions": [
+              "False",
+              "True"
+            ]
+          }
+        },
+        "count": 8,
+        "samples": [
+          {
+            "id": "2033:83",
+            "name": "Type=Success, RTL=False",
+            "w": 380,
+            "h": 98
+          },
+          {
+            "id": "2033:94",
+            "name": "Type=Error, RTL=False",
+            "w": 380,
+            "h": 78
+          },
+          {
+            "id": "2033:105",
+            "name": "Type=Warning, RTL=False",
+            "w": 380,
+            "h": 78
+          }
+        ]
+      }
+    ],
+    "single": [],
+    "singleCount": 0,
+    "notes": [
+      "ارشادات",
+      "استخدم الرسالة المنبثقة لتأكيد نتيجة إجراء قام به المستخدم دون إيقاف عمله. للرسائل الدائمة داخل الصفحة استخدم Alert.",
+      "تم إرسال الطلب",
+      "تم إرسال طلبك رقم 2026-1043 بنجاح.",
+      "تطبيقات صحيحة",
+      "المكان",
+      "تظهر أعلى الشاشة أو أسفلها، في جهة بداية القراءة (اليمين في العربية).",
+      "المدة",
+      "تختفي بعد 6 ثوانٍ تقريباً، ورسائل الخطأ تبقى حتى يغلقها المستخدم.",
+      "نص قصير",
+      "عنوان من 2–4 كلمات ووصف بجملة واحدة.",
+      "تجنّب",
+      "لا تستخدمها لمعلومات مهمة يجب أن يقرأها المستخدم؛ استخدم Alert أو Modal.",
+      "استخدم",
+      "أكّد إرسال الطلب أو حفظ التغييرات أو رفع الملف."
+    ]
+  },
+  {
+    "page": "Thamnel",
+    "id": "2104:4117",
+    "top": [
+      {
+        "id": "2121:2",
+        "name": "Thumbnail",
+        "type": "FRAME"
+      },
+      {
+        "id": "2121:327",
+        "name": "رسالة ترحيبية — Welcome message",
+        "type": "FRAME"
+      },
+      {
+        "id": "2140:10712",
+        "name": "رسالة ترحيبية — Welcome message",
+        "type": "FRAME"
+      }
+    ],
+    "sets": [],
+    "single": [],
+    "singleCount": 0,
+    "notes": []
+  },
+  {
+    "page": "-> Button",
+    "id": "21:569",
+    "setCount": 1,
+    "sets": [
+      {
+        "id": "158:966",
+        "name": "Button",
+        "description": "Primary action control. Hierarchy × Color × Size × State, optional leading/trailing icons, icon-only mode and RTL. Use one Primary button per view.",
+        "count": 480,
+        "properties": {
+          "Size": [
+            "XL",
+            "LG",
+            "MD",
+            "SM",
+            "XS"
+          ],
+          "Color": [
+            "Brand",
+            "Gray"
+          ],
+          "Hierarchy": [
+            "Primary",
+            "Secondary",
+            "Outlined",
+            "Link"
+          ],
+          "State": [
+            "Default",
+            "Hover",
+            "Focused",
+            "Disabled"
+          ],
+          "Icon Only": [
+            "Yes",
+            "No"
+          ],
+          "RTL": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "158:967",
+            "name": "Size=XL, Color=Brand, Hierarchy=Primary, State=Default, Icon Only=No, RTL=False",
+            "w": 173,
+            "h": 60
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "ارشادات",
+      "يتم استخدام الازراز من اجل فعل يريد المستخدم من القيام به",
+      "متغيرات الزرار\r",
+      "لكل تصميم من الازرار وظيفة محددة، ويشير كل تصميم إلى قوة نوع الفعل، من المهم تطبيق هذه الأزرار المختلفة بشكل متسق في جميع المنتجات، بحيث تؤدي وظيفتها على أكمل وجه.\r",
+      "زر رابـــط",
+      "زر بإطـــار",
+      "الفعل الثانوي",
+      "الفعل الرئيسي",
+      "تطبيقات صحيحة",
+      "إنه جزء أساسي من الواجهات، يحتاج المستخدمون إلى الضغط على الزر لتنفيذ الإجراء المطلوب منهم. إليك بعض أفضل التطبيقات التي يجب مراعاتها عند تصميم الأزرار.\r",
+      "لا تستخدم زرين رئيسيين في مجموعة واحدة",
+      "يمكن استخدام زر رئيسي مع أزرار  “ ثانوية “ او “ اطار” من اجل تركيز المستخدم على الفعل الرئيسي فقط",
+      "هذا فقط عنوان رئيسي في هذا المكان",
+      "هذا فقط فقرة قصيرة في هذا المكان من اجل اختبار اللون الحجم وموقع",
+      "الفعل الثانوي",
+      "الفعل الرئيسي",
+      "هذا فقط عنوان رئيسي في هذا المكان",
+      "هذا فقط فقرة قصيرة في هذا المكان من اجل اختبار اللون الحجم وموقع",
+      "الفعل الرئيسي",
+      "الفعل الرئيسي",
+      "محاذات اليمين واليسار",
+      "قي حال كان التصميم باللغة العربية فان ازرار الفعل الرئيسي تكون في اليمين وباقي انواع الازرار في اليسار",
+      "هذا فقط عنوان رئيسي في هذا المكان",
+      "هذا فقط فقرة قصيرة في هذا المكان من اجل اختبار اللون الحجم وموقع",
+      "الاســم",
+      "الاســم",
+      "هذا فقط عنوان رئيسي في هذا المكان",
+      "هذا فقط فقرة قصيرة في هذا المكان من اجل اختبار اللون الحجم وموقع",
+      "الاســم",
+      "الاســم",
+      "محاذات الوسط",
+      "حاليا لايوجد اي نوع صحيح لموضع النص في المنتصف ولكن كن حذرن ان لاتستخدم ازرار من نفس النوع وحاول ان تكون بتسلسل هرمي واضح للمستخدم",
+      "هذا فقط عنوان رئيسي في هذا المكان",
+      "هذا فقط فقرة قصيرة في هذا المكان من اجل اختبار اللون الحجم وموقع",
+      "الاســم",
+      "الاســم"
+    ]
+  },
+  {
+    "page": "-> icon",
+    "id": "34:1083",
+    "setCount": 1247,
+    "sets": [
+      {
+        "id": "47:2168",
+        "name": "arrow-down",
+        "description": "arrow-down icon (24×24). Keywords: arrow down. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "True",
+            "False"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2169",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2223",
+        "name": "arrow-left",
+        "description": "arrow-left icon (24×24). Keywords: arrow left. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2224",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2298",
+        "name": "arrow-up",
+        "description": "arrow-up icon (24×24). Keywords: arrow up. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2299",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2258",
+        "name": "arrow-right",
+        "description": "arrow-right icon (24×24). Keywords: arrow right. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2259",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2253",
+        "name": "arrow-right-down",
+        "description": "arrow-right-down icon (24×24). Keywords: arrow right down. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2254",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2268",
+        "name": "arrow-right-up",
+        "description": "arrow-right-up icon (24×24). Keywords: arrow right up. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2269",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2238",
+        "name": "arrow-left-up",
+        "description": "arrow-left-up icon (24×24). Keywords: arrow left up. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2239",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2218",
+        "name": "arrow-left-down",
+        "description": "arrow-left-down icon (24×24). Keywords: arrow left down. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2219",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2173",
+        "name": "arrow-down-s",
+        "description": "arrow-down-s icon (24×24). Keywords: arrow down s. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2174",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2263",
+        "name": "arrow-right-s",
+        "description": "arrow-right-s icon (24×24). Keywords: arrow right s. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2264",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2233",
+        "name": "arrow-left-s",
+        "description": "arrow-left-s icon (24×24). Keywords: arrow left s. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2234",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2213",
+        "name": "arrow-left-double",
+        "description": "arrow-left-double icon (24×24). Keywords: arrow left double. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2214",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2163",
+        "name": "arrow-down-double",
+        "description": "arrow-down-double icon (24×24). Keywords: arrow down double. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2164",
+            "name": "Fill=False",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2288",
+        "name": "arrow-up-double",
+        "description": "arrow-up-double icon (24×24). Keywords: arrow up double. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2289",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2248",
+        "name": "arrow-right-double",
+        "description": "arrow-right-double icon (24×24). Keywords: arrow right double. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2249",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2303",
+        "name": "arrow-up-s",
+        "description": "arrow-up-s icon (24×24). Keywords: arrow up s. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2304",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2178",
+        "name": "arrow-drop-down",
+        "description": "arrow-drop-down icon (24×24). Keywords: arrow drop down. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2179",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2183",
+        "name": "arrow-drop-left",
+        "description": "arrow-drop-left icon (24×24). Keywords: arrow drop left. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2184",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2188",
+        "name": "arrow-drop-right",
+        "description": "arrow-drop-right icon (24×24). Keywords: arrow drop right. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2189",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2193",
+        "name": "arrow-drop-up",
+        "description": "arrow-drop-up icon (24×24). Keywords: arrow drop up. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2194",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2198",
+        "name": "arrow-go-back",
+        "description": "arrow-go-back icon (24×24). Keywords: arrow go back. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2199",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2273",
+        "name": "arrow-turn-back",
+        "description": "arrow-turn-back icon (24×24). Keywords: arrow turn back. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2274",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2278",
+        "name": "arrow-turn-forward",
+        "description": "arrow-turn-forward icon (24×24). Keywords: arrow turn forward. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2279",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2203",
+        "name": "arrow-go-forward",
+        "description": "arrow-go-forward icon (24×24). Keywords: arrow go forward. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2204",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2158",
+        "name": "arrow-down-circle",
+        "description": "arrow-down-circle icon (24×24). Keywords: arrow down circle. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2159",
+            "name": "Fill=False",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2208",
+        "name": "arrow-left-circle",
+        "description": "arrow-left-circle icon (24×24). Keywords: arrow left circle. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2209",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2243",
+        "name": "arrow-right-circle",
+        "description": "arrow-right-circle icon (24×24). Keywords: arrow right circle. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2244",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2283",
+        "name": "arrow-up-circle",
+        "description": "arrow-up-circle icon (24×24). Keywords: arrow up circle. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2284",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2228",
+        "name": "arrow-left-right",
+        "description": "arrow-left-right icon (24×24). Keywords: arrow left right. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2229",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2293",
+        "name": "arrow-up-down",
+        "description": "arrow-up-down icon (24×24). Keywords: arrow up down. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2294",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2308",
+        "name": "contract-left",
+        "description": "contract-left icon (24×24). Keywords: contract left. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2309",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2318",
+        "name": "contract-right",
+        "description": "contract-right icon (24×24). Keywords: contract right. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2319",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2328",
+        "name": "corner-down-left",
+        "description": "corner-down-left icon (24×24). Keywords: corner down left. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2329",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2333",
+        "name": "corner-down-right",
+        "description": "corner-down-right icon (24×24). Keywords: corner down right. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2334",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2338",
+        "name": "corner-left-down",
+        "description": "corner-left-down icon (24×24). Keywords: corner left down. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2339",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2343",
+        "name": "corner-left-up",
+        "description": "corner-left-up icon (24×24). Keywords: corner left up. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2344",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2348",
+        "name": "corner-right-down",
+        "description": "corner-right-down icon (24×24). Keywords: corner right down. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2349",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2353",
+        "name": "corner-right-up",
+        "description": "corner-right-up icon (24×24). Keywords: corner right up. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2354",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2373",
+        "name": "corner-up-right",
+        "description": "corner-up-right icon (24×24). Keywords: corner up right. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2374",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2363",
+        "name": "corner-up-left",
+        "description": "corner-up-left icon (24×24). Keywords: corner up left. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2364",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2358",
+        "name": "corner-up-left-double",
+        "description": "corner-up-left-double icon (24×24). Keywords: corner up left double. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2359",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2368",
+        "name": "corner-up-right-double",
+        "description": "corner-up-right-double icon (24×24). Keywords: corner up right double. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2369",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2378",
+        "name": "drag-move-2",
+        "description": "drag-move-2 icon (24×24). Keywords: drag move 2. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2379",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2383",
+        "name": "drag-move",
+        "description": "drag-move icon (24×24). Keywords: drag move. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2384",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2388",
+        "name": "expand-left",
+        "description": "expand-left icon (24×24). Keywords: expand left. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2389",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2398",
+        "name": "expand-right",
+        "description": "expand-right icon (24×24). Keywords: expand right. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2399",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2403",
+        "name": "expand-up-down",
+        "description": "expand-up-down icon (24×24). Keywords: expand up down. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2404",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2393",
+        "name": "expand-left-right",
+        "description": "expand-left-right icon (24×24). Keywords: expand left right. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2394",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2313",
+        "name": "contract-left-right",
+        "description": "contract-left-right icon (24×24). Keywords: contract left right. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2314",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      {
+        "id": "47:2323",
+        "name": "contract-up-down",
+        "description": "contract-up-down icon (24×24). Keywords: contract up down. Color follows Icon tokens; override per instance.",
+        "count": 2,
+        "properties": {
+          "Fill": [
+            "False",
+            "True"
+          ]
+        },
+        "samples": [
+          {
+            "id": "47:2324",
+            "name": "Fill=True",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      }
+    ],
+    "notes": []
+  }
+]

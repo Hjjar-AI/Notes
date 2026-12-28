@@ -8,11 +8,13 @@
 | Visual review + accessibility | [visual-review](visual-review.md) |
 | Offline HTML → PDF / Arabic A5 | [arabic-and-offline-pdf](arabic-and-offline-pdf.md) · [arabic-a5-pdf-style](arabic-a5-pdf-style.md) |
 | Printable checklist | [checklist-booklet-from-pasted-text](checklist-booklet-from-pasted-text.md) |
+| Medical video styles + modern directions | [medical-animation-style-library](medical-animation-style-library.md) |
 | Office (Excel / VBA / Word) | [office](office/README.md) |
-| Design toolkit (accessibility, handoff, critique) | [design-toolkit](design-toolkit/README.md) |
+| Design toolkit (accessibility, handoff, critique, bilingual visual identity) | [design-toolkit](design-toolkit/README.md) |
 
 - [Plan a feature selection review](feature-selection-process.md)
 - [Review visual design, accessibility and handoff](visual-review.md)
+- [Apply the specific Syrian MIYAAR visual identity](design-toolkit/skills/miyaar-visual-identity/SKILL.md)
 - [Produce offline HTML and Arabic PDFs](arabic-and-offline-pdf.md)
 - [Turn pasted text into a printable checklist](checklist-booklet-from-pasted-text.md)
 - [Medical video style library](medical-animation-style-library.md)

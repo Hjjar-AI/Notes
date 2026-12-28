@@ -1,0 +1,892 @@
+[
+  {
+    "id": "257:6016",
+    "name": "Size=XL, Color=Brand, Hierarchy=Primary, State=Default, Icon Only=No, RTL=True",
+    "w": 165,
+    "h": 60,
+    "radius": 6,
+    "padding": [
+      16,
+      24,
+      16,
+      24
+    ],
+    "gap": 12,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.03529411926865578,
+          "g": 0.25882354378700256,
+          "b": 0.2235294133424759
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:159:3672"
+          }
+        }
+      }
+    ],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 18,
+        "line": {
+          "unit": "PIXELS",
+          "value": 28
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6048",
+    "name": "Size=LG, Color=Brand, Hierarchy=Primary, State=Default, Icon Only=No, RTL=True",
+    "w": 147,
+    "h": 48,
+    "radius": 6,
+    "padding": [
+      12,
+      20,
+      12,
+      20
+    ],
+    "gap": 10,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.03529411926865578,
+          "g": 0.25882354378700256,
+          "b": 0.2235294133424759
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:159:3672"
+          }
+        }
+      }
+    ],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 16,
+        "line": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6080",
+    "name": "Size=MD, Color=Brand, Hierarchy=Primary, State=Default, Icon Only=No, RTL=True",
+    "w": 135,
+    "h": 44,
+    "radius": 6,
+    "padding": [
+      10,
+      16,
+      10,
+      16
+    ],
+    "gap": 8,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.03529411926865578,
+          "g": 0.25882354378700256,
+          "b": 0.2235294133424759
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:159:3672"
+          }
+        }
+      }
+    ],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 16,
+        "line": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6112",
+    "name": "Size=SM, Color=Brand, Hierarchy=Primary, State=Default, Icon Only=No, RTL=True",
+    "w": 114,
+    "h": 32,
+    "radius": 6,
+    "padding": [
+      6,
+      12,
+      6,
+      12
+    ],
+    "gap": 8,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.03529411926865578,
+          "g": 0.25882354378700256,
+          "b": 0.2235294133424759
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:159:3672"
+          }
+        }
+      }
+    ],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 14,
+        "line": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6144",
+    "name": "Size=XS, Color=Brand, Hierarchy=Primary, State=Default, Icon Only=No, RTL=True",
+    "w": 98,
+    "h": 26,
+    "radius": 4,
+    "padding": [
+      4,
+      10,
+      4,
+      10
+    ],
+    "gap": 6,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.03529411926865578,
+          "g": 0.25882354378700256,
+          "b": 0.2235294133424759
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:159:3672"
+          }
+        }
+      }
+    ],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 12,
+        "line": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6176",
+    "name": "Size=XL, Color=Brand, Hierarchy=Outlined, State=Default, Icon Only=No, RTL=True",
+    "w": 173,
+    "h": 60,
+    "radius": 6,
+    "padding": [
+      16,
+      24,
+      16,
+      24
+    ],
+    "gap": 12,
+    "fills": [],
+    "strokes": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.03529411926865578,
+          "g": 0.25882354378700256,
+          "b": 0.2235294133424759
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:210:602"
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 18,
+        "line": {
+          "unit": "PIXELS",
+          "value": 28
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6180",
+    "name": "Size=XL, Color=Brand, Hierarchy=Link, State=Default, Icon Only=No, RTL=True",
+    "w": 125,
+    "h": 28,
+    "radius": 10,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gap": 12,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 18,
+        "line": {
+          "unit": "PIXELS",
+          "value": 28
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6248",
+    "name": "Size=LG, Color=Brand, Hierarchy=Outlined, State=Default, Icon Only=No, RTL=True",
+    "w": 147,
+    "h": 48,
+    "radius": 6,
+    "padding": [
+      12,
+      20,
+      12,
+      20
+    ],
+    "gap": 10,
+    "fills": [],
+    "strokes": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.03529411926865578,
+          "g": 0.25882354378700256,
+          "b": 0.2235294133424759
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:210:602"
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 16,
+        "line": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6252",
+    "name": "Size=LG, Color=Brand, Hierarchy=Link, State=Default, Icon Only=No, RTL=True",
+    "w": 107,
+    "h": 24,
+    "radius": 6,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gap": 10,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 16,
+        "line": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6320",
+    "name": "Size=MD, Color=Brand, Hierarchy=Outlined, State=Default, Icon Only=No, RTL=True",
+    "w": 135,
+    "h": 44,
+    "radius": 6,
+    "padding": [
+      10,
+      16,
+      10,
+      16
+    ],
+    "gap": 8,
+    "fills": [],
+    "strokes": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.03529411926865578,
+          "g": 0.25882354378700256,
+          "b": 0.2235294133424759
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:210:602"
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 16,
+        "line": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6324",
+    "name": "Size=MD, Color=Brand, Hierarchy=Link, State=Default, Icon Only=No, RTL=True",
+    "w": 103,
+    "h": 24,
+    "radius": 6,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gap": 8,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 16,
+        "line": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6392",
+    "name": "Size=SM, Color=Brand, Hierarchy=Outlined, State=Default, Icon Only=No, RTL=True",
+    "w": 114,
+    "h": 32,
+    "radius": 6,
+    "padding": [
+      6,
+      12,
+      6,
+      12
+    ],
+    "gap": 8,
+    "fills": [],
+    "strokes": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.03529411926865578,
+          "g": 0.25882354378700256,
+          "b": 0.2235294133424759
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:210:602"
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 14,
+        "line": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6396",
+    "name": "Size=SM, Color=Brand, Hierarchy=Link, State=Default, Icon Only=No, RTL=True",
+    "w": 90,
+    "h": 20,
+    "radius": 6,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gap": 8,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 14,
+        "line": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6448",
+    "name": "Size=XS, Color=Brand, Hierarchy=Outlined, State=Default, Icon Only=No, RTL=True",
+    "w": 98,
+    "h": 26,
+    "radius": 4,
+    "padding": [
+      4,
+      10,
+      4,
+      10
+    ],
+    "gap": 6,
+    "fills": [],
+    "strokes": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.03529411926865578,
+          "g": 0.25882354378700256,
+          "b": 0.2235294133424759
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:210:602"
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 12,
+        "line": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6452",
+    "name": "Size=XS, Color=Brand, Hierarchy=Link, State=Default, Icon Only=No, RTL=True",
+    "w": 78,
+    "h": 18,
+    "radius": 4,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gap": 6,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 12,
+        "line": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6496",
+    "name": "Size=XL, Color=Brand, Hierarchy=Secondary, State=Default, Icon Only=No, RTL=True",
+    "w": 165,
+    "h": 60,
+    "radius": 6,
+    "padding": [
+      16,
+      24,
+      16,
+      24
+    ],
+    "gap": 12,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.8470588326454163,
+          "g": 0.8745098114013672,
+          "b": 0.8705882430076599
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:205:722"
+          }
+        }
+      }
+    ],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 18,
+        "line": {
+          "unit": "PIXELS",
+          "value": 28
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6528",
+    "name": "Size=LG, Color=Brand, Hierarchy=Secondary, State=Default, Icon Only=No, RTL=True",
+    "w": 147,
+    "h": 48,
+    "radius": 6,
+    "padding": [
+      12,
+      20,
+      12,
+      20
+    ],
+    "gap": 10,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.8470588326454163,
+          "g": 0.8745098114013672,
+          "b": 0.8705882430076599
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:205:722"
+          }
+        }
+      }
+    ],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 16,
+        "line": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6560",
+    "name": "Size=MD, Color=Brand, Hierarchy=Secondary, State=Default, Icon Only=No, RTL=True",
+    "w": 135,
+    "h": 44,
+    "radius": 6,
+    "padding": [
+      10,
+      16,
+      10,
+      16
+    ],
+    "gap": 8,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.8470588326454163,
+          "g": 0.8745098114013672,
+          "b": 0.8705882430076599
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:205:722"
+          }
+        }
+      }
+    ],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 16,
+        "line": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6592",
+    "name": "Size=SM, Color=Brand, Hierarchy=Secondary, State=Default, Icon Only=No, RTL=True",
+    "w": 114,
+    "h": 32,
+    "radius": 6,
+    "padding": [
+      6,
+      12,
+      6,
+      12
+    ],
+    "gap": 8,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.8470588326454163,
+          "g": 0.8745098114013672,
+          "b": 0.8705882430076599
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:205:722"
+          }
+        }
+      }
+    ],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 14,
+        "line": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      }
+    ]
+  },
+  {
+    "id": "257:6624",
+    "name": "Size=XS, Color=Brand, Hierarchy=Secondary, State=Default, Icon Only=No, RTL=True",
+    "w": 98,
+    "h": 26,
+    "radius": 4,
+    "padding": [
+      4,
+      10,
+      4,
+      10
+    ],
+    "gap": 6,
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 0.8470588326454163,
+          "g": 0.8745098114013672,
+          "b": 0.8705882430076599
+        },
+        "boundVariables": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:205:722"
+          }
+        }
+      }
+    ],
+    "strokes": [],
+    "effects": [],
+    "text": [
+      {
+        "text": "الاســم",
+        "font": {
+          "family": "itf Qomra Arabic",
+          "style": "Medium"
+        },
+        "size": 12,
+        "line": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      }
+    ]
+  }
+]
