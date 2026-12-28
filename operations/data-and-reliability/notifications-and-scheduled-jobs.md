@@ -38,6 +38,16 @@ Installing an example systemd unit, enabling a timer, adding cron and starting a
 
 Drain/stop all relevant writers during offline recovery. Recovered old email/push queues can resend obsolete actions; the backup/restore design must explicitly suppress or reconcile them. A disabled provider should not consume durable work as though it sent successfully.
 
+## Reviewed report publication and delivery
+
+Keep publication and report delivery separate. Cancellation before publication sends nothing; a delivery failure afterward cannot undo publication. Unchanged content may reuse an existing confirmed publication only when identity and destination still match.
+
+Bind report review to the opened artifact's exact bytes, hash, options and destination, not a newly rerendered equivalent-looking file. Copy, Save and Share should reuse those bytes; regeneration invalidates prior opening or approval. Keep per-destination delivery receipts separate from a general-channel sent pointer, and do not let one format's successful send erase another format's compatibility evidence.
+
+Persist uncertainty before the first part of a multipart message. Partial delivery remains unknown; do not silently retry or automatically roll back. Scope duplicate guards across destination and logical report intent, including different formats and publications when needed. Resolving UNKNOWN or sending an extra copy requires an explicit authorized decision after inspecting the actual destination. Device-local receipts cannot establish that another device did not send.
+
+Source: distilled from a source-only review of an archived snapshot-publication record; no live report-delivery or two-client test was run.
+
 ## Validation boundary
 
 Source queues, synthetic provider doubles and local cron/unit syntax do not establish real SMTP inbox delivery, FCM receipt, channel behavior, token expiry, phone permissions or production scheduling. Use a designated synthetic environment under explicit scope; retain private receipts without publishing credentials. [Project source map](../../library/guide-sources-and-checks.md#historical-project-extraction).

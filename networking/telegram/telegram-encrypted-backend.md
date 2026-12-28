@@ -71,6 +71,10 @@ Defaults that work well — this is a starting set, not a mandate:
 - **Rotation and migration is an owner-only operation**, not a casual settings toggle: the owner revokes the old credential, re-encrypts the current snapshot with a new key (bumping the schema), re-issues invites, and logs the event. Old invites and old snapshots must fail loudly after rotation; until re-issued, the old invite still works — say so in the copy. A rotated key is never restored from a previous snapshot without an explicit owner decision.
 - **Never derive** the workspace key or snapshot key from device data, installation IDs, or a simple secret like a PIN — they must be independent, random values.
 
+Require authenticated encryption with explicit wrong-key and tamper failures; never fall back to plaintext or encoding-only protection. Keep secrets out of content payloads, logs and receipt summaries, and state separately when PDFs or captions are intentionally readable. Preserve purpose-specific formats, associated data and key-derivation parameters for compatibility.
+
+Bind the project fingerprint to the actual server, channel, group, topics and data key. Validate a reconnect candidate before replacing working settings and reject cross-project, key or topic substitution; preserve draft and receipt history. Replacing a token locally does not revoke it at the provider: issuer-side revocation and redistribution of protected connection material are separate operations.
+
 ## 3. Storage model: index, snapshot and export
 
 **Index message** (pinned in the group): a small, readable pointer message carrying the schema version, project ID, current snapshot ID, previous snapshot ID and sequence number. Read it and verify it before trusting anything — the pin is a hint, not a statement of fact.
@@ -94,6 +98,8 @@ Defaults that work well — this is a starting set, not a mandate:
 ## 4. Roles and turn enforcement
 
 Roles: an **owner** (controls roster, invites, restore) and **editors and readers**. One workable scheme: a weekly edit window plus dated overrides decides who may edit at what hour.
+
+A local unlock may permit offline drafting, but remote mutation still requires fresh current membership, grants and destination authorization. Token possession, cached roles, payload author fields and a local PIN are not fresh shared-write authority.
 
 - **Never trust the device clock for writes.** Read the provider's own time (the `Date` header, or the server time the API returns) and apply a margin before and after the boundary (project decision — minutes, not seconds). A device with the wrong clock must fail closed, not open.
 - **The owner always keeps the recurring slot** and is the only role allowed to change the edit windows, roster, invites and restore action.
@@ -214,7 +220,7 @@ Use disposable resources — disposable bot, private group, a small owner and ed
 ## 11. References
 
 - [Telegram as a shared store](telegram-as-a-shared-store.md) — the general pattern
-- [Reviewed snapshot publication](../../operations/data-and-reliability/reviewed-snapshot-publication.md) — the write protocol
+- [Reviewed snapshot publication](../../verification-and-recovery/durable-writes-and-offline-recovery.md#reviewed-snapshot-publication) — the general write protocol
 - [Native app resilience review](../../android/devices-and-ui/native-app-resilience-review.md) — device-level review
 - [Durable writes and offline recovery](../../verification-and-recovery/durable-writes-and-offline-recovery.md) — uncertain-outcome handling
 - [Encrypted backups format and recovery design](../../verification-and-recovery/encrypted-backups-format-and-recovery-design.md) — backup design

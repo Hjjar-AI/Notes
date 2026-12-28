@@ -91,11 +91,21 @@ Use typed semantic errors for automated actions. A source client retries CSRF on
 
 <a id="source-versioned-writes-and-uncertain-outcomes--publication-and-external-side-effects"></a>
 
+<a id="reviewed-snapshot-publication"></a>
+
 ### Publication and external side effects
 
-A database receipt cannot make an external provider transactional. Upload → pointer update → readback, SMTP acceptance → local receipt, or publication → report delivery are separate phases. Persist UNKNOWN before an irreversible send where the protocol requires it. A confirmed network send remains confirmed if local bookkeeping subsequently fails; a failed send does not roll back an already published snapshot.
+A database receipt cannot make an external provider transactional, and a storage channel built from uploaded immutable content and a mutable pointer is not a transactional collaboration server. Treat upload, pointer update and readback, report delivery, and local bookkeeping as separate phases. Persist UNKNOWN before an irreversible send where required; a confirmed network send remains confirmed if local bookkeeping fails, and a failed report delivery does not roll back an already published snapshot.
 
-Bounded remote journals can positively confirm a matching event; absence from a truncated journal does not prove failure. Exactly-once behavior requires more than a local mutex or device-local receipts. Cross-device retry/review needs explicit protocol support. See [snapshot publication](../operations/data-and-reliability/reviewed-snapshot-publication.md).
+Describe each write as a complete snapshot replacement, a merge, or a field operation. Last-successful-pointer-write-wins can lose another writer's intervening changes; a local mutex does not make independent clients atomic. Fetch time, local timestamps and a healthy network do not establish current remote freshness. Compare relative order among shared stable IDs so inserting or deleting one row does not mark every later row reordered; capture comparison clocks once and use stable ID tie-breakers.
+
+Before replacing local work, resolve, decrypt and validate the index, registry and referenced payload. Retain a protected local backup and explicit Undo where supported. Preserve stable IDs, ordering, metadata and app-only fields; filters and grouping are presentation, not permission to drop unpublished rows.
+
+Capture the complete intended snapshot, including deletions, order and assignments, plus actor/role, destination, pointers, registry and relevant local-draft generation. Any change invalidates review. Authorize below the UI at dispatch and final publication. Uploading immutable content is not publication: validate authority/pointers → review → persist durable UNKNOWN → upload → recheck → update the pointer while preserving unrelated fields → read back the exact pointer/payload → confirm the receipt. Creation or bootstrap can have its own multistep uncertainty; never use silent retry or workspace deletion to bypass it.
+
+Retain an immediate previous immutable publication and bounded history where supported. A matching history entry can confirm success; absence from bounded history cannot prove failure. An older fetch or rollback needs an explicit policy and retained local drafts and receipts. Bound a small serialized pointer journal independently of payload size, preserve required current and previous pointers and compatibility fields, trim only eligible oldest entries, and reject oversized required state explicitly.
+
+Bounded remote journals can positively confirm a matching event; absence from a truncated journal does not prove failure. Exactly-once behavior requires more than a local mutex or device-local receipts. Cross-device retry and review need explicit protocol support. See [Telegram snapshot implementation](../networking/telegram/telegram-encrypted-backend.md#3-storage-model-index-snapshot-and-export) for transport-specific validation and [report delivery](../operations/data-and-reliability/notifications-and-scheduled-jobs.md#reviewed-report-publication-and-delivery) for exact-byte review and multipart delivery.
 
 <a id="source-versioned-writes-and-uncertain-outcomes--authorization-cache-and-status-bodies"></a>
 
@@ -111,6 +121,8 @@ Preserve the API's envelope and falsy values. Downloads are file responses; body
 
 ### Evidence and limits
 
+Backups, new machines and decrypted draft files do not prove non-delivery. Preserve local receipt ledgers across restore and reconnect and refuse unsafe replay. Preview/open/readback, network acceptance, local bookkeeping and user-visible delivery are distinct evidence categories; bounded protocol or unit checks do not certify live two-client behavior or exactly-once sends.
+
 Sequential SQLite or mocked client checks do not establish PostgreSQL lock behavior, deployed middleware, worker termination recovery or real lost-response handling. Test the relevant topology only under its authorization. Source contracts in the [extraction map](../library/guide-sources-and-checks.md#historical-project-extraction) retain project-specific endpoints, limits and policies.
 
 <!-- Original source metadata
@@ -118,3 +130,5 @@ Sequential SQLite or mocked client checks do not establish PostgreSQL lock behav
 title: APIs - Versioned Writes and Uncertain Outcomes
 ---
 -->
+
+Source: consolidated from a source-only review of an archived snapshot-publication record and existing recovery guides; no live two-client or report-delivery test was run.

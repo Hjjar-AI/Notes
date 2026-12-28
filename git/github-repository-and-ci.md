@@ -24,7 +24,7 @@ A source-only check can verify paths, local links, and repository policies befor
 
 ## Bind a run or artifact to its source
 
-Record the repository, workflow, selected ref, expected full commit SHA, dispatch time in UTC, and exact submitted inputs. After dispatch, retain the actual run ID, attempt, and source SHA. If the run cannot be found immediately, reconcile recent matching runs before dispatching again. For an artifact, retain its public checksum and, where applicable, its package, version, and signing certificate fingerprint. For local builds with uncommitted input, retain a reviewed description of that input with the receipt. [Reusable Android CI receipt](github-actions/android-kit/snippets/DISPATCH-RECEIPT.md)
+Record the repository, workflow, selected ref, expected full commit SHA, dispatch time in UTC, and exact submitted inputs. After dispatch, retain the actual run ID, attempt, and source SHA. If the run cannot be found immediately, reconcile recent matching runs before dispatching again. For an artifact, retain its public checksum and, where applicable, its package, version, and signing certificate fingerprint. For local builds with uncommitted input, retain a reviewed description of that input with the receipt. [Android CI evidence and receipt procedure](github-actions/android-kit/guides/06-operations-and-maintenance.md#store-configuration-decisions-with-the-project)
 
 If a branch advanced since the run, compare the run's commit with the candidate commit and inspect the relevant changes.
 
