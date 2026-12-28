@@ -97,7 +97,7 @@ A common pattern is daily backups kept for 7 days, weekly for 4 weeks and monthl
 
 ## Automate and monitor
 
-Run backups from a [systemd timer](../../systems/linux/systemd-services-and-timers.md#schedule-with-a-timer) or cron, write a success timestamp, and alert when the newest successful backup is older than expected: [Logging and monitoring basics](logging-and-monitoring-basics.md). A job that has silently stopped is the most common backup failure. For synchronization that must not publish unreviewed data, see [Reviewed snapshot publication](../data-and-reliability/reviewed-snapshot-publication.md).
+Run backups from a [systemd timer](../../systems/linux/systemd-services-and-timers.md#schedule-with-a-timer) or cron, write a success timestamp, and alert when the newest successful backup is older than expected: [Logging and monitoring basics](logging-and-monitoring-basics.md). A job that has silently stopped is the most common backup failure. For synchronization that must not publish unreviewed data, see [Reviewed snapshot publication](../../verification-and-recovery/durable-writes-and-offline-recovery.md#reviewed-snapshot-publication).
 
 ## Checklist
 

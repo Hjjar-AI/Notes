@@ -4,7 +4,7 @@ title: Telegram Bots - IDs, Topics, and Permissions
 
 # Telegram Bots - IDs, Topics, and Permissions
 
-[Networking index](../README.md) · [Reviewed snapshot publication](../../operations/data-and-reliability/reviewed-snapshot-publication.md)
+[Networking index](../README.md) · [Snapshot publication and reconciliation](../../verification-and-recovery/durable-writes-and-offline-recovery.md#reviewed-snapshot-publication)
 
 دليل عام مستخلص من إعداد ShiftReport. أسماء حقول التطبيق وملفات الانضمام المشفرة تخص كل مشروع؛ لا تنقل رمز بوت أو إعدادات مجموعة حقيقية إلى دليل أو مستودع.
 

@@ -71,7 +71,7 @@ For controlled heap pressure, keep the allocations strongly reachable through th
 
 ## Keep usable evidence
 
-Use the [dispatch receipt](../snippets/DISPATCH-RECEIPT.md) to record source, run attempt, app/fixture identity, API, result counts and cleanup. Clip media to the intended action and review large text, RTL, focus and reduced-motion with app-specific assertions. Human acceptance of layout and accessibility still needs a reviewer. Before expiring or deleting artifacts, copy allowed minimal evidence to the designated repository or private storage and verify it belongs to the exact run. Keep failure evidence that remains diagnostically useful.
+Use the [receipt and retention procedure](06-operations-and-maintenance.md#store-configuration-decisions-with-the-project) with the artifact fields below to record source, run attempt, app/fixture identity, API, result counts and cleanup. Clip media to the intended action and review large text, RTL, focus and reduced-motion with app-specific assertions. Human acceptance of layout and accessibility still needs a reviewer. Before expiring or deleting artifacts, copy allowed minimal evidence to the designated repository or private storage and verify it belongs to the exact run. Keep failure evidence that remains diagnostically useful.
 
 ## 11. Emulator evidence and device ownership
 

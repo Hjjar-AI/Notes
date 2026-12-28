@@ -10,7 +10,7 @@
 | Add the concrete design: keys, snapshot, roles, publishing, setup, error taxonomy, export/import, rotation/migration, acceptance | [Telegram as a private encrypted backend](telegram-encrypted-backend.md) |
 | Bot setup: IDs, topics, permissions | [Telegram bots - IDs, topics and permissions](bot-setup-ids-topics-and-permissions.md) |
 | Reporting-system pattern | [Telegram reporting system](telegram-reporting-system.md) |
-| Cross-check the write protocol and reconciliation | [Reviewed snapshot publication](../../operations/data-and-reliability/reviewed-snapshot-publication.md) |
+| Cross-check snapshot publication and reconciliation | [Durable writes and reviewed snapshot publication](../../verification-and-recovery/durable-writes-and-offline-recovery.md#reviewed-snapshot-publication) |
 | Device-level hard paths (backup, schema, revocation, APK hygiene, localization) | [Native app resilience review](../../android/devices-and-ui/native-app-resilience-review.md) |
 
 ## All files in this folder

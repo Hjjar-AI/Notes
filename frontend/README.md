@@ -23,6 +23,7 @@ Vue guides, state-management notes, and reusable UI templates. Template code was
 - [UI Templates - Complete HTML Page](ui-templates/complete-html-page.md)
 - [UI Templates - Forms](ui-templates/forms.md)
 - [UI Templates - Loaders](ui-templates/loaders.md)
+- [Material You theme tokens](ui-templates/material-you-theme-tokens.md)
 - [UI Templates - Multiple Choice](ui-templates/multiple-choice.md)
 - [UI Templates - Pagination](ui-templates/pagination.md)
 - [UI Templates - Switches](ui-templates/switches.md)
@@ -30,7 +31,7 @@ Vue guides, state-management notes, and reusable UI templates. Template code was
 
 ## More in this folder
 
-- 📁 [UI templates](ui-templates/README.md) (16 files)
+- 📁 [UI templates](ui-templates/README.md) (17 files)
 - [i18n migration protocol (project-agnostic)](internationalization-migration.md)
 - [Node and frontend tooling](node-and-frontend-tooling.md)
 - [Checklist: predictable data flow](data-flow-review-checklist.md)

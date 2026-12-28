@@ -59,14 +59,14 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | [`backend/`](backend/README.md) | 36 |
 | [`clinical-study/`](clinical-study/README.md) | 8 |
 | [`design-and-documents/`](design-and-documents/README.md) | 49 |
-| [`frontend/`](frontend/README.md) | 28 |
-| [`git/`](git/README.md) | 65 |
+| [`frontend/`](frontend/README.md) | 29 |
+| [`git/`](git/README.md) | 64 |
 | [`hardware/`](hardware/README.md) | 7 |
 | [`ide/`](ide/README.md) | 14 |
 | [`learning/`](learning/README.md) | 3 |
 | [`library/`](library/README.md) | 6 |
 | [`networking/`](networking/README.md) | 34 |
-| [`operations/`](operations/README.md) | 39 |
+| [`operations/`](operations/README.md) | 38 |
 | [`projects/`](projects/README.md) | 34 |
 | [`software-design/`](software-design/README.md) | 12 |
 | [`systems/`](systems/README.md) | 28 |

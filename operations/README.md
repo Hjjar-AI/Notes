@@ -24,11 +24,10 @@ See [Verification and recovery](../verification-and-recovery/README.md) for evid
 - [Concurrency - Correctness, Rate Limits, and Capacity](data-and-reliability/concurrency-and-capacity-planning.md)
 - [Data Imports - Identity, Review, and Editorial Provenance](data-and-reliability/data-imports-and-editorial-provenance.md)
 - [Notifications and Scheduled Jobs - Delivery Guarantees](data-and-reliability/notifications-and-scheduled-jobs.md)
-- [Synchronization - Reviewed Snapshot Publication](data-and-reliability/reviewed-snapshot-publication.md)
 
 ## All files in this folder
 
-- 📁 [Data and reliability](data-and-reliability/README.md) (6 files)
+- 📁 [Data and reliability](data-and-reliability/README.md) (5 files)
 - 📁 [Deployment](deployment/README.md) (9 files)
 - 📁 [Hosting providers](hosting-providers/README.md) (2 files)
 - 📁 [Nginx](nginx/README.md) (16 files)
