@@ -21,6 +21,7 @@ Recorded 24 December 2026 from a troubleshooting conversation. Outcomes marked "
 | 6 | Ran a filtered `ethtool` check after forcing | Printed nothing; cause not confirmed; unfiltered output requested |
 | 7 | Saved 100 Mbps Full in the NetworkManager connection, then rebooted | Setting did not survive the reboot (reported) |
 | 8 | Created the `eth100.service` systemd unit to apply 100 Mbps at each boot | Unit installed; result after the next reboot not yet recorded |
+| 9 | Ran the same `ethtool` command by hand again on 1 January 2027 | Link came back (reported); boot-time behaviour still unconfirmed |
 
 ## What the steps showed
 
@@ -29,13 +30,24 @@ Recorded 24 December 2026 from a troubleshooting conversation. Outcomes marked "
 
 ## Current status
 
-A link at 100 Mbps has been reported with a temporary setting. Persistence across reboot is not yet confirmed. The next check is the output of `systemctl status eth100.service` and `nmcli con show` after a reboot, as described in [Linux commands](linux-link-commands.md#share-output-for-help).
+A link at 100 Mbps has been reported with a temporary setting, and the owner confirmed on 1 January 2027 that the `ethtool -s … speed 100 duplex full autoneg on` command still brings it back when run by hand. What is not confirmed is whether the `eth100.service` unit applies it at boot, so the workaround is not yet a setting that survives a restart.
+
+The next check runs after a reboot:
+
+```bash
+systemctl status eth100.service --no-pager
+journalctl -u eth100.service -b --no-pager
+ethtool enp3s0 | grep -E 'Speed|Duplex|Link detected'
+```
+
+Expect `active (exited)` for the unit and `Speed: 100Mb/s`, `Duplex: Full`, `Link detected: yes` for the interface. If the unit is active but the interface is back at `Unknown!` or has no carrier, the command ran before NetworkManager finished bringing the interface up; compare the journal timestamp with `nmcli` device state and fix the ordering rather than adding a longer sleep. General guidance is in [Linux commands](linux-link-commands.md#share-output-for-help) and [make it survive a reboot](realtek-rtl8168-ethtool-and-persistence.md#make-it-survive-a-reboot).
 
 ## Lessons
 
 - Interface names changed between messages in the conversation (`enp2s0` early on, `enp3s0` later). Confirm the name with `ip -br link` before running any command.
 - The systemd unit hardcodes the interface name and duplicates the NetworkManager setting. Keep one method.
 - A forced speed that works is evidence about the cable or port, not a finished fix.
+- A command that works by hand says nothing about boot order. The unit can run before the interface is up, apply cleanly, and be undone a second later by the connection profile. Read the journal timestamp, not just the exit status.
 
 ## Related
 

@@ -129,6 +129,8 @@ sudo ethtool enp3s0 | grep -E 'Speed|Duplex|Link detected'
 
 `autoneg on` with `speed`/`duplex` does not disable negotiation: it narrows the advertised set to that one mode. Both ends then agree on 100 Mbps full duplex. That is why this form is the reliable one.
 
+On an RTL8168 rev 03 with the in-kernel `r8169`, this form was confirmed by the owner on 1 January 2027 to bring a dead link up when run by hand. It is not guaranteed to be a no-op: some driver builds accept `speed`/`duplex` without `autoneg on`, keep the old advertisement and report the old speed. Always read the result back with the command above before trusting it.
+
 `autoneg off` is a different and riskier thing. The switch sees no negotiation pages and falls back to parallel detection, which can determine the speed but not the duplex. The switch then often assumes half duplex while your machine is forced to full, and the mismatch produces late collisions, retransmissions and single-digit throughput. Only use `autoneg off` when the switch port is also hard-coded.
 
 Other forms:

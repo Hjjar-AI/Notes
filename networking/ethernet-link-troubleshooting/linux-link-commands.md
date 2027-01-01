@@ -47,7 +47,7 @@ sleep 10
 sudo ethtool enp3s0 | grep -E "Speed|Link det"
 ```
 
-To test 10 Mbps, use `speed 10`. Keeping `autoneg on` tells the chip to advertise only that speed and duplex. The setting is lost at reboot.
+To test 10 Mbps, use `speed 10`. Keeping `autoneg on` tells the chip to advertise only that speed and duplex. The setting is lost at reboot. Always look at the read-back line: a command that exits 0 can still leave the old advertisement in place.
 
 ## Make it persistent (pick one)
 
