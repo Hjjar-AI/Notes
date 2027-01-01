@@ -43,6 +43,16 @@ Find the message or behavior you are seeing, then follow the link. Each row name
 | A scheduled job did not run | Timer not enabled or missed run | [Schedule with a timer](../systems/linux/systemd-services-and-timers.md#schedule-with-a-timer) |
 | Logs fill the disk | No rotation | [Rotate and retain logs](../operations/server-administration/logging-and-monitoring-basics.md#rotate-and-retain-logs) |
 | Computer will not boot from an external drive | UEFI fallback path or boot order | [Portable UEFI Linux](../systems/linux/portable-uefi-linux-external-drive-boot.md), [Standalone USB UEFI fallback](../systems/linux/standalone-usb-uefi-fallback.md) |
+| `error: invalid environment block` at boot | GRUB's environment block was damaged, usually by power loss | [GRUB environment block recovery](../systems/linux/grub-invalid-environment-block-recovery.md) |
+| Boot stops at an `(initramfs)` prompt | Root filesystem needs a check | [Scenario B: initramfs](../systems/linux/grub-invalid-environment-block-recovery.md#b-stuck-at-initramfs) |
+| `A stop job is running for Unattended Upgrades Shutdown` | An update is still installing at shutdown | [What runs, and when](../systems/linux/unattended-upgrades-operations.md#what-runs-and-when) |
+| `Could not get lock /var/lib/dpkg/lock-frontend` | Another apt or dpkg job holds the lock | [A job that will not stop](../systems/linux/unattended-upgrades-operations.md#a-job-that-will-not-stop) |
+| An update job appears frozen for many minutes | A slow package, DKMS compile or initramfs rebuild | [Is it working or hung](../systems/linux/unattended-upgrades-operations.md#is-it-working-or-hung) |
+| A process survives `kill -9` | It is in uninterruptible sleep, or already a zombie | [States tell you whether killing will work](../systems/linux/process-management-and-signals.md#states-tell-you-whether-killing-will-work) |
+| A killed service keeps coming back | systemd restarted it | [Services belong to systemd](../systems/linux/process-management-and-signals.md#services-belong-to-systemd) |
+| A 2–4 GB machine freezes or swaps constantly | No compressed swap, or a compositor on a slow CPU | [Low-RAM desktop tuning](../systems/linux/low-ram-desktop-tuning.md) |
+| A modern installer refuses to run, or the live session is unusable | RAM below the flavour's minimum | [Choosing a distribution for 64-bit legacy hardware](../systems/linux/legacy-64bit-distribution-choice.md#the-two-candidates) |
+| A 2000s BIOS ignores the USB installer | USB boot implementation or the write mode | [Install from a USB stick](../systems/linux/legacy-64bit-distribution-choice.md#install-from-a-usb-stick-on-legacy-bios) |
 
 ## Windows
 
@@ -68,6 +78,14 @@ Find the message or behavior you are seeing, then follow the link. Each row name
 | Old address still returned after a DNS change | Cached until the TTL ends | [Caches and TTL](../networking/dns-basics-and-troubleshooting.md#caches-and-ttl) |
 | Certificate name mismatch | Wrong name on the certificate | [Symptom to cause](../networking/network-troubleshooting-toolkit.md#symptom-to-cause), [Self-signed certificates](../backend/security/self-signed-certificates.md) |
 | Devices on different VLANs cannot talk | Missing route or filter | [VLANs and PVIDs](../networking/routing-and-addressing/vlans-and-pvids.md), [Routing tables](../networking/routing-and-addressing/routing-tables.md) |
+| A local name works on the server but not on phones | Firewall, network profile, or the client is not using your resolver | [Domain names and client settings](../networking/local-dns-and-intranet-hosting/local-domain-names-and-client-config.md#troubleshooting-table) |
+| `NXDOMAIN` for a private name that exists | A public resolver in the second DHCP field answered first | [Why a public second resolver breaks private names](../networking/local-dns-and-intranet-hosting/dns-failover-security-and-capacity.md#why-a-public-second-resolver-breaks-private-names) |
+| A phone ignores the local DNS entirely | Private DNS or a browser's encrypted DNS bypasses it | [How clients behave](../networking/local-dns-and-intranet-hosting/local-domain-names-and-client-config.md#how-clients-behave) |
+| A browser forces HTTPS on a local name | A `.dev`/`.app` name, or HTTPS-only mode | [Choose the name](../networking/local-dns-and-intranet-hosting/local-domain-names-and-client-config.md#choose-the-name) |
+| A certificate warning on an intranet site | Self-signed or untrusted internal CA | [TLS on a LAN](../networking/local-dns-and-intranet-hosting/intranet-web-hosting.md#tls-on-a-lan) |
+| Everyone loses DNS when one machine is off | A single resolver, with a public one in the second field | [Available choices for a second resolver](../networking/local-dns-and-intranet-hosting/dns-failover-security-and-capacity.md#available-choices-for-a-second-resolver) |
+| Realtek link flaps, drops after suspend, or needs `r8168` | Driver revision or power management | [r8169 against r8168](../networking/ethernet-link-troubleshooting/realtek-rtl8168-ethtool-and-persistence.md#r8169-against-r8168) |
+| A forced 100 Mbps link is the only working speed | Cable or port pair fault | [Physical causes](../networking/ethernet-link-troubleshooting/realtek-rtl8168-ethtool-and-persistence.md#physical-causes-worth-ruling-out) |
 
 ## Web applications and databases
 

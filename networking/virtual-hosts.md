@@ -217,3 +217,9 @@ To make it super simple for them, give your staff these 4 instructions:
 2. Receive and open the `office.txt` file (or scan a QR code with the file).
 3. Open the app, select the file, and tap Start (make sure the button turns **GREEN**).
 4. **IMPORTANT**: Open your browser and type **`http://q.psy`** (add `:port` if your server doesn't use port 80).
+
+---
+
+### Server side: what the host must do
+
+This guide is the client side: each device is told where a name points, without a DNS server. When the network has its own resolver instead, the server-side setup lives in [local DNS and intranet hosting](local-dns-and-intranet-hosting/README.md): names and records, `dnsmasq` or Technitium, and [TLS on a LAN](local-dns-and-intranet-hosting/intranet-web-hosting.md#tls-on-a-lan), which the hosts-file approach cannot provide.

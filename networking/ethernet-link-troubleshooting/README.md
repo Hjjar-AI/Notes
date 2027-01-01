@@ -14,6 +14,7 @@ Use these guides when a wired port has a light on but the operating system never
 | [Linux commands](linux-link-commands.md) | You are on Linux and need `ip`, `ethtool`, `dmesg`, `nmcli`, or a boot-time speed setting. |
 | [Windows adapter settings](windows-adapter-settings.md) | You are on Windows and need the Realtek Speed & Duplex and power-saving options. |
 | [Case record: Pentium 4 desktop](case-record-pentium-4-desktop.md) | You want the history of one failure, the results so far, and the open items. |
+| [Realtek RTL8168: drivers, ethtool and persistence](realtek-rtl8168-ethtool-and-persistence.md) | You have a Realtek gigabit chip and need the driver comparison, the full `ethtool` surface, or a persistent speed setting. |
 
 Start with the [diagnosis ladder](diagnosis-ladder.md). The case record is one worked example of it.
 

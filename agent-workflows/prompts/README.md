@@ -43,6 +43,12 @@ Use one template that fits the task and adapt it to the project scope. Arabic an
 - [Appeal - Restore Project Support](writing-and-communication/appeal-restore-project-support.md)
 - [دعوات المشاركين في بيتا - ثلاث صيغ](writing-and-communication/%D8%AF%D8%B9%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D9%8A%D9%86%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D8%A7%20-%20%D8%AB%D9%84%D8%A7%D8%AB%20%D8%B5%D9%8A%D8%BA.md)
 
+## Security and compliance reviews
+
+- [Security audit, for the AI reviewer](security-and-compliance/security-audit-review.md)
+- [Production readiness, for the AI reviewer](security-and-compliance/production-readiness-review.md)
+- [Legal and selling preparation](security-and-compliance/legal-and-selling-preparation.md)
+
 ## مراجعة الموجهات
 
 - [Prompt Review - Universal and Coding](prompt-review/prompt-review-universal-and-coding.md)
@@ -57,5 +63,6 @@ Use one template that fits the task and adapt it to the project scope. Arabic an
 - 📁 [Images and design](images-and-design/README.md) (5 files)
 - 📁 [Programming](programming/README.md) (11 files)
 - 📁 [Prompt review](prompt-review/README.md) (1 file)
+- 📁 [Security and compliance](security-and-compliance/README.md) (4 files)
 - 📁 [Thinking and organizing](thinking-and-organizing/README.md) (2 files)
 - 📁 [Writing and communication](writing-and-communication/README.md) (3 files)

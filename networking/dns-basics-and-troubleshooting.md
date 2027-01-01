@@ -69,6 +69,8 @@ sudo resolvectl flush-caches
 
 The `hosts` file maps names to addresses before any DNS query is made.
 
+Private names that a whole network must use belong in a resolver, not in individual `hosts` files. See [local DNS and intranet hosting](local-dns-and-intranet-hosting/README.md) for the naming rules (`.internal`, `home.arpa`), the records, and the single mistake that breaks them: a public resolver in the second DHCP field.
+
 | System | File |
 | --- | --- |
 | Linux and macOS | `/etc/hosts` |

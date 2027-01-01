@@ -36,3 +36,7 @@ A link at 100 Mbps has been reported with a temporary setting. Persistence acros
 - Interface names changed between messages in the conversation (`enp2s0` early on, `enp3s0` later). Confirm the name with `ip -br link` before running any command.
 - The systemd unit hardcodes the interface name and duplicates the NetworkManager setting. Keep one method.
 - A forced speed that works is evidence about the cable or port, not a finished fix.
+
+## Related
+
+Steps 2 and 3 are the driver swap in miniature; the [RTL8168 driver guide](realtek-rtl8168-ethtool-and-persistence.md) explains when `r8168-dkms` is worth trying, why a DKMS module can fail to build on the next kernel, and why the `eth100.service` pattern in step 8 should be replaced by a unit that depends on the network device rather than sleeping for five seconds.
