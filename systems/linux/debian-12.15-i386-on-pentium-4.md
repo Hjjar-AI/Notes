@@ -654,3 +654,12 @@ If Debian 12 feels too heavy, consider these alternatives:
 ---
 
 **Your Pentium 4 + Debian 12.15 i386 combination is a stable, secure, and capable system that will serve you well until at least 2028.** With the Python knowledge from this guide, you have everything you need to start developing, learning, and building projects. Good luck! 🐧🐍
+
+---
+
+## Related: 64-bit hardware and later releases
+
+This guide is for a genuinely 32-bit machine. Two related cases are covered elsewhere:
+
+- **A 64-bit-capable Pentium 4** (EM64T, confirmed by an existing 64-bit Windows installation) should use an `amd64` image. Debian 13 supports `i386` only as a co-architecture for running 32-bit software on `amd64`, so there is no 32-bit installer for new installs. See [choosing a distribution for 64-bit legacy hardware](legacy-64bit-distribution-choice.md).
+- **Memory and desktop tuning** in section 9 of this guide is superseded by the more careful treatment in [low-RAM desktop tuning](low-ram-desktop-tuning.md), in particular the interaction between zram and a disk swap file.

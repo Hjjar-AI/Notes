@@ -19,7 +19,7 @@
 | Clean explicitly named temporary files and empty folders | [workspace cleanup](workspace-cleanup/SKILL.md) |
 | Create or revise reusable skills and roles | [skill authoring](skill-authoring/SKILL.md) |
 | Map, research, write, verify, and balance a document set | [document research toolkit](document-research-toolkit.md) |
-| Prompt library (24 files) | [prompts](prompts/README.md) |
+| Prompt library (36 files) | [prompts](prompts/README.md) |
 | Kobo XLSForm skills (26 files) | [kobo-xlsform](kobo-xlsform/README.md) |
 
 - [Write repository instructions and handoffs](instructions-and-handoffs.md)
@@ -46,7 +46,7 @@ The skill folders and role prompts are portable Markdown guidance, not an instal
 - 📁 [Workspace cleanup](workspace-cleanup/README.md)
 - 📁 [Skill authoring](skill-authoring/README.md)
 - 📁 [Agent roles](roles/README.md)
-- 📁 [Prompts](prompts/README.md) (24 files)
+- 📁 [Prompts](prompts/README.md) (36 files)
 - 📁 [Kobo XLSForm skills](kobo-xlsform/README.md) (26 files)
 - [Workspace collaboration defaults](workspace-collaboration-defaults.md)
 - [Document research toolkit](document-research-toolkit.md)

@@ -9,6 +9,8 @@ Ordered reading lists for common goals. Follow a path top to bottom, and stop wh
 - [Build and release an Android app](#build-and-release-an-android-app)
 - [Build and deploy a Vue front end](#build-and-deploy-a-vue-front-end)
 - [Set up a productive editor](#set-up-a-productive-editor)
+- [Serve a named site to a local network](#serve-a-named-site-to-a-local-network)
+- [Bring an old desktop back into service](#bring-an-old-desktop-back-into-service)
 
 ## From Git basics to CI
 
@@ -98,3 +100,27 @@ Goal check: a production build served by Nginx handles a page refresh on a clien
 5. [Dev Containers and remote development](../ide/dev-containers-and-remote-development.md).
 
 [Symptom index](symptom-index.md) · [Glossary](glossary.md) · [Cheat sheets](cheat-sheets.md)
+
+## Serve a named site to a local network
+
+1. [Local DNS and intranet hosting: index and rules](../networking/local-dns-and-intranet-hosting/README.md): the three components and the mistakes that break them.
+2. [Domain names, records and client settings](../networking/local-dns-and-intranet-hosting/local-domain-names-and-client-config.md): pick `.internal` or `home.arpa`, plan the zone, understand DHCP option 6.
+3. [DNS server setup](../networking/local-dns-and-intranet-hosting/dns-server-setup.md): `dnsmasq` or Technitium, and how to verify from another device.
+4. [Intranet web hosting](../networking/local-dns-and-intranet-hosting/intranet-web-hosting.md): Caddy or Nginx, TLS on a LAN, firewall scoping.
+5. [DNS basics and troubleshooting](../networking/dns-basics-and-troubleshooting.md) and the [firewall basics](../systems/linux/firewall-basics-with-ufw.md) when something answers on one device and not another.
+6. [Failover, security and capacity](../networking/local-dns-and-intranet-hosting/dns-failover-security-and-capacity.md): a second resolver, no open resolver, pool sizing.
+7. [Nginx reverse proxy](../operations/nginx/nginx-reverse-proxy-practical-guide.md) if the site is an application rather than files.
+
+Goal check: a phone that joined the network over Wi-Fi opens `http://portal.internal` without any manual configuration, and the resolver is not reachable from the internet.
+
+## Bring an old desktop back into service
+
+1. [Choosing a distribution for 64-bit legacy hardware](../systems/linux/legacy-64bit-distribution-choice.md): Debian against Xubuntu on a Pentium 4 with 2 GB, including the 32-bit case.
+2. [Remove Snap and install native packages](../systems/linux/remove-snap-and-install-native-packages.md) if you stay on Ubuntu-family software.
+3. [Low-RAM desktop tuning](../systems/linux/low-ram-desktop-tuning.md): pick a memory strategy before copying settings.
+4. [Realtek RTL8168, ethtool and persistence](../networking/ethernet-link-troubleshooting/realtek-rtl8168-ethtool-and-persistence.md) for the usual wired-port problems on this generation of hardware.
+5. [Processes, signals and safe termination](../systems/linux/process-management-and-signals.md) and [systemd services and timers](../systems/linux/systemd-services-and-timers.md).
+6. [unattended-upgrades operations](../systems/linux/unattended-upgrades-operations.md): keep patching automatic but not disruptive.
+7. [GRUB environment block recovery](../systems/linux/grub-invalid-environment-block-recovery.md): read it once, before a power cut makes it urgent.
+
+Goal check: the machine idles under 500 MB, boots without a warning message, takes security updates on a schedule you chose, and you know which `kill` to use on a stuck browser.

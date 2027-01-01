@@ -47,7 +47,7 @@ sleep 10
 sudo ethtool enp3s0 | grep -E "Speed|Link det"
 ```
 
-To test 10 Mbps, use `speed 10`. Keeping `autoneg on` tells the chip to advertise only that speed and duplex. The setting is lost at reboot.
+To test 10 Mbps, use `speed 10`. Keeping `autoneg on` tells the chip to advertise only that speed and duplex. The setting is lost at reboot. Always look at the read-back line: a command that exits 0 can still leave the old advertisement in place.
 
 ## Make it persistent (pick one)
 
@@ -114,7 +114,9 @@ For the NetworkManager connection, set `802-3-ethernet.speed` back to `0` (autom
 
 ## Check which driver owns the port
 
-Only one driver should claim the device. The out-of-tree `r8168-dkms` package can replace the in-kernel `r8169` driver. To go back to the in-kernel driver:
+Only one driver should claim the device. The out-of-tree `r8168-dkms` package can replace the in-kernel `r8169` driver. On current Debian it lives in `non-free`; on Ubuntu 26.04 it is in `universe`. Install it only when you can name the symptom it fixes, and check `dkms status` before rebooting: a module that installs but does not build leaves no driver at all.
+
+To go back to the in-kernel driver:
 
 ```bash
 sudo apt purge r8168-dkms
@@ -136,3 +138,7 @@ nmcli con show
 ```
 
 Redact MAC addresses before posting the output anywhere public.
+
+## Go deeper
+
+This page is the quick path. For the driver comparison in full, the remaining `ethtool` surface (offloads, ring buffers, Energy Efficient Ethernet, PCIe power state, Wake-on-LAN), a comparison of the four persistence methods, and a report script, see [Realtek RTL8168: drivers, ethtool and persistence](realtek-rtl8168-ethtool-and-persistence.md).
