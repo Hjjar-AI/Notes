@@ -1,18 +1,20 @@
 ---
-title: Termux Encyclopedia Volume 1 — Foundations and the command line
+title: Termux Encyclopedia - installation and history
 ---
 
-# Termux encyclopedia, Volume 1 — Foundations and the command line
+# Termux encyclopedia — installation and history
 
 [Termux encyclopedia](termux-encyclopedia.md) · [Termux](README.md) · [Library index](../../README.md)
 
-Why the guide exists, where Termux came from, how to install it, the command line itself, and package management. Part of the [Termux encyclopedia](termux-encyclopedia.md), which indexes all four volumes; the text below is the original reference, unchanged.
+Where Termux came from, why it exists, and how to install it in 2027 without ending up on the abandoned Play Store build.
 
-Other volumes:
+Part of the [Termux encyclopedia](termux-encyclopedia.md). The text below is the original reference, unchanged; each file ends with a **current practice** section written in January 2027.
 
-- [Volume 2 — API, networking and development](termux-encyclopedia-2-api-networking-and-development.md)
-- [Volume 3 — Desktops, automation, AI and security](termux-encyclopedia-3-desktops-automation-and-security.md)
-- [Volume 4 — Use cases, troubleshooting and tuning](termux-encyclopedia-4-use-cases-troubleshooting-and-tuning.md)
+## In this volume
+
+- Foreword: Why This Guide Exists
+- Part 1: Genesis, History, and Core Philosophy
+- Part 2: Installation – The Definitive Guide
 
 ---
 
@@ -23,6 +25,7 @@ This document aims to be the single most comprehensive, exhaustive, and meticulo
 Termux is more than an app. It is a movement towards freedom, flexibility, and the democratization of computing power. In a world of walled gardens and locked-down devices, Termux stands as a bastion of the open-source ethos, proving that your phone is not just a consumption device but a powerful creation tool.
 
 ---
+
 
 ## Part 1: Genesis, History, and Core Philosophy
 
@@ -80,6 +83,7 @@ Since Termux cannot use the traditional chroot system call without root, it reli
 As repeated by the community, Termux is an "empty shell." It does not come with a specific purpose. It is a tool, and like any tool, its value is determined by how it is used. Installing Termux without a goal will lead to confusion and disillusionment. Successful users approach Termux with a question: "What problem do I want to solve?" The answers range from "I want to learn Linux" to "I want to automate my photo backup" to "I want to run a local AI model."
 
 ---
+
 
 ## Part 2: Installation – The Definitive Guide
 
@@ -152,192 +156,83 @@ Run with: chmod +x setup.sh && ./setup.sh
 
 ---
 
-## Part 3: The Linux Command Line – An Exhaustive Reference
 
-### 3.1 File System Navigation and Management
+## Current practice: where to install it in 2027
 
-Command Syntax Description Extended Notes
-ls ls -la List files and directories. -l (long format), -a (all, including hidden), -h (human-readable sizes).
-cd cd ~/storage/downloads Change directory. cd - returns to the previous directory.
-pwd pwd Print working directory. Shows absolute path.
-mkdir mkdir -p project/src Create a directory. -p creates parent directories if they don't exist.
-rmdir rmdir empty_folder Remove an empty directory. Fails if folder is not empty.
-rm rm -rf folder_name Remove files or directories. DANGEROUS: -r recursive, -f force. Use with extreme caution.
-cp cp -r source dest Copy files or directories. -r for directories, -i for interactive prompt.
-mv mv old_name new_name Move or rename. Can also move files between directories.
-touch touch file.txt Create empty file or update timestamp. Also used to create lock files.
-cat cat file.txt Display file content. Use less for large files.
-less less log.txt View file content page by page. Press q to quit, / to search.
-head head -n 20 file.txt Display first N lines. Default is 10.
-tail tail -f log.txt Display last N lines, with real-time updates. -f for "follow" (great for logs).
-ln ln -s target link Create symbolic links. -s for symbolic (soft) link. Hard links are not supported on Android.
+*Added January 2027, from the Termux wiki, the F-Droid listing and the maintainers' announcements about the Google Play build.*
 
-### 3.2 Text Processing and Searching
+### The Play Store build is an abandoned fork
 
-Command Syntax Description Advanced Use
-grep grep "error" log.txt Search for patterns. -r recursive, -i case-insensitive, -v invert.
-ripgrep (rg) rg "TODO" ./src Faster, modern grep. Automatically ignores .gitignore files.
-sed sed 's/old/new/g' file.txt Stream editor. Can replace text in files directly with -i.
-awk awk '{print $1}' data.csv Pattern scanning and text processing. Powerful for data extraction and reporting.
-cut cut -d',' -f2 data.csv Extract columns from delimited files. -d delimiter, -f field.
-sort sort -n file.txt Sort lines. -n numeric, -r reverse, -u unique.
-uniq uniq -c file.txt Report or omit repeated lines. -c count occurrences.
-wc wc -l file.txt Word count. -l lines, -w words, -c characters.
+This is the single most important fact about installing Termux today. The `com.termux` package on Google Play has been maintained by a different process since 2020 and is **not** built from the same sources, or signed with the same keys, as the official releases:
 
-### 3.3 Process Management
+| Property | F-Droid / GitHub (official) | Google Play |
+| --- | --- | --- |
+| Maintained by | Termux upstream | A separate third-party process |
+| Functionality | Current (`pkg`, all repositories) | Frozen at roughly the feature level of **v0.108** (2020) |
+| Signing key | Upstream key | **Different key** |
+| Companion apps (API, Boot, Float, Styling, Task, Widget) | Available, matching keys | Not published by the same signer |
+| Status | Actively released | **Deprecated** — no updates |
 
-Command Description
-ps aux List all running processes.
-top Real-time process viewer.
-htop Enhanced top with mouse support.
-kill PID Terminate a process by ID.
-killall process_name Terminate all processes with that name.
-jobs List background jobs in the current shell.
-bg Resume a suspended job in the background.
-fg Bring a background job to the foreground.
-nohup Run a command immune to hangups (use & to background).
+Two practical consequences, both of which bite people in the middle of a workflow:
 
-### 3.4 Disk and Storage Management
+1. **You cannot update a Play install into an F-Droid install.** Android refuses an APK whose signature does not match the installed one. The only path is uninstall and reinstall — which deletes `/data/data/com.termux` and every file in `~`.
+2. **You must uninstall *all* companion apps**, not just the base app. `Termux:API`, `:Boot`, `:Float`, `:Styling`, `:Task`, `:Widget` are signed separately; leaving one behind means the new base app cannot talk to it, and API calls fail with a permission or "not installed" error that looks like a bug in your script.
 
-Command Description
-df -h Show disk usage for all mounted file systems.
-du -sh * Show total size of each item in the current directory.
-du -h --max-depth=1 Show sizes of subdirectories.
-mount Show mounted file systems.
-umount Unmount a file system (requires root/proot).
-
-### 3.5 User and Permissions Management
-
-Command Description
-whoami Show current username.
-passwd Change password for the current user.
-chmod Change file permissions (e.g., chmod +x script).
-chown Change file ownership (requires root/proot).
-su Switch user (requires root/proot).
-
-### 3.6 The Hidden Power: Environment Variables
-
-Environment variables configure the behavior of the shell and programs.
-
-Variable Description Example
-PATH List of directories to search for executables. export PATH=$PATH:~/bin
-HOME Home directory. Default is /data/data/com.termux/files/home.
-PREFIX Termux installation directory. Default is /data/data/com.termux/files/usr.
-TERM Terminal type. export TERM=xterm-256color
-EDITOR Default text editor. export EDITOR=nano
-LANG Language/locale setting. export LANG=en_US.UTF-8
-
----
-
-## Part 4: Package Management – The Heart of Termux
-
-### 4.1 Understanding the pkg Command
-
-pkg is a wrapper around apt that automatically handles permissions and fixes common issues. Use pkg in all cases to avoid problems.
-
-#### 4.1.1 Core pkg Commands
-
-Command Description Example
-pkg update Refresh the package list. pkg update
-pkg upgrade Upgrade all installed packages. pkg upgrade -y
-pkg install Install a package. pkg install python
-pkg uninstall Remove a package. pkg uninstall vim
-pkg list-installed List installed packages. pkg list-installed
-pkg search Search for a package. pkg search ffmpeg
-pkg show Show package details. pkg show nodejs
-pkg files List files installed by a package. pkg files git
-pkg reinstall Reinstall a package. pkg reinstall openssh
-pkg clean Remove downloaded .deb files (frees space). pkg clean
-
-#### 4.1.2 Repository Management
-
-Termux uses multiple repositories to organize packages:
-
-Repository Purpose Installation Command
-main Core packages (default). Included.
-root Packages that require root (still usable with proot). pkg install root-repo
-x11 Graphical and desktop-related packages. pkg install x11-repo
-tur Third-party user repository (code-server, etc.). pkg install tur-repo
-
-To change the mirror (if downloads are slow):
+If the device currently runs the Play build, back up before switching:
 
 ```bash
-termux-change-repo
+# inside the old Termux: push $HOME somewhere the reinstall cannot delete
+tar czf /sdcard/termux-home-$(date +%F).tgz -C ~ . 
+ls -lh /sdcard/termux-home-*.tgz
 ```
 
-Controls: SPACE to select, ENTER to confirm.
+Then uninstall everything, install from F-Droid, and restore:
 
-### 4.2 Advanced Package Management with apt
+```bash
+tar xzf /sdcard/termux-home-$(date +%F).tgz -C ~
+pkg update && pkg upgrade -y
+```
 
-While pkg is recommended, you can also use apt directly for more granular control.
+### Install order that avoids the classic failure
 
-Command Description
-apt update Update package index.
-apt upgrade Upgrade packages.
-apt install Install package.
-apt remove Remove package.
-apt purge Remove package and configuration files.
-apt autoremove Remove unused dependencies.
-apt clean Clean package cache.
+1. Install **F-Droid** itself (from `f-droid.org`, not from a link in a chat message).
+2. Install **Termux** from F-Droid. The listing is the authority on the current version and the minimum Android release; do not trust a version number quoted in a screenshot.
+3. Install only the companion apps you will use, **from the same source, in the same session** — signature matching is per-app, and a mismatched set fails silently.
+4. Open Termux and run:
 
-### 4.3 The Complete Package Catalog (Essential Picks)
+```bash
+pkg update -y && pkg upgrade -y
+termux-setup-storage          # grants access to shared storage; asks for permission
+pkg install termux-api        # only if the Termux:API app is installed too
+```
 
-Category Package Description
-Essentials python Python 3 interpreter.
- git Version control.
- curl HTTP client.
- wget Download utility.
- nano Simple text editor.
- vim Advanced text editor.
- openssh SSH client and server.
- termux-api Hardware integration.
- proot User-space chroot.
-Development clang C/C++ compiler.
- gcc GNU C compiler (alternative).
- make Build automation.
- cmake Cross-platform build system.
- nodejs JavaScript runtime.
- ruby Ruby interpreter.
- golang Go language.
- rust Rust language.
- openjdk-17 Java development kit.
- php PHP interpreter.
- lua Lua interpreter.
-Networking nmap Network scanner.
- iperf3 Bandwidth measurement.
- tcpdump Packet capture.
- netcat-openbsd Networking Swiss Army knife.
- dnsutils DNS tools (dig, nslookup).
-Text Processing ripgrep Faster grep.
- jq JSON processor.
- yq YAML processor.
- csvkit CSV manipulation tools.
-Multimedia ffmpeg Audio/video conversion.
- yt-dlp YouTube/downloader.
- imagemagick Image editing.
- exiftool Metadata viewer/editor.
- mpv Media player.
-System Tools htop Interactive process viewer.
- tmux Terminal multiplexer.
- zsh Enhanced shell.
- fish Friendly interactive shell.
- cronie Cron scheduler.
- rsync Fast file synchronization.
- rclone Cloud storage sync.
- proot-distro Install Linux distros.
-Database sqlite Lightweight SQL database.
- mariadb MySQL compatible.
-Web Servers nginx High-performance web server.
- apache2 Apache web server.
-Fun cmatrix Matrix rain.
- sl ASCII train.
- cowsay Talking cow.
- figlet ASCII banners.
- lolcat Rainbow output.
+`termux-setup-storage` creates `~/storage/` with symlinks (`shared`, `downloads`, `dcim`, `external-1`). It is a broad grant — everything on shared storage becomes readable — and it is required by almost every real workflow, so make the decision consciously rather than clicking through the dialog.
+
+### Android 12 and later: the phantom process killer
+
+Android 12 introduced a limit on child processes spawned by apps ("phantom processes"). Termux is exactly the kind of app it targets: run `sshd`, a language server, three `tmux` panes and a compiler, and Android starts killing them with no warning — the app stays open, the processes vanish.
+
+Symptom: a long job dies at a random minute, `tmux` panes disappear, `sshd` stops accepting connections though the app looks alive.
+
+Fixes, in order of reliability:
+
+1. **Battery: Unrestricted.** Settings → Apps → Termux → Battery → *Unrestricted*. On some OEM skins this is under "App launch" or "Background activity" instead.
+2. **Disable "Pause app activity if unused"** (same screen on Android 12+). Left on, an unused Termux is frozen.
+3. **Lock the app in the recents screen** (the padlock icon, where the OEM provides one). Stops the task-killer sweeping it.
+4. **`termux-wake-lock`** around long work, and `termux-wake-unlock` after — it holds a partial wake lock and shows a persistent notification, which is what keeps both the CPU and the process alive:
+
+```bash
+termux-wake-lock
+ffmpeg -i in.mp4 -c:v libx264 -preset veryfast out.mp4
+termux-wake-unlock
+```
+
+5. For the terminal-only case, `settings put global settings_enable_monitor_phantom_procs false` disables the killer system-wide through `adb` — it is a device-wide change, needs developer options, and resets on reboot. Treat it as a last resort, not a setup step.
+
+### Why not just use a desktop VM or WSL instead
+
+Because the phone is the device you always have. Termux runs natively on the same CPU, with no emulation layer, and can reach the phone's own sensors, SMS, camera and notification system through [Termux:API](termux-encyclopedia-03-termux-api-and-hardware.md). That combination — a real Linux userland plus the phone's hardware — is what nothing else on Android offers, and it is why the project is worth the installation friction.
 
 ---
 
-
----
-
-[Back to the encyclopedia index](termux-encyclopedia.md) · [Termux hub](README.md)
+[Back to the encyclopedia index](termux-encyclopedia.md) · [Termux](README.md)

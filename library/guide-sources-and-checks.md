@@ -445,3 +445,34 @@ The audit is [recorded separately](../library/repository-audit-2027-01-02.md), i
 The splits kept every anchor: the Termux encyclopedia became [an index](../systems/termux/termux-encyclopedia.md) and four volumes, and the Django guide became [an index](../backend/django/django-web-server-and-complex-logic.md) with parts 1 and 2, keeping the original section numbers. The GitHub workflow review had two homes — a 30-line standalone file and a 54-line skill — and the standalone file's method was merged into the skill's checklist before the file was removed. `android-hosts-file.md` moved from `routing-and-addressing/` to `local-dns-and-intranet-hosting/`, where the other local-name material lives, with both referencing indexes updated.
 
 Source: the three PDFs above, read as images; a scripted audit of all 535 Markdown files; and the two maintenance checkers. No guide's instructions were executed, no external link was tested, and no rendering was inspected. Repository link and snippet checks pass at the end of the pass.
+
+## 2027-01-02 (later) — Second-level split: nine Termux volumes and six Django parts, each extended
+
+The first cut of the two oversized guides was rejected as insufficient, correctly: the Termux encyclopedia had become four volumes of 343, 475, 559 and 581 lines, and the Django guide two parts of 901 and 841. Both were divided, and neither was *extended* — the text was moved, not grown. This pass splits both to one topic per file and adds a **current practice** section to every resulting file, written against the state of the projects in January 2027.
+
+| Guide | Before | After |
+| --- | --- | --- |
+| [Termux encyclopedia](../systems/termux/termux-encyclopedia.md) | index + 4 volumes (343–581 lines) | index + 9 volumes (238–470 lines) |
+| [Django web server](../backend/django/django-web-server-and-complex-logic.md) | index + 2 parts (841, 901) | index + 6 parts (289–632) |
+
+Nothing was removed. Part and section numbers are unchanged, so "Part 17" and "section 14" still resolve exactly as before; the index pages gained a second level (guide index → volume index → part) and every file opens with the list of parts it contains. Roughly 1,900 lines of new material were added across the fifteen files.
+
+**What the Termux extension records** (Play Store, F-Droid and Android background-execution behaviour, checked 2 January 2027):
+
+- The **Google Play build is an abandoned fork**, frozen at roughly the feature level of v0.108, signed with different keys. It cannot be updated into an F-Droid install, and switching requires uninstalling the base app *and every companion app* — which deletes `~`. The official sources are F-Droid and the GitHub releases.
+- **Android 12+ phantom-process killer**: background work is reaped without warning unless battery is set to Unrestricted, "Pause app activity if unused" is disabled, the app is locked in recents, and `termux-wake-lock` is held. The `settings put … phantom_procs false` escape hatch is device-wide and needs ADB.
+- **Mirrors and keys**: `termux-change-repo` is the fix for 404s and signature errors; `tur-repo` remnants are the usual cause of `CANNOT LINK EXECUTABLE`.
+- **Termux:API needs two halves** (app + package) and per-feature runtime permissions; sensor sampling stops when the screen is off.
+- `termux-job-scheduler` (Android JobScheduler, 15-minute floor, survives app death) versus `termux-services`/runit versus `tmux` + wake lock — three mechanisms with three different guarantees.
+- Emulation arithmetic: `proot-distro` runs a same-architecture rootfs near-native; QEMU on an unrooted device is pure software emulation and is not a practical desktop.
+
+**What the Django extension records** (release pages and download page, checked 2 January 2027):
+
+- **Supported versions**: 5.2 LTS (5.2.20, extended support to April 2028), 6.0 (out of mainstream since 4 August 2026, security only to April 2027 — do not start new work on it), 6.1 (6.1.4, mainstream to April 2027), 6.2 LTS in April 2027. From Django 2028 the versioning changes to `YYYY` with three-year support for every feature release.
+- **Floors**: 6.1 requires Python 3.12–3.15, PostgreSQL 15+, MySQL 8.4+, MariaDB 10.11+, SQLite 3.37+.
+- **Django 6.0**: native CSP (`ContentSecurityPolicyMiddleware`, `SECURE_CSP`/`SECURE_CSP_REPORT_ONLY`, `CSP.SELF`/`CSP.NONCE`, the `csp` context processor, `csp_override`/`csp_exempt`), template partials (`{% partialdef %}`/`{% partial %}` and `template_name#partial`, including in `render`), the **tasks framework** (`django.tasks`, `@task`, `.enqueue()`, `TASKS`) whose only bundled backends are `ImmediateBackend` (synchronous) and `DummyBackend` — **no worker ships**, so Celery/RQ/dramatiq still decide production reliability — `AsyncPaginator`/`AsyncPage`, and PBKDF2 raised to 1,200,000 iterations.
+- **Django 6.1**: `QuerySet.fetch_mode()` with `FETCH_ONE`/`FETCH_PEERS`/`FETCH_RAISE` (`FieldFetchBlocked` turns N+1 into an exception); `first()`/`last()` no longer fall back to primary-key ordering after a bare `order_by()`; `forkserver` parallel test databases; `MAILERS` introduced and slated to replace `EMAIL_BACKEND` in 7.0.
+
+Sources: `docs.djangoproject.com` release notes for 6.0 and 6.1 and the Django download page (support dates and latest patch versions); `termux` wiki pages on package management, SSH, X11 and Termux:API, the F-Droid listing, and the maintainers' statements about the Google Play fork. Package names in the Termux volumes that vary by mirror are flagged in the text (`pkg search` first).
+
+Checks at the end of this pass: 544 Markdown files, 4,389 local links, 0 link problems, snippet check clean. No command in either guide was executed on a device, and no Django project was built or deployed as part of the pass.
