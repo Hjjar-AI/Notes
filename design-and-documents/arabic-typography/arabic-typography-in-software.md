@@ -152,7 +152,7 @@ Sizes:
 
 ## Unicode ranges and subsetting
 
-For `@font-face` `unicode-range`, the blocks that matter:
+For `@font-face` `unicode-range`, the blocks that matter. The authoritative lists are the [Unicode code charts](https://www.unicode.org/charts/) — the [Arabic chart, U+0600–U+06FF](https://www.unicode.org/charts/PDF/U0600.pdf) is the one you will open most — and the [Unicode Character Database](https://www.unicode.org/Public/UCD/latest/). For bidirectional text, the rules the browser follows are in [UAX #9](https://www.unicode.org/reports/tr9/), which is why an unmarked number inside an Arabic sentence can end up on the wrong side:
 
 | Block | Range | Contains |
 | --- | --- | --- |
@@ -164,6 +164,12 @@ For `@font-face` `unicode-range`, the blocks that matter:
 | Arabic Mathematical Alphabetic Symbols | `U+1EE00–U+1EEFF` | Rare; skip unless required |
 
 Subset to what the document uses, but include the diacritics, or the text loses its vowel marks. Subsetting tools and a worked example are in [offline HTML to PDF](../offline-html-to-pdf/SKILL.md) and its `subset_font.sh`.
+
+Three practical notes on ranges:
+
+- Cover `U+0600–U+06FF` in full rather than picking characters: the block also holds the Arabic-Indic digits, the comma, semicolon and question mark, and the tatweel used for kashida.
+- Add `U+0750–U+077F` and `U+0870–U+08FF` if the text is Qur'anic, African or South Asian; missing marks there render as boxes rather than as "slightly wrong".
+- Do not subset a Nasta'liq face by codepoint alone. Its shaping pulls in glyphs through OpenType lookups, so a codepoint-complete subset can still break a word; test with the words the page actually contains.
 
 ## From type to vector lettering
 
@@ -178,4 +184,4 @@ When the job needs Jali Thuluth, interlocking square Kufic or an exact architect
 
 For square Kufic, draw on a grid: define the cell size, keep strokes and gaps equal, and construct each letter inside whole cells. An algorithm or a grid template beats eyeballing.
 
-Sources and checks: distilled in January 2027 from an external draft guide, with the software paths and CSS rules kept as the draft states them and the composition notes corrected (Tasmeem discontinued in 2021; no open Thuluth font). Source-only review: no application was configured and no page was rendered here, so menu names in particular may differ slightly by version — the behaviour described is the part that is stable.
+Sources and checks: distilled in January 2027 from an external draft guide, with the software paths and CSS rules kept as the draft states them and the composition notes corrected (Tasmeem discontinued in 2021; no Thuluth or Diwani family on Google Fonts or in SIL's catalogue). The Unicode block table, the charts and UAX #9 references were checked against the Unicode Consortium's published pages in January 2027; the chart PDFs themselves were not opened here. Source-only review: no application was configured and no page was rendered here, so menu names in particular may differ slightly by version — the behaviour described is the part that is stable.

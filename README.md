@@ -31,6 +31,7 @@
 | Choose Arabic calligraphy styles, fonts or RTL behaviour | [Arabic typography](design-and-documents/arabic-typography/README.md) |
 | Build a web front end or copy UI templates | [Frontend](frontend/README.md) |
 | Find launchers, converters or note migration instructions | [Tools and scripts](tools/README.md) |
+| Learn to code from the beginning: Git, HTTP, SQL, login, Linux, testing, deployment, Android | [Programming foundations: twelve guides](learning/programming-foundations/README.md) |
 | Find reading roadmaps and saved study notes | [Learning and research](learning/README.md) |
 | Review AI-written code, plan a project before the first prompt, or diagnose a failing test | [Vibe coding](vibe-coding/README.md) |
 | Look up commands and syntax quickly | [Cheat sheets and quick references](library/cheat-sheets.md) |
@@ -57,7 +58,7 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 
 | Folder | Files |
 | --- | --- |
-| [`agent-workflows/`](agent-workflows/README.md) | 124 |
+| [`agent-workflows/`](agent-workflows/README.md) | 125 |
 | [`ai/`](ai/README.md) | 11 |
 | [`android/`](android/README.md) | 29 |
 | [`backend/`](backend/README.md) | 36 |
@@ -67,7 +68,7 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | [`git/`](git/README.md) | 64 |
 | [`hardware/`](hardware/README.md) | 7 |
 | [`ide/`](ide/README.md) | 14 |
-| [`learning/`](learning/README.md) | 3 |
+| [`learning/`](learning/README.md) | 16 |
 | [`library/`](library/README.md) | 6 |
 | [`networking/`](networking/README.md) | 41 |
 | [`operations/`](operations/README.md) | 38 |

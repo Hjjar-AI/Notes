@@ -53,6 +53,8 @@ Find the message or behavior you are seeing, then follow the link. Each row name
 | A 2–4 GB machine freezes or swaps constantly | No compressed swap, or a compositor on a slow CPU | [Low-RAM desktop tuning](../systems/linux/low-ram-desktop-tuning.md) |
 | A modern installer refuses to run, or the live session is unusable | RAM below the flavour's minimum | [Choosing a distribution for 64-bit legacy hardware](../systems/linux/legacy-64bit-distribution-choice.md#the-two-candidates) |
 | A 2000s BIOS ignores the USB installer | USB boot implementation or the write mode | [Install from a USB stick](../systems/linux/legacy-64bit-distribution-choice.md#install-from-a-usb-stick-on-legacy-bios) |
+| `Permission denied` on a file you own | A parent directory lacks the execute bit, or the mount is `noexec` | [Permissions](../learning/programming-foundations/06-linux-basics.md#8-permissions) |
+| `ssh: connect to host … port 22: Connection refused` | `sshd` is not running, or the firewall blocks it | [Services and systemctl](../learning/programming-foundations/06-linux-basics.md#10-services-with-systemd) |
 
 ## Windows
 
@@ -102,6 +104,10 @@ Find the message or behavior you are seeing, then follow the link. Each row name
 | Duplicate records after a retry | A non-idempotent write | [Idempotency and concurrency](../backend/apis/http-api-design-checklist.md#idempotency-and-concurrency) |
 | Tests pass locally but fail in CI | Version or environment difference | [Make tests reliable](../backend/testing/testing-django-and-flask-with-pytest.md#make-tests-reliable) |
 | Blank page after deploying a Vue app | Wrong base path or missing route fallback | [Node and frontend troubleshooting](../frontend/node-and-frontend-tooling.md#troubleshooting) |
+| CORS error in the browser console | The API did not allow that origin; fix with a header or a proxy | [CORS](../learning/programming-foundations/02-http-and-json.md#14-cors) |
+| 500 with no message in the browser | The traceback is in the server log, not the response | [Reading errors and logs](../learning/programming-foundations/03-errors-and-logs.md) |
+| Login works, then every request is 401 | The token is stored but not sent, or the session cookie is blocked | [Login and permissions](../learning/programming-foundations/05-login-and-permissions.md) |
+| Data appears, then vanishes after a redeploy | The app is writing to a development SQLite file inside the image | [Backups](../learning/programming-foundations/04-databases-and-sql.md#18-backups) |
 
 ## Containers
 
@@ -122,6 +128,9 @@ Find the message or behavior you are seeing, then follow the link. Each row name
 | Imports underlined but the code runs | Editor uses a different interpreter | [Common problems in VS Code](../ide/python-environments-and-testing-in-vscode.md#common-problems) |
 | `ERESOLVE`, `EACCES`, unsupported engine | npm dependency or permission issue | [Node and frontend troubleshooting](../frontend/node-and-frontend-tooling.md#troubleshooting) |
 | `process is not defined` in browser code | Vite uses `import.meta.env` | [Node and frontend troubleshooting](../frontend/node-and-frontend-tooling.md#troubleshooting) |
+| `command not found: python` | The virtual environment is not active | [Linux basics](../learning/programming-foundations/06-linux-basics.md) |
+| `EADDRINUSE: address already in use` | An old dev server still holds the port | [Processes and ports](../learning/programming-foundations/06-linux-basics.md#9-processes-and-ports) |
+| Tests pass alone and fail together | Shared state or order dependence between tests | [How to write one good test](../learning/programming-foundations/07-testing.md#3-how-to-write-one-good-test) |
 
 ## Android
 
@@ -133,6 +142,10 @@ Find the message or behavior you are seeing, then follow the link. Each row name
 | KSP, kapt or incremental build failures | Stale generated metadata | [Build and cache troubleshooting](../android/build-and-toolchains/build-cache-troubleshooting.md) |
 | App behaves differently on an older Android version | API level differences | [Android compatibility](../android/compatibility/README.md) |
 | The phone cannot reach a development server | Wrong address or blocked port | [Reach a local server from the device](../android/build-and-toolchains/adb-and-gradle-cheat-sheet.md#reach-a-local-server-from-the-device), [Device diagnostics](../android/devices-and-ui/device-diagnostics-and-network-connections.md) |
+| The emulator cannot reach your local server | `localhost` means the device; the host is `10.0.2.2` | [Local network only](../learning/programming-foundations/08-deployment-and-networking.md) |
+| State disappears when the screen rotates | State held in the composable or activity instead of a ViewModel | [State](../learning/programming-foundations/12-android-basics.md#5-state) |
+| Works in debug, breaks in the release build | R8 removed code reached only through reflection or serialization | [Building and signing](../learning/programming-foundations/12-android-basics.md#14-building-and-signing) |
+| Wi-Fi device discovery stops working on newer Android | Local-network permission once the app targets API 37 | [Permissions](../learning/programming-foundations/12-android-basics.md#9-permissions) |
 
 ## Security incidents
 

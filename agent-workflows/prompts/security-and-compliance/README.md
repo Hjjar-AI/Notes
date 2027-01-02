@@ -13,6 +13,7 @@ Instructions you give an AI reviewer before it audits an application. Each templ
 | [Security audit review](security-audit-review.md) | You want an adversarial review of authentication, authorisation, data exposure and mobile or platform clients, with proof for every finding. |
 | [Production readiness review](production-readiness-review.md) | The app works and you need to know whether it can be installed, updated, backed up, restored and supported for a paying customer. |
 | [Legal and selling preparation](legal-and-selling-preparation.md) | You are preparing to sell or publish, and need the facts a lawyer or an app store will ask for. It is not legal advice. |
+| [Syria: app licensing, personal data and selling](syria-app-licensing-data-and-selling.md) | You sell (or plan to sell) in Syria, or you want a worked example of what answering the general checklist actually looks like in one country. |
 
 ## How the three fit together
 
@@ -28,6 +29,10 @@ Instructions you give an AI reviewer before it audits an application. Each templ
 - No code changes before the owner approves the finding list.
 - Never print a secret in full, and never put one in a report.
 - A fix is not done until a test that failed before it now passes.
+
+## The country layer
+
+The three prompts above are deliberately country-neutral: they tell you which facts to collect and which questions to ask, not what the answer is in any jurisdiction. [The Syrian note](syria-app-licensing-data-and-selling.md) is the worked example — one country, its health-app licence, its data-protection law, its cybercrime retention duty and its store and sanctions situation, with every claim marked as primary text or secondary source. Read it as a model for the country note you need, not as a substitute for one.
 
 ## Adapting a prompt
 
