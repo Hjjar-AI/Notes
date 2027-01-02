@@ -30,11 +30,13 @@ Local models, context preparation, access notes, and saved configuration guides.
 
 ## Local Models
 
+- [Local models - folder index](local-models/README.md) — engines, hardware constraints and the recipes below
 - [Offline LLMs on Legacy PCs](local-models/offline-llms-on-legacy-pcs.md)
 - [Lightweight Local AI Runners on Linux](local-models/lightweight-local-ai-runners-on-linux.md)
 - [Qwen2.5-3B on Low-Spec Hardware](local-models/qwen2.5-3b-on-low-spec-hardware.md)
 
 ## Prompting
 
+- [Prompting - folder index](prompting/README.md) — context preparation and the prompt libraries below
 - [Medical study prompting guide (Arabic)](prompting/medical-study-prompting-guide.md)
 - [Medical study prompt library (Arabic)](prompting/medical-study-prompt-library.md)

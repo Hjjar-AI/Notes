@@ -1,224 +1,28 @@
 ---
-title: Termux Encyclopedia Volume 4 — Use cases, troubleshooting and tuning
+title: Termux Encyclopedia - tuning, web stacks and advanced topics
 ---
 
-# Termux encyclopedia, Volume 4 — Use cases, troubleshooting and tuning
+# Termux encyclopedia — tuning, web stacks and advanced topics
 
 [Termux encyclopedia](termux-encyclopedia.md) · [Termux](README.md) · [Library index](../../README.md)
 
-Novelty and real use cases, the troubleshooting chapter, customisation, performance, storage, data science, web stacks, CI, game dev, the FAQ and what comes next. Part of the [Termux encyclopedia](termux-encyclopedia.md), which indexes all four volumes; the text below is the original reference, unchanged.
-
-Other volumes:
-
-- [Volume 1 — Foundations and the command line](termux-encyclopedia-1-foundations-and-cli.md)
-- [Volume 2 — API, networking and development](termux-encyclopedia-2-api-networking-and-development.md)
-- [Volume 3 — Desktops, automation, AI and security](termux-encyclopedia-3-desktops-automation-and-security.md)
-
----
-
-## Part 15: Fun and Novelty – Terminal Entertainment
-
-### 15.1 ASCII Art and Animations
-
-Command Description Install
-telnet towel.blinkenlights.nl Watch Star Wars Episode IV in ASCII. Built-in (telnet)
-ssh netris.rocketnine.space Play Tetris over SSH. Built-in (ssh)
-cmatrix Matrix digital rain. pkg install cmatrix
-sl Steam locomotive (run when you mistype ls). pkg install sl
-cowsay A talking cow. pkg install cowsay
-figlet Text to ASCII banners. pkg install figlet
-lolcat Rainbow text output. pkg install lolcat
-fortune Random quotes. pkg install fortune
-pipes.sh Animated pipes screensaver. pkg install pipes.sh
-cacafire Fireworks in terminal. pkg install cacafire
-asciiquarium Animated aquarium. pkg install asciiquarium
-
-Example:
-
-```bash
-figlet "Hello World" | lolcat
-cowsay -f tux "I love Termux"
-```
-
-### 15.2 Text-Based Games
-
-Game Description Install
-Dungeon (Dunnet) Classic text adventure. pkg install emacs; emacs -batch -l dunnet
-Nethack Roguelike dungeon crawler. pkg install nethack
-Angband Another roguelike. pkg install angband
-2048 CLI The popular number game. git clone https://github.com/tiehuis/2048-cli.git
-PacMan4console ASCII Pac-Man. pkg install pacman4console
-Snake Classic Snake game. pkg install snake
-
-### 15.3 Terminal Radio Player (Community Script)
-
-The community has shared a full radio player script with:
-
-· ASCII banner.
-· Menu of stations.
-· Network connectivity checks.
-· Integration with mpv and ffmpeg for recording.
-· Rclone backup to Google Drive.
-
-### 15.4 Terminal-based Git Client
-
-Use tig for a beautiful Git repository browser.
-
-```bash
-pkg install tig
-tig
-```
-
----
-
-## Part 16: Real-World Use Cases – Stories from the Community
-
-### 16.1 The Sysadmin
-
-"I use Termux to connect to my Kubernetes clusters using kubectl. When I'm away from my desk, I can check on pod statuses, scale deployments, and even troubleshoot issues without needing a laptop. My team thinks I'm a wizard."
-
-### 16.2 The Developer
-
-"I maintain a 25K+ lines of code codebase entirely in Termux. I use Neovim with LSP, run tests, and push to GitHub. The phone is my main development machine when I travel."
-
-### 16.3 The Student
-
-"I used Termux to complete a React Native tutorial during a long train commute. I had a full development environment, and by the time I arrived, I had built a working app."
-
-### 16.4 The Digital Nomad
-
-"Termux + Dex + a portable monitor is my entire workstation. I can develop, take notes, and manage my business from a Samsung phone. I haven't used a laptop in months."
-
-### 16.5 The Farmer
-
-"I don't have a smart home, but I use Termux to automate my farm operations. I have scripts that organize my work photos by date, calculate feed costs, and even turn on irrigation systems via MQTT."
-
-### 16.6 The AI Enthusiast
-
-"I run a fully offline AI assistant on my phone. I use termux-speech-to-text and termux-tts-speak with Ollama. It helps me take notes, answer questions, and even control my smart devices via voice."
-
-### 16.7 The Maker
-
-"I use Termux to flash firmware to microcontrollers (ESP8266, Arduino) via USB-OTG. I can program and debug my IoT devices directly from my phone in the field."
-
----
-
-## Part 17: Troubleshooting – The Ultimate Problem Solver
-
-### 17.1 Package Installation Issues
-
-Symptom Solution
-Package not found Run pkg update first.
-Unable to locate package Ensure you have the correct repository (e.g., x11-repo for graphical packages).
-Download failed Check internet connection; try termux-change-repo to change mirror.
-Key expired Update packages: pkg upgrade.
-DPKG interrupted Run dpkg --configure -a.
-
-### 17.2 Permission Errors
-
-Symptom Solution
-Permission denied on script chmod +x script.sh
-Storage access denied Run termux-setup-storage and grant permission in Android settings.
-Cannot write to /sdcard Use ~/storage/emulated/0 instead of /sdcard.
-Operation not permitted You may need proot or root.
-
-### 17.3 Process and Performance Issues
-
-Symptom Solution
-Screen off kills the process Use termux-wake-lock.
-Termux is slow Use termux-change-repo for faster package downloads; limit background processes.
-Out of memory Close other apps; use lighter packages.
-Termux is killed by Android On Android 12+, disable the phantom process killer (requires ADB).
-
-### 17.4 Network and Connectivity Issues
-
-Symptom Solution
-Cannot connect to SSH Check sshd is running: `ps aux
-Ping fails Check internet connectivity; check DNS: dig google.com.
-WiFi not available Check permissions in Android settings.
-Port forwarding fails Ensure port is not blocked by firewall.
-
-### 17.5 X11 and Desktop Issues
-
-Symptom Solution
-Blank screen Check DISPLAY variable; ensure termux-x11 :0 -ac is running.
-DBus errors Install dbus-x11 inside proot: apt install dbus-x11.
-No sound Start PulseAudio: pulseaudio --start.
-Input not working Run setxkbmap us inside proot.
-Poor performance Use a lighter desktop (LXDE, i3).
-
-### 17.6 API Issues
-
-Symptom Solution
-command not found Ensure termux-api package is installed.
-Permission denied Grant the permission in Android settings for that specific API (camera, location, etc.).
-API returns error Check the JSON output for error messages.
-
-### 17.7 Complete Reinstall (Nuclear Option)
-
-1. Uninstall all Termux apps (main + add-ons).
-2. Reinstall from F-Droid.
-3. Restore backup (if available).
-4. Run pkg update && pkg upgrade.
-
----
-
-## Part 18: Customization – Make It Yours
-
-### 18.1 Shell Customization (Zsh with Oh-My-Zsh)
-
-```bash
-pkg install zsh curl
-sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-```
-
-### 18.2 Powerline and Starship Prompt
-
-```bash
-pkg install starship
-echo 'eval "$(starship init bash)"' >> ~/.bashrc
-```
-
-### 18.3 Custom Aliases
-
-Add to ~/.bashrc:
-
-```bash
-alias cpy='termux-clipboard-set'
-alias pst='termux-clipboard-get'
-alias ll='ls -la'
-alias ..='cd ..'
-alias ...='cd ../..'
-alias rm='rm -i'
-alias cp='cp -i'
-alias mv='mv -i'
-alias update='pkg update && pkg upgrade'
-alias edit='nano'
-```
-
-### 18.4 Keyboard Configuration
-
-Edit ~/.termux/termux.properties to add extra keys:
-
-```
-extra-keys = [['ESC','/', '-', 'HOME', 'END', 'PGUP', 'PGDN']]
-```
-
-### 18.5 Theme (Termux:Styling)
-
-· Select from dozens of color schemes: monokai, solarized, dracula, nord, gruvbox, etc.
-· Choose fonts like Fira Code for programming ligatures.
-
-### 18.6 Motd (Message of the Day)
-
-Create ~/.termux/motd.sh to display a custom message on startup.
-
-```bash
-#!/bin/bash
-echo "Welcome to Termux!"
-echo "Today is $(date)"
-echo "Uptime: $(uptime | awk '{print $3}')"
-```
+Performance, external storage, data science, web stacks, CI, ethical security testing, game development, community, the FAQ and what comes next.
+
+Part of the [Termux encyclopedia](termux-encyclopedia.md). The text below is the original reference, unchanged; each file ends with a **current practice** section written in January 2027.
+
+## In this volume
+
+- Part 19: Performance Optimization and Resource Management
+- Part 20: External Storage and USB Peripherals
+- Part 21: Data Science and Scientific Computing
+- Part 22: Web Development Stacks and Server Environments
+- Part 23: CI/CD and GitHub Actions Integration
+- Part 24: Reverse Engineering and Penetration Testing (Ethical)
+- Part 25: Game Development and Graphics Programming
+- Part 26: Community Resources and Further Learning
+- Part 27: Frequently Asked Questions (FAQ)
+- Part 28: The Future of Termux
+- Part 29: Conclusion – The Journey Awaits
 
 ---
 
@@ -262,6 +66,7 @@ find ~ -type f -size +100M
 
 ---
 
+
 ## Part 20: External Storage and USB Peripherals
 
 ### 20.1 Accessing SD Card and USB Drives
@@ -281,6 +86,7 @@ find ~ -type f -size +100M
 · Use Hacker's Keyboard app for better key support on screen.
 
 ---
+
 
 ## Part 21: Data Science and Scientific Computing
 
@@ -321,6 +127,7 @@ Then access via http://localhost:8888.
 
 ---
 
+
 ## Part 22: Web Development Stacks and Server Environments
 
 ### 22.1 LAMP Stack (Linux, Apache, MySQL, PHP)
@@ -359,6 +166,7 @@ npm install -g express-generator create-react-app
 
 ---
 
+
 ## Part 23: CI/CD and GitHub Actions Integration
 
 ### 23.1 Act: Run GitHub Actions Locally
@@ -391,6 +199,7 @@ rsync -av build/ user@server:/var/www/
 
 ---
 
+
 ## Part 24: Reverse Engineering and Penetration Testing (Ethical)
 
 ### 24.1 Ethical Pentesting Tools
@@ -413,6 +222,7 @@ radare2 pkg install radare2 Binary analysis and reverse engineering.
 gdb (via proot) GNU Debugger.
 
 ---
+
 
 ## Part 25: Game Development and Graphics Programming
 
@@ -442,6 +252,7 @@ tic80
 ```
 
 ---
+
 
 ## Part 26: Community Resources and Further Learning
 
@@ -475,6 +286,7 @@ The Arch Linux Wiki is applicable to Termux for many topics:
 · The Bash Guide: Excellent Bash scripting tutorial.
 
 ---
+
 
 ## Part 27: Frequently Asked Questions (FAQ)
 
@@ -520,6 +332,7 @@ A: Usually because you haven't updated (pkg update) or you're using the outdated
 
 ---
 
+
 ## Part 28: The Future of Termux
 
 Termux continues to evolve. The development team and community are actively working on:
@@ -533,6 +346,7 @@ Termux continues to evolve. The development team and community are actively work
 As of 2025, Termux remains the premiere Linux environment for Android, with a passionate community and a bright future.
 
 ---
+
 
 ## Part 29: Conclusion – The Journey Awaits
 
@@ -556,4 +370,101 @@ Compiled with love from the Termux Community and Open Source Movement.
 
 ---
 
-[Back to the encyclopedia index](termux-encyclopedia.md) · [Termux hub](README.md)
+
+## Current practice: tuning, web stacks, CI and where the line is
+
+*Added January 2027. Package names vary by mirror; the commands that assume a package are marked.*
+
+### Performance: what actually helps
+
+There is no `sysctl` tuning to do — you do not own the kernel, and `vm.swappiness` and `zram` settings are read-only without root. What is left is discipline about what runs:
+
+- **Fewer processes.** Android's phantom-process limit is a hard ceiling, and every background language server, watcher and daemon counts. One `tmux` session with three panes costs less than three app launches.
+- **`pkg clean` and no build caches.** `$PREFIX` is on the phone's internal storage, which is also the app's data partition; a few GB of `.cargo` and `node_modules` makes the whole device slower when storage passes ~90% full.
+- **Keep `~/.cache` small.** Set `XDG_CACHE_HOME` to `$TMPDIR` for tools that respect it, and let Android reclaim it.
+- **`termux-wake-lock` only while working.** A held wake lock prevents deep sleep and will drain a full battery in a night.
+- **Prefer `--no-cache-dir` for `pip` and `--frozen` for lockfile installs**; compiling is the expensive part, reinstalling is not.
+- **`renice` and `nice` work** (`nice -n 10 make`), which is enough to keep the shell responsive during a build.
+
+### Storage: SD cards, adoptable storage and the permission maze
+
+```bash
+termux-setup-storage
+ls ~/storage
+# shared  downloads  dcim  pictures  music  movies  external-1
+```
+
+`external-1` appears when a physical SD card is mounted. Two hard rules:
+
+1. **Never symlink `$PREFIX` or `~/.cache` to `/sdcard`.** The FUSE layer does not support the POSIX permissions and file modes those directories need, and packages will fail to install with confusing errors.
+2. **Read/write large media on `/sdcard`, but do heavy I/O in `~`.** Copy in, process, copy out.
+
+Adoptable storage (SD card formatted as internal) makes the whole app partition smaller — which is the opposite of what a Termux user wants. If the SD card is adopted, the phone's usable internal storage drops and `$PREFIX` starts hitting `ENOSPC` sooner.
+
+Where Termux *cannot* write: `Android/data` and `Android/obb` on Android 11+ (scoped storage blocks it), other apps' private directories, and `/system` without root.
+
+### Data science without a laptop
+
+```bash
+pkg install python python-numpy python-pandas python-matplotlib
+pip install jupyterlab scikit-learn
+export MPLBACKEND=Agg                 # no display in the shell
+jupyter lab --no-browser --port 8888  # open the printed URL on the same device
+```
+
+- `python-numpy` and `python-pandas` are **prebuilt**; `pip install` of the same pulls source and compiles for a very long time. Always check `pkg search python-<package>` first.
+- `matplotlib` needs `Agg` or it will try to open a window and fail.
+- Notebooks are usable on a phone for reading and light editing; typing code in a browser on a 6-inch screen is the real bottleneck.
+- Memory is the limit for large frames: `pd.read_csv(..., chunksize=...)` and `dtype=` specifications are not optional at 4 GB.
+
+### Web stacks on the phone
+
+A small site or an internal tool is genuinely feasible:
+
+```bash
+pkg install nginx                  # if packaged on your mirror; else: caddy
+nginx -c ~/nginx.conf              # listen on 8080, never 80
+pkg install php php-fpm            # if packaged; WordPress-class software is painful but works
+sqlite3 ~/site.db
+```
+
+What is realistic: SQLite-backed apps, static sites, small Node/Python/PHP services, reverse-proxied behind a TLS terminator. What is not: PostgreSQL at scale (works, but memory), Redis under load, anything with a JVM, and any expectation of uptime beyond "while the phone is charged and awake".
+
+To expose it beyond the LAN, put a tunnel in front rather than opening a port: a Cloudflare Tunnel binary from its GitHub releases, or `ssh -R 8080:localhost:8080` to a VPS. A phone on mobile data has no stable public address, and a home router port-forward to a device that joins café Wi-Fi is a bad idea.
+
+### CI on a phone: honest scope
+
+Two viable shapes:
+
+1. **A test runner, not a build farm.** `pkg install git`, clone, `pytest`/`npm test`, report. This works and is genuinely useful for "does this branch pass" checks on a train.
+2. **A self-hosted runner inside `proot-distro`**, if the runner requires glibc (the GitHub Actions runner does):
+
+```bash
+pkg install proot-distro
+proot-distro install ubuntu
+proot-distro login ubuntu
+# inside: follow the runner's Linux x64/arm64 instructions
+```
+
+What does not work: Docker-based CI, anything needing nested virtualisation, anything needing more than ~2 GB of RAM per job, and jobs that run longer than the device stays awake. A free CI tier on a hosted service is a better use of the phone's battery, and the phone is better used as the *trigger* than the runner.
+
+### Game development and graphics
+
+Realistic constraints: no GPU compute exposed to Termux, OpenGL ES only through the X server, and audio latency that is fine for turn-based and hopeless for rhythm games. What works: 2D games in Python (`pygame` via pip, with prebuilt wheels on some mirrors), LÖVE if your mirror packages it, terminal games, and prototyping game logic before moving it to a laptop. What does not: 3D engines, shader-heavy work, and anything requiring a stable 60 fps.
+
+### Community, support and where the answers are
+
+- **The wiki** (`wiki.termux.com`) documents the package management, API, SSH and X11 setup; it is maintained and mostly accurate.
+- **GitHub issues** (`termux/termux-app`, `termux/termux-packages`) are for bugs, with `termux-info` output attached.
+- **r/termux** is where the community answers "how do I…" questions.
+- **F-Droid's listing** is the authority on the current version and the minimum Android release — not a screenshot, not a blog post, and not a version number in a guide like this one.
+
+Two etiquette notes that get questions answered: say which repository source you installed from (F-Droid, GitHub or the Play fork), and paste the exact command and the exact error. Most unanswered issues are missing one of those two.
+
+### What comes next
+
+The direction of travel is clear enough to plan around: Android keeps tightening background execution and storage access, and Termux keeps adapting by pushing work into `termux-job-scheduler`, foreground services and the API app's notification interface. Practically, that means **design automation to be resumable and idempotent**, assume a job may be killed at any point, and keep the state in files rather than in memory. Everything else in this encyclopedia will age; that advice will not.
+
+---
+
+[Back to the encyclopedia index](termux-encyclopedia.md) · [Termux](README.md)

@@ -62,7 +62,7 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | [`agent-workflows/`](agent-workflows/README.md) | 125 |
 | [`ai/`](ai/README.md) | 11 |
 | [`android/`](android/README.md) | 29 |
-| [`backend/`](backend/README.md) | 38 |
+| [`backend/`](backend/README.md) | 42 |
 | [`clinical-study/`](clinical-study/README.md) | 8 |
 | [`design-and-documents/`](design-and-documents/README.md) | 53 |
 | [`frontend/`](frontend/README.md) | 29 |
@@ -75,7 +75,7 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | [`operations/`](operations/README.md) | 38 |
 | [`projects/`](projects/README.md) | 34 |
 | [`software-design/`](software-design/README.md) | 12 |
-| [`systems/`](systems/README.md) | 38 |
+| [`systems/`](systems/README.md) | 43 |
 | [`tools/`](tools/README.md) | 47 |
 | [`verification-and-recovery/`](verification-and-recovery/README.md) | 5 |
 | [`vibe-coding/`](vibe-coding/README.md) | 6 |

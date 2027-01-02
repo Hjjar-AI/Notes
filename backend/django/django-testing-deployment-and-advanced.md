@@ -1,363 +1,22 @@
 ---
-title: Django - Part 2: APIs, security, testing and deployment
+title: Django - testing, deployment and advanced topics
 ---
 
-# Django — Part 2: APIs, security, testing and deployment
+# Django — testing, deployment and advanced topics
 
 [Django web server and complex logic](django-web-server-and-complex-logic.md) · [Django](README.md) · [Backend](../../backend/README.md)
 
-Django REST Framework, async views and background tasks, security hardening, performance and caching, testing, logging and monitoring, the deployment checklist, and advanced topics. This is part of [Django web server and complex logic](django-web-server-and-complex-logic.md), split on 2 January 2027 without cutting anything; section numbers are the original ones.
+Proving it works, shipping it, and the material that only matters once real users and real data arrive.
 
-The other part:
+This guide holds sections 16–20 of the original [Django web server and complex logic](django-web-server-and-complex-logic.md), unchanged, plus a **current practice** section at the end written in January 2027 against Django 5.2 LTS and 6.1. Section numbers are the original ones.
 
-- [Part 1: build the project](django-project-build-guide.md)
+## In this guide
 
----
-
-## 12. Building REST APIs with Django REST Framework
-
-### Installation
-
-```bash
-pip install djangorestframework djangorestframework-simplejwt
-```
-
-### Settings
-
-```python
-# settings/base.py
-INSTALLED_APPS += ['rest_framework', 'rest_framework_simplejwt']
-
-REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
-        'rest_framework.authentication.SessionAuthentication',
-    ],
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.IsAuthenticated',
-    ],
-    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 20,
-    'DEFAULT_RENDERER_CLASSES': [
-        'rest_framework.renderers.JSONRenderer',
-    ],
-    'DEFAULT_THROTTLE_CLASSES': [
-        'rest_framework.throttling.AnonRateThrottle',
-        'rest_framework.throttling.UserRateThrottle',
-    ],
-    'DEFAULT_THROTTLE_RATES': {
-        'anon': '100/day',
-        'user': '1000/day',
-    },
-}
-```
-
-### Serializers
-
-```python
-# apps/products/serializers.py
-from rest_framework import serializers
-from .models import Product, Category
-
-class CategorySerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Category
-        fields = ['id', 'name', 'slug']
-
-class ProductSerializer(serializers.ModelSerializer):
-    category = CategorySerializer(read_only=True)
-    category_id = serializers.PrimaryKeyRelatedField(
-        queryset=Category.objects.all(), source='category', write_only=True
-    )
-    is_in_stock = serializers.BooleanField(source='in_stock', read_only=True)
-    
-    class Meta:
-        model = Product
-        fields = ['id', 'name', 'description', 'price', 'category', 'category_id', 
-                  'in_stock', 'is_in_stock', 'created_at', 'updated_at']
-    
-    def validate_price(self, value):
-        if value <= 0:
-            raise serializers.ValidationError("Price must be positive")
-        return value
-```
-
-### API Views
-
-**Using ViewSets:**
-```python
-# apps/products/views_api.py
-from rest_framework import viewsets, permissions, filters
-from rest_framework.decorators import action
-from rest_framework.response import Response
-from django_filters.rest_framework import DjangoFilterBackend
-from .models import Product
-from .serializers import ProductSerializer
-
-class ProductViewSet(viewsets.ModelViewSet):
-    queryset = Product.objects.all().select_related('category')
-    serializer_class = ProductSerializer
-    permission_classes = [permissions.IsAuthenticated]
-    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
-    filterset_fields = ['category', 'in_stock']
-    search_fields = ['name', 'description']
-    ordering_fields = ['price', 'created_at']
-    
-    @action(detail=True, methods=['post'])
-    def apply_discount(self, request, pk=None):
-        product = self.get_object()
-        discount = request.data.get('discount')
-        # Business logic
-        return Response({'status': 'discount applied'})
-```
-
-### API Versioning
-
-```python
-# urls.py
-from django.urls import path, include
-
-urlpatterns = [
-    path('api/v1/', include('apps.api.v1.urls')),
-    path('api/v2/', include('apps.api.v2.urls')),
-]
-```
-
-### API Best Practices
-
-- Use `IsAuthenticated` by default
-- Use pagination (`PageNumberPagination`)
-- Use `JSONRenderer` only (disable BrowsableAPIRenderer in production)
-- Implement throttling
-- Use API versioning
-- Implement caching
-
----
-
-## 13. Asynchronous Views and Background Tasks
-
-### Async Views
-
-Django supports async views under ASGI:
-
-```python
-# views.py
-import asyncio
-from django.http import JsonResponse
-
-async def async_view(request):
-    await asyncio.sleep(1)
-    return JsonResponse({'message': 'Async response'})
-```
-
-**Important:** Async views will still work under WSGI, but without the async benefits.
-
-### Background Tasks (Celery)
-
-For long-running tasks (up to 30 minutes or more), use Celery.
-
-**Installation:**
-```bash
-pip install celery redis
-```
-
-**Configuration:**
-```python
-# myproject/celery.py
-import os
-from celery import Celery
-
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'myproject.settings')
-
-app = Celery('myproject')
-app.config_from_object('django.conf:settings', namespace='CELERY')
-app.autodiscover_tasks()
-```
-
-```python
-# settings/base.py
-CELERY_BROKER_URL = 'redis://localhost:6379/0'
-CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
-CELERY_ACCEPT_CONTENT = ['json']
-CELERY_TASK_SERIALIZER = 'json'
-CELERY_RESULT_SERIALIZER = 'json'
-CELERY_TIMEZONE = 'UTC'
-```
-
-**Define Tasks:**
-```python
-# apps/products/tasks.py
-from celery import shared_task
-import time
-
-@shared_task
-def process_order(order_id):
-    """Long-running order processing task."""
-    time.sleep(30)  # Simulate heavy work
-    # Process order logic
-    return {'status': 'completed', 'order_id': order_id}
-```
-
-**Call Tasks:**
-```python
-from .tasks import process_order
-
-def create_order_view(request):
-    order = Order.objects.create(...)
-    process_order.delay(order.id)  # Non-blocking
-    return JsonResponse({'status': 'processing', 'order_id': order.id})
-```
-
-**Start Celery:**
-```bash
-celery -A myproject worker -l info
-```
-
-### Django Channels for WebSockets
-
-For real-time features (WebSockets, chat, notifications):
-
-```bash
-pip install channels channels-redis
-```
-
----
-
-## 14. Security Best Practices
-
-### Critical Production Settings
-
-```python
-# settings/production.py
-DEBUG = False  # NEVER True in production
-ALLOWED_HOSTS = ['example.com', 'www.example.com']  # Your domains
-
-# Force HTTPS
-SECURE_SSL_REDIRECT = True
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True
-
-# HSTS
-SECURE_HSTS_SECONDS = 31536000  # 1 year
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-SECURE_HSTS_PRELOAD = True
-
-# Additional security headers
-SECURE_BROWSER_XSS_FILTER = True
-SECURE_CONTENT_TYPE_NOSNIFF = True
-X_FRAME_OPTIONS = 'DENY'
-```
-
-### Security Middleware
-
-Ensure these are in MIDDLEWARE:
-- `SecurityMiddleware`
-- `XFrameOptionsMiddleware` (clickjacking protection)
-- `CsrfViewMiddleware` (CSRF protection)
-
-### Environment Variables
-
-**NEVER** hardcode secrets:
-- `SECRET_KEY` – in environment variables
-- Database passwords – in environment variables
-- API keys – in environment variables
-- Session cookies – never logged or committed
-
-### Input Validation
-
-**Golden rule:** Never trust user-controlled data.
-
-- Always sanitize user input
-- Django templates auto-escape, protecting against most XSS attacks
-- Use Django forms for validation
-
-### Additional Security Measures
-
-- Use Argon2 password hashing
-- Limit admin access behind a VPN or Zero Trust proxy
-- Configure rate limits for suspicious endpoints using `django-axes`
-- Enable Django's `AdminEmailHandler` for 5xx alerts
-
-### Run Security Check
-
-```bash
-python manage.py check --deploy
-```
-
----
-
-## 15. Performance Optimization and Caching
-
-### Caching Strategies
-
-Django comes with a robust cache system that lets you save dynamic pages so they don't have to be calculated for each request.
-
-**Cache backends:**
-- Memcached
-- Redis
-- Database caching
-- File-based caching
-- Local-memory caching
-
-**Configuration:**
-```python
-# settings/base.py
-CACHES = {
-    'default': {
-        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
-        'LOCATION': 'redis://127.0.0.1:6379/1',
-        'OPTIONS': {
-            'CLIENT_CLASS': 'django_redis.client.DefaultClient',
-        }
-    }
-}
-```
-
-### Cache Usage
-
-**Per-view caching:**
-```python
-from django.views.decorators.cache import cache_page
-
-@cache_page(60 * 15)  # 15 minutes
-def product_list(request):
-    # Expensive query
-    return render(request, 'products/list.html', {'products': products})
-```
-
-**Template fragment caching:**
-```html
-{% load cache %}
-{% cache 300 product_list %}
-    <!-- Expensive rendering -->
-{% endcache %}
-```
-
-**Low-level caching:**
-```python
-from django.core.cache import cache
-
-def get_expensive_data():
-    data = cache.get('expensive_data')
-    if data is None:
-        data = compute_expensive_data()
-        cache.set('expensive_data', data, 3600)
-    return data
-```
-
-### Database Performance
-
-- Use `select_related()` and `prefetch_related()` to reduce queries
-- Add database indexes on frequently queried fields
-- Use `only()` and `defer()` to load only needed fields
-- Monitor with Django Debug Toolbar
-
-### Cache Best Practices
-
-- Use cache versioning or custom keys to avoid collisions
-- Set sensible timeouts
-- Monitor cache hit rates
-- Combine caching with `select_related`/`prefetch_related`
+- 16. Testing Strategy
+- 17. Logging and Monitoring
+- 18. Deployment Checklist
+- 19. Advanced Topics
+- 20. Conclusion and Next Steps
 
 ---
 
@@ -479,6 +138,7 @@ python manage.py test --verbosity=2
 
 ---
 
+
 ## 17. Logging and Monitoring
 
 ### Basic Logging Configuration
@@ -576,6 +236,7 @@ Use `RotatingFileHandler` or `TimedRotatingFileHandler` for automatic log file m
 - **Prometheus + Grafana** – Open-source monitoring stack
 
 ---
+
 
 ## 18. Deployment Checklist
 
@@ -714,6 +375,7 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 ---
 
+
 ## 19. Advanced Topics
 
 ### Custom Management Commands
@@ -797,6 +459,7 @@ def current_time(format_string):
 
 ---
 
+
 ## 20. Conclusion and Next Steps
 
 ### Summary
@@ -838,4 +501,132 @@ You now have a comprehensive foundation for building a Django web server with co
 
 ---
 
-[Back to the index](django-web-server-and-complex-logic.md) · [Django](README.md) · [Backend](../../backend/README.md)
+
+## Current practice: tests that fail in CI, deploys that roll back
+
+*Added January 2027. Parallel-test and `MAILERS` notes are from the 6.0/6.1 release notes; the deployment material is the checklist that has kept working.*
+
+### A test setup that runs in under a minute
+
+```bash
+pip install pytest pytest-django pytest-xdist pytest-cov factory_boy freezegun
+```
+
+```ini
+# pyproject.toml
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py", "*_test.py"]
+addopts = "-ra --strict-markers --create-db -p no:cacheprovider"
+```
+
+```bash
+pytest -n auto -q --cov=apps --cov-report=term-missing
+```
+
+- `-n auto` (pytest-xdist) shards across cores. Django 6.0 added a `forkserver` start method for parallel test databases, which avoids the stop-the-world forks that `fork` triggers on large test suites — on a big project the difference is minutes, not seconds.
+- `--create-db` forces a fresh test database; without it a schema change silently reuses a stale one and a passing build lies.
+- `config/settings/test.py` should make the suite fast and deterministic: `PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]`, `EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"`, `CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}`, `TASKS = {"default": {"BACKEND": "django.tasks.backends.dummy.DummyBackend"}}`.
+- `factory_boy` over fixtures: a factory that only sets the fields the test cares about keeps tests readable and survives model changes.
+- `freezegun`/`time-machine` for anything that touches `timezone.now()`, expiry or scheduling. Never `time.sleep()` in a test.
+
+### Test the three things that actually break
+
+Coverage percentage is a poor target; these three categories are a good one:
+
+```python
+def test_owner_can_see_order(client, order, user):
+    client.force_login(user)
+    assert client.get(f"/orders/{order.pk}/").status_code == 200
+
+def test_stranger_gets_404_not_403(client, order, other_user):
+    client.force_login(other_user)
+    assert client.get(f"/orders/{order.pk}/").status_code == 404
+
+def test_list_query_count_does_not_regress(client, django_assert_max_num_queries, user):
+    client.force_login(user)
+    with django_assert_max_num_queries(5):
+        client.get("/orders/")
+
+def test_checkout_is_idempotent(order, settings):
+    settings.TASKS = {"default": {"BACKEND": "django.tasks.backends.dummy.DummyBackend"}}
+    pay(order.pk); pay(order.pk)
+    order.refresh_from_db()
+    assert order.charge_count == 1
+```
+
+**Authorisation negative tests** (the 404), **query-count ceilings** (the N+1), and **idempotency** (the double charge) catch the incidents that page people. A project with 40% coverage of exactly these is safer than 95% coverage of getters.
+
+### Logging that survives an incident
+
+```python
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"json": {"format": '{"t":"%(asctime)s","lvl":"%(levelname)s","logger":"%(name)s","msg":"%(message)s"}'}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "json"}},
+    "root": {"handlers": ["console"], "level": "INFO"},
+    "loggers": {
+        "django.request": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+        "django.security": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+        "apps": {"handlers": ["console"], "level": "INFO"},
+    },
+}
+```
+
+Rules: **structured (one JSON object per line)**, **stdout only** (the platform collects it), **never `DEBUG` in production** (it logs SQL and can log credentials in URLs), and put a request ID in a `contextvars.ContextVar` via middleware so a log line can be traced to a request. `django.request` at `WARNING` is what delivers 500s to Sentry — a common misconfiguration is leaving it at `ERROR` with `propagate: False` and losing the traceback.
+
+Scrub on the way out: an `Authorization` header, a `?token=` query string and a password-reset URL are all things logs capture by default and auditors ask about later.
+
+### Deployment: the checklist, in order
+
+1. **`python manage.py check --deploy`** — zero warnings except the deliberate ones (see [security and performance](django-security-and-performance.md)).
+2. **Migrations are a separate step from app start.** Run `migrate` once, against the production database, before the new code serves traffic — not in every container's `CMD`, where ten replicas race to apply the same migration.
+3. **Migrations must be backwards-compatible for one deploy** (expand/contract): add the nullable column and dual-write, deploy, backfill, then remove the old path in a later release. A migration that drops a column the old code still reads takes the site down for the length of the rollout.
+4. **Static files**: `collectstatic --noinput` during the build, `ManifestStaticFilesStorage` for hashed names, served by the proxy or a CDN.
+5. **Workers**: gunicorn `--workers $((2*$(nproc)+1)) --threads 2` for sync views; uvicorn workers only if the app is genuinely async. Set `--timeout 30` (or higher than the slowest legitimate request) and `--graceful-timeout 30`.
+6. **Proxy timeouts longer than app timeouts**, or nginx returns 504 while the app is still working and the client retries the write.
+7. **Health endpoints**: `/healthz` (process alive, no DB) and `/readyz` (DB reachable, migrations applied). Load balancers need the first; deploys need the second.
+8. **Backups before `migrate`**, and a restore that has been rehearsed. An untested backup is a hope.
+9. **Rollback plan**: the previous image tag, pinned dependencies (`pip freeze`/lock file), and a migration that can be reversed (or a `RunPython.noop` that at least does not corrupt data).
+
+A minimal `Dockerfile` that matches the above:
+
+```dockerfile
+FROM python:3.13-slim AS base
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY pyproject.toml uv.lock ./
+RUN pip install --no-cache-dir uv && uv sync --frozen --no-dev
+COPY . .
+RUN python manage.py collectstatic --noinput
+CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--timeout", "60"]
+```
+
+### Email is changing in 7.0
+
+Django 6.1 introduced a **`MAILERS`** setting that will replace `EMAIL_BACKEND` and the `EMAIL_*` family in **Django 7.0**. On 6.1 the old settings still work and emit deprecation warnings; new projects can adopt `MAILERS` now (per-purpose mailers — transactional vs bulk, each with its own backend and from-address) and write code that will not need touching at 7.0. If the project is on 5.2 LTS, ignore this until the upgrade; the warnings only appear once you move.
+
+### Upgrade cadence
+
+| Cadence | Action |
+| --- | --- |
+| Monthly | Patch release (`pip install -U "Django==<series>.latest"`), read the release notes for the `.1`/`.2` security notes |
+| Quarterly | `pip list --outdated`, upgrade one dependency family at a time, run the suite |
+| Annually | Feature release: read "backwards incompatible changes" in the release notes **first**, then upgrade and run `check --deploy` |
+| Every two years | LTS upgrade: 5.2 LTS → **6.2 LTS (April 2027)** is the next one, supported to April 2030 |
+
+The deprecation timeline is the reason to move on the LTS cadence rather than "when it breaks": Django removes deprecated APIs one release after the warning appears, so a project that skips two LTS releases faces a wall of removals in one upgrade. `python -W error::DeprecationWarning manage.py test` surfaces the warnings *before* they become removals — run it once per cycle and the next upgrade is dull, which is the goal.
+
+### Advanced topics that come up in the second year
+
+- **Multi-tenancy.** Schema-per-tenant (PostgreSQL `search_path` + `django-tenants`) or row-level (`tenant_id` on every model + a manager that filters by request). Row-level is simpler to operate, schema-per-tenant is simpler to reason about. Decide before the first customer, not after.
+- **Full-text search.** PostgreSQL `SearchVector`/`SearchQuery`/`SearchRank` covers most needs without Elasticsearch; add `GinIndex` and a `SearchVectorField` maintained in a trigger or a signal.
+- **Background imports and long uploads.** Chunked uploads (`Content-Range`), a resumable endpoint, a task per chunk, and a status row the client polls. Never a 200 MB multipart POST through the app server.
+- **Payment webhooks.** Idempotency keys stored in a unique-indexed table, signature verification before parsing, and a `200` returned before the work happens (queue it).
+- **Read replicas.** `DATABASES["replica"]` + a router that sends reads there, with `transaction.atomic(using="default")` forced around anything that must read its own write. Replica lag is a *user-visible* bug, not a tuning problem.
+- **Data retention and deletion.** "Delete my account" means delete rows in 30 tables and the files in object storage; design the cascade (`on_delete=PROTECT` plus an explicit deletion task) while there is one user, not ten thousand.
+
+---
+
+[Back to the Django guide index](django-web-server-and-complex-logic.md) · [Django](README.md) · [Backend](../../backend/README.md)
