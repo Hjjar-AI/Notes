@@ -39,6 +39,7 @@
 | Look up a term | [Glossary](library/glossary.md) |
 | Learn a subject in order, such as Git to CI or a script to a hosted app | [Learning paths](library/learning-paths.md) |
 | Read short Arabic summaries of the cheat sheets | [Arabic quick start](learning/arabic-quick-start.md) |
+| See what a full repository audit checked and what it found | [Repository audit](library/repository-audit-2027-01-02.md) |
 | Copy a service unit, Compose file, Nginx block or workflow | [Templates](tools/templates/README.md) |
 | Re-check links and code blocks after editing | [Maintenance tools](tools/maintenance/README.md) |
 
@@ -61,7 +62,7 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | [`agent-workflows/`](agent-workflows/README.md) | 125 |
 | [`ai/`](ai/README.md) | 11 |
 | [`android/`](android/README.md) | 29 |
-| [`backend/`](backend/README.md) | 36 |
+| [`backend/`](backend/README.md) | 38 |
 | [`clinical-study/`](clinical-study/README.md) | 8 |
 | [`design-and-documents/`](design-and-documents/README.md) | 53 |
 | [`frontend/`](frontend/README.md) | 29 |
@@ -69,12 +70,12 @@ Follow the [maintenance instructions](AGENTS.md) when editing the library. The [
 | [`hardware/`](hardware/README.md) | 7 |
 | [`ide/`](ide/README.md) | 14 |
 | [`learning/`](learning/README.md) | 16 |
-| [`library/`](library/README.md) | 6 |
+| [`library/`](library/README.md) | 7 |
 | [`networking/`](networking/README.md) | 41 |
 | [`operations/`](operations/README.md) | 38 |
 | [`projects/`](projects/README.md) | 34 |
 | [`software-design/`](software-design/README.md) | 12 |
-| [`systems/`](systems/README.md) | 34 |
-| [`tools/`](tools/README.md) | 46 |
+| [`systems/`](systems/README.md) | 38 |
+| [`tools/`](tools/README.md) | 47 |
 | [`verification-and-recovery/`](verification-and-recovery/README.md) | 5 |
 | [`vibe-coding/`](vibe-coding/README.md) | 6 |
