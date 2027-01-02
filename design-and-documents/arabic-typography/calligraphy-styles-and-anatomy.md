@@ -64,7 +64,7 @@ The book hand, standardised by Ibn Muqla and Ibn al-Bawwab and named from *nasak
 
 The monumental style, perfected by Ottoman calligraphers such as Sheikh Hamdullah and Hafiz Osman. Tall shafts with hooked serifs (*zulf*), dramatic curves, deep descenders, extensive use of alternates and ornamental fillers. Traditionally a calligrapher needed Thuluth and Naskh to earn an *ijaza*.
 
-**Use it for:** mosque inscriptions, titles, certificates, ceremonial identity. **There is no open-licence Thuluth font**; see the [font catalogue](digital-font-catalogue.md#styles-you-will-not-find-as-open-fonts).
+**Use it for:** mosque inscriptions, titles, certificates, ceremonial identity. **No Thuluth family exists on Google Fonts or in SIL's catalogue**, so there is no OFL face to ship. Commercial foundries sell Thuluth, and [CalligArab](https://calligarab.com/fonts) offers an in-house *Layla Thuluth* whose licence must be checked separately. See the [font catalogue](digital-font-catalogue.md#styles-you-will-not-find-as-open-fonts).
 
 ### Jali Thuluth · ثلث جلي
 
@@ -82,7 +82,7 @@ Codified in the 19th century by Mumtaz Efendi for fast everyday writing and admi
 
 Created in the Ottoman imperial chancery by Husam Rumi and kept as a state secret for decrees and treaties. Sinuous, flowing, with unexpected joins within and between words, which makes it deliberately hard to read. Its richness comes from the strokes themselves, not from added ornament.
 
-**Use it for:** invitations, luxury packaging, ceremonial titles. Legibility is not the goal.
+**Use it for:** invitations, luxury packaging, ceremonial titles. Legibility is not the goal. Like Thuluth, it has no open-licence family; CalligArab's *Layla Diwani* is the closest free-download option and its terms need checking before it ships.
 
 ### Jali Diwani · ديواني جلي
 
@@ -133,4 +133,4 @@ Useful when drawing lettering by hand or with a calligraphic brush, and when jud
 | Poetry in Persian or Urdu | Nasta'liq | — | Naskh, which loses the cascade |
 | Informal menu or invitation | Ruq'ah, Diwani for effect | display Ruq'ah | Kufic, which reads as official |
 
-Sources and checks: distilled in January 2027 from an external draft guide; the historical and anatomical material is standard and was not re-derived. Availability claims were separated out into [the catalogue](digital-font-catalogue.md) after checking what is actually published under an open licence. Source-only review: no calligraphy was executed or scanned for this guide.
+Sources and checks: distilled in January 2027 from an external draft guide; the historical and anatomical material is standard and was not re-derived. The Thuluth and Diwani availability statements were re-checked against Google Fonts' Arabic subset, SIL's catalogue and the CalligArab gallery, which serves in-house Layla Thuluth and Layla Diwani cuts, and the wider availability question is kept in [the catalogue](digital-font-catalogue.md) after checking what is actually published under an open licence. Source-only review: no calligraphy was executed or scanned for this guide.

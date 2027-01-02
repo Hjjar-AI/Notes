@@ -10,6 +10,7 @@ Command and syntax lookups, grouped by what you are doing. Each links to the top
 | Fix a Git error message | [Git troubleshooting playbook](../git/git-troubleshooting-playbook.md) |
 | Commit message and pull request conventions | [Commit messages and pull requests](../git/commit-messages-and-pull-requests.md) |
 | Workflow syntax, triggers, matrix, caching | [GitHub Actions cheat sheet](../git/github-actions/github-actions-cheat-sheet.md) |
+| Git from zero, with the undo table and the dangerous commands | [Git, guide 1](../learning/programming-foundations/01-git.md#18-cheat-sheet) |
 
 ## Editor and development environment
 
@@ -33,6 +34,7 @@ Command and syntax lookups, grouped by what you are doing. Each links to the top
 | Host firewall | [Firewall basics with ufw](../systems/linux/firewall-basics-with-ufw.md) |
 | Windows commands and package manager | [PowerShell and winget cheat sheet](../systems/windows/powershell-and-winget-cheat-sheet.md) |
 | Termux | [Termux comprehensive compact guide](../systems/termux/termux-comprehensive-compact-guide.md) |
+| The terminal for someone who has never used one | [Linux basics, guide 6](../learning/programming-foundations/06-linux-basics.md) |
 
 ## Networking
 
@@ -41,6 +43,7 @@ Command and syntax lookups, grouped by what you are doing. Each links to the top
 | Diagnose a connection layer by layer | [Network troubleshooting toolkit](../networking/network-troubleshooting-toolkit.md) |
 | Records, lookups, caches | [DNS basics and troubleshooting](../networking/dns-basics-and-troubleshooting.md) |
 | Subnet and route calculations | [Subnetting](../networking/routing-and-addressing/subnetting.md), [Routing tables](../networking/routing-and-addressing/routing-tables.md) |
+| Status codes and headers | [HTTP and JSON, guide 2](../learning/programming-foundations/02-http-and-json.md) |
 
 ## Backend and operations
 
@@ -57,6 +60,8 @@ Command and syntax lookups, grouped by what you are doing. Each links to the top
 | Where secrets live and how to rotate them | [Secrets management](../operations/server-administration/secrets-management.md) |
 | 3-2-1, recovery targets and restore rehearsal | [Backup strategy and restore](../operations/server-administration/backup-strategy-and-restore.md) |
 | Files and settings for a new repository | [New project repository checklist](../git/new-project-repository-checklist.md) |
+| SQL by task, and the safe way to change rows | [Databases and SQL, guide 4](../learning/programming-foundations/04-databases-and-sql.md#20-cheat-sheet) |
+| Test commands for pytest, Vitest, Playwright and Android | [Testing, guide 7](../learning/programming-foundations/07-testing.md) |
 
 ## Android
 
@@ -64,6 +69,7 @@ Command and syntax lookups, grouped by what you are doing. Each links to the top
 | --- | --- |
 | Device commands and build tasks | [ADB and Gradle cheat sheet](../android/build-and-toolchains/adb-and-gradle-cheat-sheet.md) |
 | Compatibility across API levels | [Android compatibility](../android/compatibility/README.md) |
+| Compose, permissions, signing and release, from the start | [Android basics, guide 12](../learning/programming-foundations/12-android-basics.md) |
 
 ## Finding things
 

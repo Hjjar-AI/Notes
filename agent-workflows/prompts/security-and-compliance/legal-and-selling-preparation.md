@@ -4,6 +4,10 @@ A preparation list, not legal advice. The AI can collect facts from the code and
 
 Nothing here authorises the claim that an app is "compliant", "certified" or "100% secure". Do not let a review, a checklist or an AI produce such a sentence.
 
+## A worked country example
+
+[Syria: app licensing, personal data and selling](syria-app-licensing-data-and-selling.md) applies this list to one country: the health-app licence and its deadline, the data-protection permit and its 72-hour leak duty, the cybercrime retention requirement, the health-app application form, the online-selling registration, payments licensing, copyright without registration, Telegram's API terms, and why there is no Syrian Google Play account. Copy its shape for your own market: statutes named and dated, each claim marked as primary or secondary source, and an explicit list of what could not be verified.
+
 ## How to use it
 
 Give the AI a copy of the repository and, if you have one, the previous version. Ask for facts and questions, not conclusions. Keep its answers, because the second question from a lawyer or a store reviewer is usually "where did this list come from".

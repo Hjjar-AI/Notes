@@ -8,6 +8,7 @@ Ordered reading lists for common goals. Follow a path top to bottom, and stop wh
 - [Understand and fix networks](#understand-and-fix-networks)
 - [Build and release an Android app](#build-and-release-an-android-app)
 - [Build and deploy a Vue front end](#build-and-deploy-a-vue-front-end)
+- [Learn to code from zero](#learn-to-code-from-zero)
 - [Set up a productive editor](#set-up-a-productive-editor)
 - [Serve a named site to a local network](#serve-a-named-site-to-a-local-network)
 - [Bring an old desktop back into service](#bring-an-old-desktop-back-into-service)
@@ -124,3 +125,18 @@ Goal check: a phone that joined the network over Wi-Fi opens `http://portal.inte
 7. [GRUB environment block recovery](../systems/linux/grub-invalid-environment-block-recovery.md): read it once, before a power cut makes it urgent.
 
 Goal check: the machine idles under 500 MB, boots without a warning message, takes security updates on a schedule you chose, and you know which `kill` to use on a stuck browser.
+
+## Learn to code from zero
+
+The one path that is a course rather than a reading list: it assumes no prior experience and one stack (Python, Vue, Kotlin).
+
+1. [Programming foundations: index](../learning/programming-foundations/README.md) — the twelve guides, the stack and the order. One guide per sitting, lab before the next.
+2. [Git](../learning/programming-foundations/01-git.md) and [reading errors](../learning/programming-foundations/03-errors-and-logs.md) first: everything else assumes you can save your work and read a traceback.
+3. [HTTP and JSON](../learning/programming-foundations/02-http-and-json.md), then [databases and SQL](../learning/programming-foundations/04-databases-and-sql.md), then [login and permissions](../learning/programming-foundations/05-login-and-permissions.md): the three that turn a script into an application.
+4. [Linux basics](../learning/programming-foundations/06-linux-basics.md) and [testing](../learning/programming-foundations/07-testing.md) before you deploy anything.
+5. [Deployment and networking](../learning/programming-foundations/08-deployment-and-networking.md) and [project structure](../learning/programming-foundations/09-project-structure.md): ship it, and keep it workable.
+6. [Reviewing AI code](../learning/programming-foundations/10-reviewing-ai-code.md) and [security and recovery](../learning/programming-foundations/11-security-and-recovery.md): the habits that decide whether the app survives contact with users.
+7. [Android basics](../learning/programming-foundations/12-android-basics.md), then the [Kotlin and Android roadmap](../android/kotlin-android-learning-roadmap.md) if you want to go deep on mobile.
+8. After the course: [Run and look after a Linux server](#run-and-look-after-a-linux-server) and the [security audit review](../agent-workflows/prompts/security-and-compliance/security-audit-review.md).
+
+Goal check: you can take a small idea from an empty folder to a deployed app with tests, a login, a backup you have restored once, and a commit history you can explain line by line.
