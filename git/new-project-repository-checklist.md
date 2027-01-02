@@ -112,7 +112,7 @@ Write a first failing-then-passing test early, so the test setup exists before t
 
 ## Continuous integration
 
-Add `.github/workflows/ci.yml` running lint and tests on pull requests and pushes to `main`, with `permissions: contents: read`. A working starting point is the [minimal workflow](github-actions/github-actions-cheat-sheet.md#minimal-workflow). Validate workflow syntax before pushing: [Workflow YAML validation](github-actions/yaml-validation.md). Audit privileges, pinned actions and required checks with the [GitHub workflow review](../agent-workflows/github-workflow-review.md).
+Add `.github/workflows/ci.yml` running lint and tests on pull requests and pushes to `main`, with `permissions: contents: read`. A working starting point is the [minimal workflow](github-actions/github-actions-cheat-sheet.md#minimal-workflow). Validate workflow syntax before pushing: [Workflow YAML validation](github-actions/yaml-validation.md). Audit privileges, pinned actions and required checks with the [GitHub workflow review](../agent-workflows/github-workflow-review/SKILL.md).
 
 ## GitHub settings
 

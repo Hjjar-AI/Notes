@@ -14,4 +14,8 @@ Start with the fundamentals note. Use the compact guide for task lookup, the enc
 - [Python Packages and pandas](python-packages-and-pandas.md)
 - [Termux - Comprehensive Compact Guide](termux-comprehensive-compact-guide.md)
 - [Termux - Fundamentals, Tools, and Community](termux-fundamentals-tools-and-community.md)
-- [Termux Encyclopedia](termux-encyclopedia.md)
+- [Termux Encyclopedia](termux-encyclopedia.md) — index, with the 29 parts in four volumes:
+  - [Volume 1: foundations and the command line](termux-encyclopedia-1-foundations-and-cli.md)
+  - [Volume 2: API, networking and development](termux-encyclopedia-2-api-networking-and-development.md)
+  - [Volume 3: desktops, automation, AI and security](termux-encyclopedia-3-desktops-automation-and-security.md)
+  - [Volume 4: use cases, troubleshooting and tuning](termux-encyclopedia-4-use-cases-troubleshooting-and-tuning.md)

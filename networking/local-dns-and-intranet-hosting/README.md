@@ -36,6 +36,7 @@ A device only uses your name server if the network tells it to. Changing the rou
 | [DNS server setup](dns-server-setup.md) | You are building the resolver: `dnsmasq` on Linux, Technitium on Windows, and what to check afterwards. |
 | [Intranet web hosting](intranet-web-hosting.md) | You have name resolution and need to serve pages, with or without TLS, from Caddy or Nginx. |
 | [Failover, security and capacity](dns-failover-security-and-capacity.md) | You need the site to survive shutting the host down, or you are sizing the network and locking it down. |
+| [Android hosts file](android-hosts-file.md) | You need a name override on one phone or tablet, without touching the network's DNS. |
 
 Start with the name, then the resolver, then the web server. Each guide assumes the previous step works.
 

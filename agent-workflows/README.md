@@ -8,7 +8,7 @@
 | Review and revise an artifact across rounds | [iterative-artifact-review](iterative-artifact-review.md) |
 | Working preferences for AI assistants | [working-preferences](working-preferences.md) |
 | Source packet for review | [source-review-packets](source-review-packets.md) |
-| GitHub workflow review | [github-workflow-review](github-workflow-review.md) |
+| GitHub workflow review | [github-workflow-review](github-workflow-review/SKILL.md) |
 | Shared evidence, privacy, reviewability, and scope defaults | [workspace collaboration defaults](workspace-collaboration-defaults.md) |
 | Organize a document collection | [document archiving](document-archiving/SKILL.md) |
 | Restructure or extend writing without losing content | [document restructure](document-restructure/SKILL.md) |
@@ -24,7 +24,7 @@
 
 - [Write repository instructions and handoffs](instructions-and-handoffs.md)
 - [Prepare a source packet for review](source-review-packets.md)
-- [Review GitHub workflows](github-workflow-review.md)
+- [Review GitHub workflows](github-workflow-review/SKILL.md)
 - [Map, research, restructure, and verify a document set](document-research-toolkit.md)
 - [Prepare a feature selection checklist](../design-and-documents/feature-selection-process.md)
 

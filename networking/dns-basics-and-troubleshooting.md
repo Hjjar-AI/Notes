@@ -75,7 +75,7 @@ Private names that a whole network must use belong in a resolver, not in individ
 | --- | --- |
 | Linux and macOS | `/etc/hosts` |
 | Windows | `C:\Windows\System32\drivers\etc\hosts` |
-| Android | See [Android hosts file](routing-and-addressing/android-hosts-file.md) |
+| Android | See [Android hosts file](local-dns-and-intranet-hosting/android-hosts-file.md) |
 
 ```text
 192.0.2.10   app.test

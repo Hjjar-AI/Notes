@@ -14,6 +14,7 @@ Instructions you give an AI reviewer before it audits an application. Each templ
 | [Production readiness review](production-readiness-review.md) | The app works and you need to know whether it can be installed, updated, backed up, restored and supported for a paying customer. |
 | [Legal and selling preparation](legal-and-selling-preparation.md) | You are preparing to sell or publish, and need the facts a lawyer or an app store will ask for. It is not legal advice. |
 | [Syria: app licensing, personal data and selling](syria-app-licensing-data-and-selling.md) | You sell (or plan to sell) in Syria, or you want a worked example of what answering the general checklist actually looks like in one country. |
+| [Syria: Decision 24/T app licensing requirements](syria-decision-24-t-app-licensing-requirements.md) | You are building any app that offers medical or health services in Syria and need the actual conditions, annexes and deadlines rather than a summary. |
 
 ## How the three fit together
 

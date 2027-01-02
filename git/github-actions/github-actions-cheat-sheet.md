@@ -1,6 +1,6 @@
 # GitHub Actions cheat sheet
 
-Short syntax reference. For design, artifacts and release handoff see [GitHub Actions builds, artifacts, and releases](github-actions-builds-artifacts-and-releases.md). For auditing see [GitHub workflow review](../../agent-workflows/github-workflow-review.md). Check the current major version of every action you use; the `@v4` and `@v5` tags below are examples, not recommendations.
+Short syntax reference. For design, artifacts and release handoff see [GitHub Actions builds, artifacts, and releases](github-actions-builds-artifacts-and-releases.md). For auditing see [GitHub workflow review](../../agent-workflows/github-workflow-review/SKILL.md). Check the current major version of every action you use; the `@v4` and `@v5` tags below are examples, not recommendations.
 
 - [Minimal workflow](#minimal-workflow)
 - [Triggers](#triggers)

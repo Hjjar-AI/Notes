@@ -27,6 +27,20 @@ kobo-agent/
     └── 09-example-library/SKILL.md
 ```
 
+### The nine skills
+
+| Skill | What it covers |
+| --- | --- |
+| [01 XLSForm basics](kobo-agent/skills/01-xlsform-basics/SKILL.md) | The three sheets, columns, field types |
+| [02 Question types](kobo-agent/skills/02-question-types/SKILL.md) | Every type and when to use it |
+| [03 Logic and validation](kobo-agent/skills/03-logic-validation/SKILL.md) | Relevant expressions, constraints, regex |
+| [04 Lists and cascading](kobo-agent/skills/04-lists-cascading/SKILL.md) | Choices, `choice_filter`, cascading selects |
+| [05 Appearance and languages](kobo-agent/skills/05-appearance-languages/SKILL.md) | Appearances, translations, RTL |
+| [06 Repeats and advanced](kobo-agent/skills/06-repeats-advanced/SKILL.md) | `begin_repeat`, groups, calculations |
+| [07 Deployment and data](kobo-agent/skills/07-deployment-data/SKILL.md) | Validation, publishing, export, offline |
+| [08 Quality review](kobo-agent/skills/08-quality-review/SKILL.md) | Reviewing a form before it goes live |
+| [09 Example library](kobo-agent/skills/09-example-library/SKILL.md) | Worked forms to copy from |
+
 ### Install
 
 ```bash
@@ -66,6 +80,17 @@ kobo-xlsform-skill/
     ├── example-03-disease-surveillance.md ← health reporting
     └── example-04-household-survey.md← household demographics
 ```
+
+### The four worked examples
+
+| Example | Scenario |
+| --- | --- |
+| [01 Staff census](kobo-xlsform-skill/examples/example-01-staff-census.md) | One-time personnel census |
+| [02 Needs assessment](kobo-xlsform-skill/examples/example-02-needs-assessment.md) | Humanitarian needs assessment |
+| [03 Disease surveillance](kobo-xlsform-skill/examples/example-03-disease-surveillance.md) | Routine health reporting |
+| [04 Household survey](kobo-xlsform-skill/examples/example-04-household-survey.md) | Household demographics |
+
+All four are project-agnostic: placeholders instead of real names, no country-specific lists.
 
 ### Publish to a new Git repository
 
