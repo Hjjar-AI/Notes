@@ -54,3 +54,13 @@ Fences indented inside list items are dedented before checking. Headerless `ini`
 Both scripts were run against a synthetic folder with seeded mistakes, not against this library. The link checker reported each seeded broken file, anchor, reference, absolute path and whitespace problem, and accepted percent-encoded paths, angle-bracket paths, link titles, duplicate-heading anchors, Arabic heading anchors, `<a id>` anchors, directory links, reference links, and links inside code. The snippet checker reported all five seeded syntax errors (bash, JSON, YAML, TOML, Python), accepted valid blocks including JSONC with `//` inside a string, and honored the skip marker. The first run on the real library flagged 71 blocks, most of them caused by list-indented fences, headerless ini fragments and `<placeholder>` text. Those three causes are fixed in the checker; the remaining findings need a read by eye. Record the first clean result in the [verification record](../../library/guide-sources-and-checks.md).
 
 [Tools index](../README.md)
+
+## Review a library reorganization
+
+1. Check links and fenced code syntax with the two commands above. Record unchecked languages and syntax failures separately.
+2. Review inbound links for each new or moved guide. A name in a code block describes a file but gives readers no clickable path. For a skill package, check its index or `SKILL.md` entry point before adding another index.
+3. Review duplicate titles, apparent topical misfiling and large files. Split a guide where readers can navigate independent topics. Keep a linked index and update existing anchors. Keep an example catalog together if its index already makes the examples easy to find.
+4. For duplicate guides, move their unique examples and procedures into the maintained version, update all incoming links, and confirm the old version is available in Git before removing the redundant copy.
+5. Check Arabic and wide tables in the viewer when rendering matters. Run command examples or check external links separately when those results are required.
+
+The [source and verification record](../../library/guide-sources-and-checks.md) preserves the January 2027 audit results. Its remaining candidates for navigation review include the [Bash reference](../../software-design/references/bash-scripting-guide.md), [Flask packaging guide](../../operations/deployment/flask-windows-executable-and-auto-start.md), and [Vue guide](../../frontend/vue/the-complete-vue.js-spa-development-guide.md). The [two Kobo distributions](../../agent-workflows/kobo-xlsform/README.md) serve different installation shapes. Compare their overlapping guidance before editing either.

@@ -4,6 +4,8 @@
 
 Begin with a short root `AGENTS.md` that names the entry points and links to the documents owning build commands, requirements, operations and verification. Add narrower files when a subtree has distinct contracts, such as signing, generated assets, clinical source import or a frontend/backend split. Identify projects, paths and enforceable ownership precisely. Shared examples may illustrate a convention. Exact toolchain paths, credentials and operating policy belong with the adopting project.
 
+Use the [starter AGENTS template](../tools/templates/AGENTS.example.md) to draft the root file. Check for nested rules in hidden workflow directories and separately checked-out frontend, backend, and mobile folders. Read casing variants if a shorter entry point links to them. When extracting a rule, record where it applied and preserve product-specific values in that repository.
+
 A useful instruction answers a recurring choice. Explain which source or helper owns the behavior, which files to inspect, what inputs a check needs, and what result it can establish. Keep one canonical procedure. A readme can link to it from multiple entry points.
 
 ## Keep operating rules, plans and evidence usable

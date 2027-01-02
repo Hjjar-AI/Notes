@@ -22,6 +22,8 @@ Enforce file and total expanded-byte limits, accepted formats/encoding, bounded 
 
 CSV UTF-8 BOM policy is importer-specific; quote multiline fields and delimiters correctly. Use explicit column maps. Protect spreadsheet text cells and metadata sheets against formula injection. An `.xls` extension does not establish legacy BIFF, nor does a ZIP/OOXML structure establish safe VBA.
 
+Use an [offline CSV preflight](../../tools/data-import/README.md) to check data shape before opening an application. For an update spreadsheet, distinguish blank or unmapped cells, explicit clears, and numeric zero. Preview proposed creates and updates against stable record IDs, recheck those matches at commit, and keep ambiguous external IDs in the review list until someone resolves them. Use the same value contract across CSV and workbook templates, with one synthetic example for each row type.
+
 A replacement preview should bind file digest, map/options, selected scope, actor and relevant current content/revisions. Reject stale/empty/invalid replacements rather than accidentally retiring entire lists. Explain access broadening and deletion scope before confirmation. Import permissions, replacement passwords, byte limits and throttles remain independent safeguards.
 
 Neutralize formulas in exports meant for reading in a spreadsheet, but keep raw text in import templates, retry files and backups so a round trip does not alter values.

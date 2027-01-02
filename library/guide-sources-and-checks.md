@@ -440,7 +440,7 @@ What the primary text changed in the country note:
 
 The PDFs are not stored in the repository, which holds no binaries. The transcription says what it is: a summary with quotation from images, not a certified copy.
 
-The audit is [recorded separately](../library/repository-audit-2027-01-02.md), including the method and what it does not cover. Its structural results: 14 orphaned files fixed (thirteen Kobo skills and examples that were documented only inside a code block, and one pagination reference named in backticks), one duplicated document merged, one misfiled guide moved, and two oversized files split.
+The [library maintenance guide](../tools/maintenance/README.md#review-a-library-reorganization) carries the reusable review procedure. The audit's structural results: 14 orphaned files fixed (thirteen Kobo skills and examples that were documented only inside a code block, and one pagination reference named in backticks), one duplicated document merged, one misfiled guide moved, and two oversized files split.
 
 The splits kept every anchor: the Termux encyclopedia became [an index](../systems/termux/termux-encyclopedia.md) and four volumes, and the Django guide became [an index](../backend/django/django-web-server-and-complex-logic.md) with parts 1 and 2, keeping the original section numbers. The GitHub workflow review had two homes — a 30-line standalone file and a 54-line skill — and the standalone file's method was merged into the skill's checklist before the file was removed. `android-hosts-file.md` moved from `routing-and-addressing/` to `local-dns-and-intranet-hosting/`, where the other local-name material lives, with both referencing indexes updated.
 

@@ -55,6 +55,8 @@ createdb app_restore_test
 pg_restore --dbname=app_restore_test --no-owner "app-$(date +%F).dump"
 ```
 
+Keep a recovery manifest with format version, source revision, UTC creation time and file digests. Check the newest stored copy before pruning older ones. A manifest can describe the database and related files in one backup, but a rehearsal must also check that the media set matches the restored rows and that deliberate exclusions stay excluded. Use a separate rehearsal runtime with dummy integrations and check that its database path differs from production before running restore.
+
 SQLite:
 
 ```bash

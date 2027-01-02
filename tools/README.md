@@ -32,6 +32,7 @@ Launchers, note migration and conversion utilities.
 ## More in this folder
 
 - 📁 [Android scripts](android/README.md)
+- 📁 [Contributor data preflight](data-import/README.md)
 - 📁 [Converters](converters/README.md) (2 files)
 - 📁 [Launchers](launchers/README.md) (3 files)
 - 📁 [Notes](notes/README.md) (1 file)

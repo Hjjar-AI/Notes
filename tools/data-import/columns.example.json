@@ -1,0 +1,8 @@
+{
+  "columns": {
+    "kind": {"required": true, "choices": ["workshop", "resource"]},
+    "title": {"required": true},
+    "reference_url": {},
+    "notes": {}
+  }
+}

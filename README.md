@@ -39,7 +39,7 @@
 | Look up a term | [Glossary](library/glossary.md) |
 | Learn a subject in order, such as Git to CI or a script to a hosted app | [Learning paths](library/learning-paths.md) |
 | Read short Arabic summaries of the cheat sheets | [Arabic quick start](learning/arabic-quick-start.md) |
-| See what a full repository audit checked and what it found | [Repository audit](library/repository-audit-2027-01-02.md) |
+| Review navigation, unresolved links, and code block syntax across the library | [Library maintenance](tools/maintenance/README.md#review-a-library-reorganization) |
 | Copy a service unit, Compose file, Nginx block or workflow | [Templates](tools/templates/README.md) |
 | Re-check links and code blocks after editing | [Maintenance tools](tools/maintenance/README.md) |
 

@@ -10,6 +10,7 @@ Host-side scripts for an existing Android SDK. See the [reference script guide](
 
 ## All files in this folder
 
+- [Android string locale check](string-locales.md) and [script](check-string-locales.py)
 - [adb.py](adb.py): shared helper used by the other scripts
 - [process_death.py](process_death.py)
 - [run_instrumented.py](run_instrumented.py)

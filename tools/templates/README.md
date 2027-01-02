@@ -4,6 +4,7 @@ Starting points that the guides link to. Every value is synthetic: replace names
 
 | Template | Install it as | Guide |
 | --- | --- | --- |
+| [AGENTS.example.md](AGENTS.example.md) | Repository root as `AGENTS.md` | [Repository instructions and handoffs](../../agent-workflows/instructions-and-handoffs.md) |
 | [myapp.service](myapp.service) | `/etc/systemd/system/myapp.service` | [systemd services and timers](../../systems/linux/systemd-services-and-timers.md#write-a-service) |
 | [backup.service](backup.service) and [backup.timer](backup.timer) | `/etc/systemd/system/` | [Schedule with a timer](../../systems/linux/systemd-services-and-timers.md#schedule-with-a-timer) |
 | [backup.sh](backup.sh) | `/opt/myapp/scripts/backup.sh`, then `chmod 750` | [Backup strategy and restore rehearsal](../../operations/server-administration/backup-strategy-and-restore.md) |
