@@ -27,6 +27,30 @@ For shared resources, establish the effective user, group membership, ownership,
 
 Repair only the affected access/ownership problem under the workstation's policy. Do not use broad recursive ownership changes, world-writable permissions, a fresh Gradle home or a duplicate SDK to hide it. Download only proven-missing artifacts through the intended toolchain, preserving useful existing downloads.
 
+## Set up command-line tools without Android Studio
+
+Use the adopting project's pinned JDK, SDK platform, build-tools and wrapper. Some projects also use Python or another interpreter for packaging and version helpers. Check those requirements before downloading tools.
+
+1. Select the JDK in the current terminal. Verify it with `java -version` and `javac -version`. If you need to create or inspect a signing key, use `keytool` from that JDK.
+2. On a new machine, obtain the Android SDK Command-line Tools archive and arrange it so the SDK contains `cmdline-tools/latest/bin/sdkmanager` and the adjacent `cmdline-tools/latest/lib`. Set `ANDROID_HOME` to the SDK root. [Android command-line tools](https://developer.android.com/studio#command-tools).
+3. Review the SDK licenses and install the exact package names from the project. Include `platform-tools` if the intended tasks use ADB.
+
+```sh
+export JAVA_HOME=/absolute/path/to/jdk
+export PATH="$JAVA_HOME/bin:$PATH"
+export ANDROID_HOME=/absolute/path/to/android-sdk
+
+platform_package='platforms;android-REPLACE_WITH_PROJECT_PIN'
+build_tools_package='build-tools;REPLACE_WITH_PROJECT_PIN'
+"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses
+"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+  "$platform_package" "$build_tools_package"
+```
+
+Replace the placeholder package names before running the commands. Existing shared installations should use the machine's registered JDK, SDK and Gradle home. On Windows, use the Windows command-line package and its `sdkmanager.bat`, and run the project's `gradlew.bat`. On other platforms use the supplied wrapper. A Gradle build can read an ignored `local.properties`, while a standalone signer may need `ANDROID_HOME` or its own tool paths. Check the helper's actual contract. First installs and cache misses need access to the project's dependency sources.
+
+Source metadata — distilled from a source-only review of the Aqaqeer command-line setup. The procedure was syntax-checked, with no tool installation or build.
+
 ## Separate shared downloads from checkout state
 
 An intentionally registered common Gradle home can avoid duplicate dependency downloads. Sharing it does not mean two checkouts should share every intermediate build directory or mutable project-local cache. Preserve per-checkout work/output isolation and serialize tools that use a genuinely shared mutable namespace.
