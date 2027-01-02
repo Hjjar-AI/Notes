@@ -59,6 +59,14 @@ Use wrappers and compatible lockfiles/checksums. A wrapper can also run project-
 
 Do not delete `.gradle`, `.kotlin` or an IDE directory merely because its name looks generated. Inspect its actual contents, ownership and references first. Preserve signing keys, protected storage, version counters, logs needed to diagnose failures and unique downloads regardless of where someone placed them.
 
+## Review interrupted distribution downloads and old working data
+
+For a shared wrapper cache, identify the project and reconcile its recorded URL and checksum before downloading. Keep a partial archive isolated from the installed distribution. Resume only when the server confirms the requested byte range and the helper can lock the partial file. Verify the complete archive against the project's trusted SHA-256 before promoting it. A checksum mismatch, unsupported range or conflicting destination calls for inspection of the retained partial. A verified distribution makes the wrapper archive available, while offline builds also need the selected project's dependencies and SDK packages.
+
+For an authorized cleanup, start with a read-only inventory. Confirm the selected paths are outside active SDK, caches, seeds, outputs and retained downloads. Keep original evidence and any required backup in protected storage. Before removal, verify the backup against the approved inventory and recheck file identities and active writers. Preserve the cleanup record so interrupted operations can be reconciled against what actually changed.
+
+Source metadata — distilled from a source-only review of the workstation Gradle download, path selection and generated-file review helpers. No downloads, cleanup or builds were performed.
+
 ## Diagnose a project that works in only one launcher
 
 Compare the effective Gradle JVM, wrapper distribution, SDK root, Gradle home and working directory before attempting repair. Confirm the required platform and build-tools packages are present and that the execution user can traverse their parent directories. Preserve separate checkout outputs and scoped credentials if more than one app shares these paths. (Examples: Mukhtabir, ShiftReport, Lects.)
