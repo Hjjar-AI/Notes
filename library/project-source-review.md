@@ -1,6 +1,6 @@
 # Project source reuse review
 
-[Library](README.md) · [Tools](../tools/README.md) · [Agent workflows](../agent-workflows/README.md)
+[Library](README.md) · [Tools](../tools/README.md) · [Agent workflows](../agent-workflows/README.md) · [Repeat the reuse and sync workflow](../agent-workflows/project-reuse-and-notes-sync.md)
 
 This is the source metadata for a source-only January 2027 reuse pass across the project workspace and its immediate neighbors. Each row records a reuse decision for an instruction or shortlisted source. Project-specific policies remain with their adopting repositories. The three extracted Python tools were exercised with synthetic fixtures. Project builds, suites, migrations, live services and devices were outside the review.
 

@@ -8,6 +8,7 @@
 | Review and revise an artifact across rounds | [iterative-artifact-review](iterative-artifact-review.md) |
 | Working preferences for AI assistants | [working-preferences](working-preferences.md) |
 | Source packet for review | [source-review-packets](source-review-packets.md) |
+| Extract reusable project material and sync Notes | [Project reuse and Notes sync](project-reuse-and-notes-sync.md) |
 | GitHub workflow review | [github-workflow-review](github-workflow-review/SKILL.md) |
 | Shared evidence, privacy, reviewability, and scope defaults | [workspace collaboration defaults](workspace-collaboration-defaults.md) |
 | Organize a document collection | [document archiving](document-archiving/SKILL.md) |
